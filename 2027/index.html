@@ -113,7 +113,7 @@ form .alt{background:#0f5560;color:#fff}
 <p id="fnote" role="status">Maximaal 3. Ze draaien in beeld terwijl je stem klinkt.</p></fieldset>
 <div class="row"><a id="wa" class="btn" target="_blank" rel="noopener" href="https://wa.me/">WhatsApp</a><button id="copy" type="button" class="alt">Kopieer link</button><button type="submit">Bekijk kaart</button><button id="close" type="button" class="alt">Sluiten</button></div>
 <label id="lw" hidden>Link naar deze kaart<input id="link" readonly></label>
-<p id="priv">Namen, boodschap en score worden niet bewaard; die zitten alleen in de link. Een opname en foto's staan versleuteld online en zijn na 30 dagen niet meer op te vragen. Spreek je je tekst in, dan zet je browser de spraak om, meestal via Google of Apple.</p>
+<p id="priv">Namen, boodschap en score worden niet bewaard; die zitten alleen in de link. Een opname en foto's staan versleuteld online en zijn na 30 dagen niet meer op te vragen. Spreek je je tekst in, dan zet je browser de spraak om, meestal via Google of Apple. Verbeter je hem met AI, dan gaat alleen je boodschap naar Cloudflare; die bewaart hem niet.</p>
 <p id="note" role="status"></p>
 </form></dialog>
 
@@ -134,7 +134,7 @@ form .alt{background:#0f5560;color:#fff}
 #dkm{width:100%;gap:10px}#dkm svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#dank .kl{font-size:14px}.cr{padding:16px 18px 20px;text-align:center;font-size:14px}
 #ins ol{padding:0 18px 6px 40px}#ins li{margin:12px 0}#ins p{margin:0;padding:0 18px 20px}#ins svg{width:24px;height:24px;vertical-align:-6px;fill:none;stroke:#0a62d0;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 </style>
-<dialog id="uit" class="sheet" aria-labelledby="uh"><div class="hd"><span id="uh">Uitleg <small>versie 5.3</small></span><button type="button" data-x>Sluiten</button></div>
+<dialog id="uit" class="sheet" aria-labelledby="uh"><div class="hd"><span id="uh">Uitleg <small>versie 5.4</small></span><button type="button" data-x>Sluiten</button></div>
 <div id="read"><button type="button" id="rplay"></button><button type="button" id="rprev" aria-label="Vorige hoofdstuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5l-9 7 9 7z"/></svg></button><button type="button" id="rnext" aria-label="Volgende hoofdstuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l9 7-9 7z"/></svg></button>
 <span id="rv" role="group" aria-label="Stem"><button type="button" data-g="f" aria-label="Vrouwenstem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></svg></button><button type="button" data-g="m" aria-label="Mannenstem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="14" r="5"/><path d="M14 10l6-6M15 4h5v5"/></svg></button></span></div>
 <div id="help">
@@ -145,7 +145,7 @@ form .alt{background:#0f5560;color:#fff}
 <h3>De vlucht</h3><ul><li>Sleep met je vinger over het scherm om de vuurpijl te sturen.</li><li>Groene ring met een plus: raken. Dat zijn oliebollen, ballonnen en kometen.</li><li>Rode ring met een uitroepteken: ontwijken. Dat zijn kerstbomen, meeuwen, vliegtuigen en satellieten.</li><li>De vlucht is goed voor vierhonderd punten.</li></ul>
 <h3>De boodschap</h3><ul><li>Bovenin ontploft de vuurpijl en verschijnt de boodschap. Hij wordt groter en verdwijnt dan langzaam, terwijl de maan boven de daken opkomt.</li><li>Daarna zie je je score, tot maximaal duizend punten. Met de knop Wens onderaan zie je de boodschap opnieuw. Tik in de lucht voor extra vuurwerk.</li></ul>
 <h3>Antwoorden</h3><ul><li>Tik na afloop onderaan op Antwoord. Schrijf een berichtje terug en verstuur het via WhatsApp naar de afzender.</li><li>Je score gaat mee als bewijs. De afzender opent de link en ziet je oorkonde.</li></ul>
-<h3>Zelf een kaart sturen</h3><ul><li>Tik op Maak kaart. Vul in voor wie hij is, wat er moet ontploffen en van wie hij komt. Je kunt je tekst ook inspreken.</li><li>Verstuur hem via WhatsApp, of kopieer de link.</li><li>Je kunt ook je stem opnemen, tot dertig seconden, en drie foto's meesturen. Die draaien van klein naar groot in beeld, terwijl je stem klinkt.</li></ul>
+<h3>Zelf een kaart sturen</h3><ul><li>Tik op Maak kaart. Vul in voor wie hij is, wat er moet ontploffen en van wie hij komt. Je kunt je tekst ook inspreken, of laten verbeteren met AI.</li><li>Verstuur hem via WhatsApp, of kopieer de link.</li><li>Je kunt ook je stem opnemen, tot dertig seconden, en drie foto's meesturen. Die draaien van klein naar groot in beeld, terwijl je stem klinkt.</li></ul>
 <h3>Op je beginscherm</h3><ul><li>Tik op Installeer op het eerste scherm. Op de iPhone laten we zien hoe het gaat, op Android gaat het vanzelf.</li></ul>
 <h3>Wat er wordt bewaard</h3><ul><li>Namen, boodschappen en scores worden nergens bewaard.</li><li>De boodschap zit alleen in de link zelf. Alleen wie de link heeft, kan hem lezen.</li><li>Alleen een gesproken wens en foto's staan tijdelijk online. Ze zijn versleuteld, de sleutel zit in de link, en na dertig dagen kan niemand ze nog ophalen.</li><li>Je score gaat alleen naar de afzender als je zelf een antwoord verstuurt.</li></ul>
 </div>
@@ -906,7 +906,7 @@ $('spr').onclick=()=>{if(sr){sr.stop();return}
   sr=q;try{q.start();sprUI();tNote('Ik luister. Zeg je boodschap.')}catch{sr=null;sprUI();tNote(toets)}};
 $('dlg').addEventListener('close',()=>{try{sr?.abort()}catch{}});
 /* verbeteren met AI: via het tussenstation in de map ai/. Leeg adres: knop blijft verborgen */
-const AI_URL='';let aiOud='';$('aib').hidden=!AI_URL;
+const AI_URL='https://kaart-ai.meersamsung.workers.dev/';let aiOud='';$('aib').hidden=!AI_URL;
 $('aib').onclick=async()=>{const oud=$('msg').value.trim();if(oud.length<2){tNote('Typ of spreek eerst een paar woorden in.');return}
   const ab=new AbortController(),kl=setTimeout(()=>ab.abort(),20000);$('aib').disabled=$('spr').disabled=true;$('msg').readOnly=true;tNote('De AI schrijft…');
   try{const a=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({t:oud}),signal:ab.signal}),j=await a.json();if(!a.ok||!j.t)throw Error(a.status);if($('aiu').hidden)aiOud=oud;$('msg').value=pas(j.t);$('aiu').hidden=false;sync();tNote('Lees hem even na. Tik nog eens voor een andere versie.')}
@@ -971,7 +971,7 @@ const rParts=[...$('help').querySelectorAll('p,h3,li')],rClear=()=>rParts.forEac
 function rUI(){$('rplay').className=rOn?'on':'';$('rplay').innerHTML=rOn?STOP:PLAY;$('rv').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===rG))}
 function rStop(){rOn=false;rTok++;rA.pause();rClear();rUI()}
 // elke alinea is een eigen opname: stem/f-00.mp3 (vrouw), stem/m-00.mp3 (man)
-const rA=new Audio();rA.preload='auto';const rSrc=n=>'stem/'+rG+'-'+String(n).padStart(2,'0')+'.mp3?v=53';
+const rA=new Audio();rA.preload='auto';const rSrc=n=>'stem/'+rG+'-'+String(n).padStart(2,'0')+'.mp3?v=54';
 function rStep(){if(!rOn)return;rClear();if(rN>=rParts.length)return rStop();const n=rN++,el=rParts[n],my=++rTok;el.classList.add('reading');el.scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'});
   rA.onended=()=>{if(rOn&&my===rTok)setTimeout(()=>{if(rOn&&my===rTok)rStep()},rParts[rN]?.tagName==='H3'?650:300)};
   const fout=()=>{if(my!==rTok)return;rStop();$('rplay').textContent='Lukt nu niet'};rA.onerror=fout;rA.src=rSrc(n);rA.play().catch(fout);if(rN<rParts.length)fetch(rSrc(rN)).catch(()=>{})}
