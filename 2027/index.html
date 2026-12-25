@@ -43,6 +43,7 @@ button.alt,.btn.alt{background:var(--paper);color:var(--ink)}
 
 <style>
 #intro{position:fixed;left:0;right:0;top:0;padding:clamp(56px,9vh,84px) 24px 0;text-align:center;pointer-events:none}
+#blogo{display:block;margin:0 auto 14px;height:clamp(76px,12vh,104px);background:#fff;padding:9px 14px;border-radius:14px;box-shadow:0 6px 22px #0008}#intro:has(#blogo:not([hidden])) h1{font-size:clamp(26px,7.4vw,40px)}
 #intro p{margin:10px auto 0;max-width:24em}
 #say{position:fixed;left:50%;top:clamp(64px,11vh,104px);transform:translateX(-50%);width:min(94vw,600px);color:#fff;font:800 clamp(27px,8vw,42px)/1.12 Outfit,system-ui,sans-serif;text-wrap:balance;text-align:center;text-shadow:0 0 5px #021014,0 2px 3px #021014,0 0 22px #021014,0 0 40px #021014;pointer-events:none;animation:pop .35s cubic-bezier(.2,.9,.3,1)}
 #say.out{opacity:0;transform:translate(-50%,-30px) scale(1.07);transition:opacity .8s ease-in,transform .8s ease-in}
@@ -72,7 +73,7 @@ button.alt,.btn.alt{background:var(--paper);color:var(--ink)}
 </style>
 <div id="hud" hidden><b id="sc">0</b><span id="ht">punten</span></div>
 <button id="info" class="top" type="button">Uitleg</button>
-<div id="intro"><h1 id="hi"></h1><p>Strijk een lucifer aan, houd de hond weg en stuur de pijl: pak groen, ontwijk rood. Haal jij 1000 punten?</p></div>
+<div id="intro"><img id="blogo" alt="" hidden><h1 id="hi"></h1><p>Strijk een lucifer aan, houd de hond weg en stuur de pijl: pak groen, ontwijk rood. Haal jij 1000 punten?</p></div>
 <div id="say" role="status" hidden></div>
 <button id="snd" type="button" aria-pressed="true">Geluid aan</button>
 <div id="foot"><p id="hint"></p><section id="res" aria-label="Je score" hidden><div><span id="pt">0</span><span id="rank"></span></div><ul id="rows"></ul></section><div id="btns"><button id="again" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.500h4.500"/></svg><span>Opnieuw</span></button><button id="wens" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15.300 4 9.700A4.200 4.200 0 0 1 12 7.600a4.200 4.200 0 0 1 8 2.100C20 15.300 12 20 12 20z"/></svg><span>Wens</span></button><button id="ans" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5M4 12h9a7 7 0 0 1 7 7"/></svg><span>Antwoord</span></button><button id="make" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19zM14 6.500l3.500 3.500"/></svg><span>Maak kaart</span></button><button id="inst" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 10.500L12 15l4.500-4.500M5 20h14"/></svg><span>Installeer</span></button></div><a id="biz" hidden href="mailto:info@meerservices.nl?subject=Nieuwjaarskaart%20voor%20mijn%20bedrijf&amp;body=Hallo%20MeerServices%2C%0A%0AIk%20wil%20graag%20meer%20weten%20over%20zo%27n%20vuurpijlkaart%20voor%20mijn%20bedrijf.%0A%0ABedrijf%3A%20%0ATelefoon%3A%20">Ook zo'n kaart voor je bedrijf? <b>MeerServices</b></a></div>
@@ -90,7 +91,7 @@ textarea{resize:none;height:96px}
 .row>*{padding-inline:8px}
 form .alt{background:#0f5560;color:#fff}
 #wa{background:#177245}
-#priv{margin:0;font-size:14px}#rec{border:2px solid #9fb0b0;border-radius:12px;padding:10px 14px 12px;margin:0;display:grid;gap:10px}#rec legend{font-weight:700;padding:0 6px}#rec p{margin:0;font-size:14px}.rb{display:flex;gap:10px}#rgo{flex:1;font-variant-numeric:tabular-nums}#rpl{width:100%;height:44px}#wa[aria-disabled]{opacity:.55;pointer-events:none}#note{margin:0;font-size:14px;min-height:1.4em}
+#priv{margin:0;font-size:14px}.vak{border:2px solid #9fb0b0;border-radius:12px;padding:10px 14px 12px;margin:0;display:grid;gap:10px}.vak legend{font-weight:700;padding:0 6px}.vak p{margin:0;font-size:14px}.rb{display:flex;gap:10px}#rgo{flex:1;font-variant-numeric:tabular-nums}#rpl{width:100%;height:44px}#fth{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#fth div{position:relative;aspect-ratio:1}#fth img{width:100%;height:100%;object-fit:cover;border-radius:10px;display:block}#fth button{position:absolute;top:0;right:0;min-height:44px;width:44px;padding:0;border-radius:0 10px 0 12px;background:#05222ad9;font-size:22px}#wa[aria-disabled]{opacity:.55;pointer-events:none}#note{margin:0;font-size:14px;min-height:1.4em}
 </style>
 <dialog id="dlg" aria-labelledby="dh"><form id="f">
 <h2 id="dh">Jouw boodschap in de lucht</h2>
@@ -98,12 +99,15 @@ form .alt{background:#0f5560;color:#fff}
 <label>Boodschap<textarea id="msg" maxlength="130" placeholder="Wat moet er ontploffen?"></textarea></label>
 <div id="ideas"><button type="button">Grappig</button><button type="button">Lief</button><button type="button">Zakelijk</button></div>
 <label>Van<input id="from" maxlength="28" autocomplete="off"></label>
-<fieldset id="rec" hidden><legend>Gesproken wens, als je wilt</legend>
+<fieldset id="rec" class="vak" hidden><legend>Gesproken wens, als je wilt</legend>
 <div class="rb"><button type="button" id="rgo">Opnemen</button><button type="button" id="rdel" class="alt" hidden>Wissen</button></div>
 <audio id="rpl" controls hidden></audio><p id="rnote" role="status">Maximaal 30 seconden.</p></fieldset>
+<fieldset id="fot" class="vak" hidden><legend>Foto's, als je wilt</legend>
+<div id="fth" hidden></div><button type="button" id="fgo">Foto's kiezen</button><input id="fin" type="file" accept="image/*" multiple hidden>
+<p id="fnote" role="status">Maximaal 3. Ze draaien in beeld terwijl je stem klinkt.</p></fieldset>
 <div class="row"><a id="wa" class="btn" target="_blank" rel="noopener" href="https://wa.me/">WhatsApp</a><button id="copy" type="button" class="alt">Kopieer link</button><button type="submit">Bekijk kaart</button><button id="close" type="button" class="alt">Sluiten</button></div>
 <label id="lw" hidden>Link naar deze kaart<input id="link" readonly></label>
-<p id="priv">Namen, boodschap en score worden niet bewaard; die zitten alleen in de link. Een opname staat versleuteld online en is na 30 dagen niet meer op te vragen.</p>
+<p id="priv">Namen, boodschap en score worden niet bewaard; die zitten alleen in de link. Een opname en foto's staan versleuteld online en zijn na 30 dagen niet meer op te vragen.</p>
 <p id="note" role="status"></p>
 </form></dialog>
 
@@ -124,7 +128,7 @@ form .alt{background:#0f5560;color:#fff}
 #dkm{width:100%;gap:10px}#dkm svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#dank .kl{font-size:14px}.cr{padding:16px 18px 20px;text-align:center;font-size:14px}
 #ins ol{padding:0 18px 6px 40px}#ins li{margin:12px 0}#ins p{margin:0;padding:0 18px 20px}#ins svg{width:24px;height:24px;vertical-align:-6px;fill:none;stroke:#0a62d0;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 </style>
-<dialog id="uit" class="sheet" aria-labelledby="uh"><div class="hd"><span id="uh">Uitleg <small>versie 4.3</small></span><button type="button" data-x>Sluiten</button></div>
+<dialog id="uit" class="sheet" aria-labelledby="uh"><div class="hd"><span id="uh">Uitleg <small>versie 5.0</small></span><button type="button" data-x>Sluiten</button></div>
 <div id="read"><button type="button" id="rplay"></button><button type="button" id="rprev" aria-label="Vorige hoofdstuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5l-9 7 9 7z"/></svg></button><button type="button" id="rnext" aria-label="Volgende hoofdstuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l9 7-9 7z"/></svg></button>
 <span id="rv" role="group" aria-label="Stem"><button type="button" data-g="f" aria-label="Vrouwenstem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></svg></button><button type="button" data-g="m" aria-label="Mannenstem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="14" r="5"/><path d="M14 10l6-6M15 4h5v5"/></svg></button></span></div>
 <div id="help">
@@ -135,9 +139,9 @@ form .alt{background:#0f5560;color:#fff}
 <h3>De vlucht</h3><ul><li>Sleep met je vinger over het scherm om de vuurpijl te sturen.</li><li>Groene ring met een plus: raken. Dat zijn oliebollen, ballonnen en kometen.</li><li>Rode ring met een uitroepteken: ontwijken. Dat zijn kerstbomen, meeuwen, vliegtuigen en satellieten.</li><li>De vlucht is goed voor vijfhonderd punten.</li></ul>
 <h3>De boodschap</h3><ul><li>Bovenin ontploft de vuurpijl en verschijnt de boodschap. Hij wordt groter en verdwijnt dan langzaam.</li><li>Daarna zie je je score, tot maximaal duizend punten. Met de knop Wens onderaan zie je de boodschap opnieuw. Tik in de lucht voor extra vuurwerk.</li></ul>
 <h3>Antwoorden</h3><ul><li>Tik na afloop onderaan op Antwoord. Schrijf een berichtje terug en verstuur het via WhatsApp naar de afzender.</li><li>Je score gaat mee als bewijs. De afzender opent de link en ziet je oorkonde.</li></ul>
-<h3>Zelf een kaart sturen</h3><ul><li>Tik op Maak kaart. Vul in voor wie hij is, wat er moet ontploffen en van wie hij komt.</li><li>Verstuur hem via WhatsApp, of kopieer de link.</li><li>Je kunt ook je stem opnemen, tot dertig seconden. Die zit dan in de kaart en klinkt vanzelf bij de boodschap.</li></ul>
+<h3>Zelf een kaart sturen</h3><ul><li>Tik op Maak kaart. Vul in voor wie hij is, wat er moet ontploffen en van wie hij komt.</li><li>Verstuur hem via WhatsApp, of kopieer de link.</li><li>Je kunt ook je stem opnemen, tot dertig seconden, en drie foto's meesturen. Die draaien van klein naar groot in beeld, terwijl je stem klinkt.</li></ul>
 <h3>Op je beginscherm</h3><ul><li>Tik op Installeer op het eerste scherm. Op de iPhone laten we zien hoe het gaat, op Android gaat het vanzelf.</li></ul>
-<h3>Wat er wordt bewaard</h3><ul><li>Namen, boodschappen en scores worden nergens bewaard.</li><li>De boodschap zit alleen in de link zelf. Alleen wie de link heeft, kan hem lezen.</li><li>Alleen een gesproken wens staat tijdelijk online. Hij is versleuteld, de sleutel zit in de link, en na dertig dagen kan niemand hem nog ophalen.</li><li>Je score gaat alleen naar de afzender als je zelf een antwoord verstuurt.</li></ul>
+<h3>Wat er wordt bewaard</h3><ul><li>Namen, boodschappen en scores worden nergens bewaard.</li><li>De boodschap zit alleen in de link zelf. Alleen wie de link heeft, kan hem lezen.</li><li>Alleen een gesproken wens en foto's staan tijdelijk online. Ze zijn versleuteld, de sleutel zit in de link, en na dertig dagen kan niemand ze nog ophalen.</li><li>Je score gaat alleen naar de afzender als je zelf een antwoord verstuurt.</li></ul>
 </div>
 <section id="dank" aria-labelledby="dkh"><svg viewBox="0 0 64 64" width="54" height="54" aria-hidden="true"><rect x="8" y="24" width="48" height="12" rx="3" fill="#0f5560"/><rect x="12" y="36" width="40" height="22" rx="3" fill="#2d7f8c"/><rect x="29" y="24" width="6" height="34" fill="#f2453d"/><path d="M32 24c-4-9-14-12-15-6s8 6 15 6zM32 24c4-9 14-12 15-6s-8 6-15 6z" fill="#f2453d"/></svg>
 <h3 id="dkh">Bedankje of verbeterpunt</h3><p>Blij met de kaart, of kan er iets beter? Laat het Vipware weten.</p>
@@ -181,10 +185,10 @@ const R=(a,b)=>a+Math.random()*(b-a), cl=(v,a,b)=>Math.max(a,Math.min(b,v)), TAU
 
 /* ---------- kaart in de link (alleen letters, cijfers en streepjes) ---------- */
 const pack=(p,a)=>{let s='';for(const b of new TextEncoder().encode(JSON.stringify(a)))s+=String.fromCharCode(b);return p+'-'+btoa(s).replace(/=+$/,'').replace(/\+/g,'-a').replace(/\//g,'-b')};
-const enc=o=>pack('k',o.op?[o.to,o.msg,o.from,o.op]:[o.to,o.msg,o.from]);
+const enc=o=>pack('k',o.foto?[o.to,o.msg,o.from,o.op||'',o.foto]:o.op?[o.to,o.msg,o.from,o.op]:[o.to,o.msg,o.from]);
 const unpack=(p,h)=>{if(!h.startsWith('#'+p+'-'))return null;const s=atob(h.slice(3).replace(/-a/g,'+').replace(/-b/g,'/'));return JSON.parse(new TextDecoder().decode(Uint8Array.from(s,x=>x.charCodeAt(0))))};
 const dec=h=>{try{const a=unpack('k',h);if(!a)return null;
-  const t=(v,n)=>String(v??'').slice(0,n);return{to:t(a[0],24)||'jou',msg:t(a[1],130)||IDEAS[0],from:t(a[2],28),op:/^[a-z0-9]{20}\.[0-9a-f]{32}$/.test(a[3])?a[3]:''}}catch{return null}};
+  const t=(v,n)=>String(v??'').slice(0,n),ref=v=>/^[a-z0-9]{20}\.[0-9a-f]{32}$/.test(v)?v:'';return{to:t(a[0],24)||'jou',msg:t(a[1],130)||IDEAS[0],from:t(a[2],28),op:ref(a[3]),foto:ref(a[4])}}catch{return null}};
 // eerdere versies bewaarden iets op het toestel; dat ruimen we op
 try{for(const k of Object.keys(localStorage))if(k.startsWith('pijl'))localStorage.removeItem(k)}catch{}
 /* ---------- gesproken wens: versleuteld online, de sleutel staat alleen in de link ---------- */
@@ -194,7 +198,7 @@ const slot=(k,u)=>crypto.subtle.importKey('raw',unhex(k),'AES-GCM',false,[u]);
 async function putVoice(blob){const id=Array.from(rnd(20),x=>'abcdefghijklmnopqrstuvwxyz012345'[x&31]).join(''),key=hex(rnd(16)),iv=rnd(12),t=new TextEncoder().encode(blob.type.split(';')[0].padEnd(16)),raw=new Uint8Array(await blob.arrayBuffer()),pl=new Uint8Array(16+raw.length);pl.set(t);pl.set(raw,16);
   const enc=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await slot(key,'encrypt'),pl)),all=new Uint8Array(12+enc.length);all.set(iv);all.set(enc,12);let b='';for(let i=0;i<all.length;i+=8192)b+=String.fromCharCode(...all.subarray(i,i+8192));
   const a=await fetch(API+':commit?key='+DB.k,{method:'POST',body:JSON.stringify({writes:[{update:{name:DOC+'/opnames/'+id,fields:{d:{bytesValue:btoa(b)}}},currentDocument:{exists:false},updateTransforms:[{fieldPath:'at',setToServerValue:'REQUEST_TIME'}]}]})});if(!a.ok)throw Error(a.status);return id+'.'+key}
-const dropVoice=ref=>{if(ref)fetch(API+'/opnames/'+ref.split('.')[0]+'?key='+DB.k,{method:'DELETE'}).catch(()=>{})};
+const gedeeld=new Set();const dropVoice=ref=>{if(ref&&!gedeeld.has(ref))fetch(API+'/opnames/'+ref.split('.')[0]+'?key='+DB.k,{method:'DELETE'}).catch(()=>{})};
 async function getVoice(ref){const[id,key]=ref.split('.'),a=await fetch(API+'/opnames/'+id+'?key='+DB.k);if(!a.ok)throw Error(a.status);const v=Uint8Array.from(atob((await a.json()).fields.d.bytesValue),x=>x.charCodeAt(0)),pl=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:v.slice(0,12)},await slot(key,'decrypt'),v.slice(12)));return new Blob([pl.slice(16)],{type:new TextDecoder().decode(pl.slice(0,16)).trim()})}
 // Een gewoon audio-element: dat hoor je op de iPhone ook in de stille stand. Een aanraking (loslaten telt, indrukken niet) geeft het vrij.
 // Weigert de telefoon het toch, dan speelt dezelfde opname via het geluid van het spel.
@@ -207,11 +211,38 @@ const voiceEnd=()=>{if(vSt==='speelt'){vSt='klaar';duck(.7)}};
 function stem(s){vA.onended=null;vA.pause();try{vSrc?.stop()}catch{}vSrc=null;duck(.7);vSt=s?'wacht':'';vStart=s}
 function voicePlay(){vSt='speelt';duck(.14);vA.src=URL.createObjectURL(vBlob);vA.muted=!on;vA.onended=voiceEnd;
   vA.play().catch(()=>{if(vSt!=='speelt')return;if(!ac||!vBuf)return voiceEnd();const q=ac.createBufferSource(),v=ac.createGain();q.buffer=vBuf;v.gain.value=on?1.2:0;q.connect(v).connect(ac.destination);q.onended=()=>{if(vSrc===q)voiceEnd()};q.start();vSrc=q})}
-// elke beeldstap tijdens de wens: beginnen zodra het kan, en de wens laten staan tot de stem klaar is
-function voiceStep(){const t=T-wishT;if(vSt==='wacht'){if(!vBlob&&(vFail||!card.op||t>10))vSt='';else if(vBlob&&t>vStart)voicePlay()}if((vSt==='wacht'||vSt==='speelt')&&t<50)fadeT=Math.max(fadeT,T+.8)}
+/* ---------- foto's: samen in een versleuteld pakket (3 lengtes, dan de jpegs) ---------- */
+let fotos=[],fFail=false,fT=0,fDuur=3.4,fN=0,fTok=0;const TILT=[-.05,.045,-.03];
+const packF=l=>{const h=new DataView(new ArrayBuffer(12));l.forEach((b,i)=>h.setUint32(i*4,b.size,true));return new Blob([h,...l],{type:'x/fotos'})};
+async function unpackF(b){const h=new DataView(await b.slice(0,12).arrayBuffer()),o=[];let p=12;for(let i=0;i<3;i++){const n=h.getUint32(i*4,true);if(n)o.push(b.slice(p,p+=n,'image/jpeg'))}return o}
+const laadImg=b=>new Promise((y,n)=>{const im=new Image();im.onload=()=>y(im);im.onerror=()=>n(Error('foto'));im.src=URL.createObjectURL(b)});
+async function setFotos(l){const my=++fTok;fotos.forEach(f=>URL.revokeObjectURL(f.im.src));fotos=[];if(!l?.length)return;const o=await Promise.all(l.map(laadImg));if(my===fTok)fotos=o.map(im=>({im}))}
+function fetchFotos(){setFotos(null);fFail=false;if(card.foto){const ref=card.foto,go=n=>getVoice(ref).then(unpackF).then(l=>{if(card.foto===ref)return setFotos(l)}).catch(e=>{if(card.foto!==ref)return;if(n&&!/404|403/.test(e.message))setTimeout(()=>go(n-1),1500);else fFail=true});go(3)}}
+// foto met witte rand, een keer getekend op de maat van dit scherm
+function kader(f){const k=W+'x'+H+'x'+D;if(f.k===k)return f.o;f.k=k;const bw=Math.min(W*.84,560*S)-20*S,bh=H*.6-20*S,z=Math.min(bw/f.im.naturalWidth,bh/f.im.naturalHeight),w=f.im.naturalWidth*z,h=f.im.naturalHeight*z,r=10*S,m=18*S,o=f.o=document.createElement('canvas');
+  f.w=w+2*(r+m);f.h=h+2*(r+m);o.width=f.w*D;o.height=f.h*D;const q=o.getContext('2d');q.scale(D,D);q.imageSmoothingQuality='high';q.shadowColor='#000000b0';q.shadowBlur=14*S*D;q.shadowOffsetY=5*S*D;q.fillStyle='#fffdf8';q.fillRect(m,m,w+2*r,h+2*r);q.shadowColor='transparent';q.drawImage(f.im,m+r,m+r,w,h);return o}
+const zacht=p=>p<.5?4*p**3:1-(-2*p+2)**3/2;
+// foto i draait van klein naar groot binnen; de vorige schuift klein naar boven, zodat ze aan het eind samen in beeld staan
+function tekenFotos(fa,f){const n=fotos.length,t=T-fT;for(let i=0;i<n;i++){const a=t-i*fDuur;if(a<0)break;const F_=fotos[i],o=kader(F_),p=cl(a/1.7,0,1),e=1-(1-p)**3,weg=i<n-1?zacht(cl((a-fDuur)/1.1,0,1)):0,my=i?H*.6:H*.5;
+    const x=cx+(W*(i?.74:.26)-cx)*weg,y=my+(H*.215-my)*weg,z=(calm?1:(.03+.97*e)*(1+.07*Math.sin(p*Math.PI)))*(1+.035*cl(a/fDuur,0,1))*(1-.57*weg)*(1+.35*f*f);
+    g.save();g.globalAlpha=fa*Math.min(1,p*(calm?1:5));g.translate(x,y);g.rotate(TILT[i]+(calm?0:(i%2?1:-1)*(1-e)*TAU*2));g.scale(z,z);g.drawImage(o,-F_.w/2,-F_.h/2,F_.w,F_.h);g.restore();
+    if(fN===i&&a>=0){fN=i+.5;nz('bandpass',350,1700,.5,1.1)}if(fN===i+.5&&p>.8){fN=i+1;ding(i*2);buzz(20);if(!calm)for(const d of[-1,1])burst(x+d*W*.4,y-H*.2,34,.5,1)}}g.globalAlpha=1}
+// elke beeldstap tijdens de wens: beginnen zodra het kan, en de wens laten staan tot stem en foto's klaar zijn
+function voiceStep(){const t=T-wishT,laat=t>vStart+8,wF=card.foto&&!fFail&&!fotos.length&&!laat;
+  if(vSt==='wacht'){if(!vBlob&&(vFail||!card.op||laat))vSt='';else if(vBlob&&t>vStart&&!wF)voicePlay()}
+  if(!fT&&fotos.length&&t>vStart&&vSt!=='wacht'&&T<=fadeT){const d=vSt==='speelt'?vBuf?.duration||vA.duration:0,n=fotos.length;fT=T;fN=0;fDuur=d>0&&d<99?cl((d-.4)/n,2.7,12):3.6}
+  if(fT)fadeT=Math.max(fadeT,fT+fotos.length*fDuur+1.4);
+  if((wF||vSt==='wacht'||vSt==='speelt')&&t<55)fadeT=Math.max(fadeT,T+.8)}
 const setVoice=b=>{vBlob=b;vBuf=null;if(b)b.arrayBuffer().then(x=>new OfflineAudioContext(1,1,44100).decodeAudioData(x,y=>vBuf=y,()=>{})).catch(()=>{})};
 function fetchVoice(){setVoice(null);vFail=false;if(card.op){const ref=card.op,go=n=>getVoice(ref).then(b=>{if(card.op===ref)setVoice(b)}).catch(e=>{if(n&&!/404|403/.test(e.message))setTimeout(()=>go(n-1),1500);else vFail=true});go(3)}}
 let card=dec(location.hash)||BASE;
+/* ---------- bedrijfskaart: ?b=naam laadt bedrijf/naam/kaart.json met logo.png en merk.png (zie README) ---------- */
+const bId=/^[a-z0-9-]{1,40}$/.exec(new URLSearchParams(location.search).get('b')||'')?.[0];let BZ=null;
+const plaat=u=>new Promise((y,n)=>{const i=new Image();i.onload=()=>y(i);i.onerror=n;i.src=u});
+async function laadBedrijf(){const m='bedrijf/'+bId+'/',a=await fetch(m+'kaart.json');if(!a.ok)throw 0;const j=await a.json(),[logo,merk]=await Promise.all([plaat(m+'logo.png'),plaat(m+'merk.png')]);BZ={...j,logo,merk};
+  Object.assign(BASE,{msg:j.boodschap,from:j.van});IDEAS[2]=j.boodschap;$('msg').value=j.boodschap;$('from').value=j.van;$('blogo').src=logo.src;$('blogo').alt=j.naam;$('blogo').hidden=false;huid=null;
+  if(j.site){$('biz').href=j.site;$('biz').target='_blank';$('biz').rel='noopener';$('biz').innerHTML='Met de groeten van <b></b>';$('biz').querySelector('b').textContent=j.naam}}
+const thuis=()=>{const u=location.href.split(/[?#]/)[0];return BZ?new URL('bedrijf/'+bId+'/',u).href:u};
 
 /* ---------- geluid ---------- */
 let ac,master,noise,hiss,on=true;
@@ -345,6 +376,7 @@ function drawTown(){
 /* ---------- toestand ---------- */
 let st='idle',T=0,timers=[],stage=0,match,fuse,burn,dog,car,carV,muffs,alt,lift,rk,parts=[],smoke=[],floats=[],txt=[],lines=[],flash=0,shake=0,wind=0,cut=0,crisp=0,sky=0,skyC,skyX,skyY,busy,launched,back,bits=[],rings=[],dust=[],obs=[],nextObs,passed,glitch=0,shootAt,wishing=0,wishT=0,fadeT=0,zoom=0,pts,got,ready,shown,flyT=0;
 const after=(s,f)=>timers.push([T+s,f]);
+let wz=0;
 let sayId=0;
 function say(t,s=2.4){const e=$('say');e.hidden=true;e.className='';if(!t)return;void e.offsetWidth;e.textContent=t;e.hidden=false;const id=++sayId;after(s,()=>{if(id===sayId)e.className='out'});after(s+.8,()=>{if(id===sayId)e.hidden=true})}
 const hint=t=>$('hint').textContent=t;
@@ -353,7 +385,7 @@ const box=()=>({x:cx+112*S,y:GY-11*S}), home=()=>({x:cx+138*S,y:GY-72*S}), baske
 const total=()=>Math.round(pts.lont+pts.hond+pts.vlucht);
 const pop=(x,y,t,ok=1)=>{const m=/^(.*?)\s*([+-]\d+)$/.exec(t);floats.push({x,y,a:m?m[1]:t,b:m?m[2]:'',l:2,c:ok?'#ffd36b':'#ff8a80'})};
 function reset(){
-  st='idle';timers=[];stopUit=0;if(lampen===3)lampen=0;stage=0;match={...home(),tx:home().x,ty:home().y,lit:0,p:0,used:0,drag:false};fuse=1;burn=false;car=-2;carV=0;muffs=0;alt=0;lift=0;parts=[];smoke=[];floats=[];txt=[];lines=[];wishing=zoom=flash=shake=wind=cut=crisp=sky=0;busy=false;launched=false;back=false;bits=[];rings=[];dust=[];obs=[];nextObs=0;passed=0;glitch=0;
+  st='idle';fT=0;timers=[];stopUit=0;if(lampen===3)lampen=0;stage=0;match={...home(),tx:home().x,ty:home().y,lit:0,p:0,used:0,drag:false};fuse=1;burn=false;car=-2;carV=0;muffs=0;alt=0;lift=0;parts=[];smoke=[];floats=[];txt=[];lines=[];wishing=zoom=flash=shake=wind=cut=crisp=sky=0;busy=false;launched=false;back=false;bits=[];rings=[];dust=[];obs=[];nextObs=0;passed=0;glitch=0;
   dog={x:basket(),m:'sit',w:5,dir:1,ph:0,miss:0,ball:null};pts={lont:0,hond:200,vlucht:0};got=[];ready=T;shown=0;
   rk={x:cx,y:GY-92*S,a:0,tx:cx,ty:H*.68,spin:0,safe:0,rot:0};hissOff();
   $('say').hidden=$('hud').hidden=$('biz').hidden=$('res').hidden=$('wens').hidden=$('ans').hidden=true;stem(0);$('intro').hidden=false;$('hi').textContent='Een vuurpijl voor '+card.to;idleHint();$('again').hidden=true;$('make').hidden=!!dec(location.hash);instUI();
@@ -430,11 +462,11 @@ function bang(){
 }
 function wish(again){
   wishing=1;crisp=0;$('biz').hidden=$('res').hidden=$('again').hidden=$('make').hidden=$('wens').hidden=$('ans').hidden=true;hint('');floats=[];$('say').hidden=true;layout(false,again);wishT=T;
-  const klaar=Math.max(...lines.map(l=>l.d))+2.5;fadeT=T+klaar+cl(card.msg.length*.065,4,8.5);stem(again?.4:1.5);
+  const klaar=Math.max(...lines.map(l=>l.d))+2.5;fadeT=T+klaar+cl(card.msg.length*.065,4,8.5);const mf=card.foto&&!fFail;fT=0;wz=0;stem(mf?klaar-1+cl(card.msg.length*.035,1,3.6):again?.4:1.5);
 }
 const rank=n=>n>=900?'Vuurwerkmeester':n>=750?'Gediplomeerd pijlenprof':n>=550?'Enthousiaste amateur':'Blijf bij sterretjes';
 function result(){
-  hint(card.op&&vFail?'De gesproken wens is niet meer beschikbaar.':'');$('wens').hidden=false;
+  hint(card.op&&vFail||card.foto&&fFail?(card.op&&card.foto?"De stem en foto's zijn":card.foto?"De foto's zijn":'De gesproken wens is')+' niet meer beschikbaar.':'');$('wens').hidden=false;
 
   const n=total();
   $('rank').textContent=rank(n);$('ans').hidden=!!card.eigen;
@@ -454,12 +486,13 @@ function layout(still,rustig){
   const wrap=(s,px)=>{m.font='800 '+px+'px '+F;const o=[];let l='';for(const w of s.split(/\s+/)){const n=l?l+' '+w:w;if(m.measureText(n).width>mw&&l){o.push(l);l=w}else l=n}if(l)o.push(l);return o};
   const fit=(s,max)=>{let p=max;m.font='800 '+p+'px '+F;const w=m.measureText(s).width;return w>mw?p*mw/w:p};
   const yp=Math.min(fit(''+YEAR,170*S),(bot-top)*.27),vp=fit('Voor '+card.to,36*S),fp=card.from?fit('Groetjes, '+card.from,31*S):0;
-  const left=bot-top-yp*.95-vp*1.5-fp*1.9;let p=72*S,L;for(;p>13;p--){L=wrap(card.msg,p);if(L.length*p*1.22<=left&&L.every(l=>(m.font='800 '+p+'px '+F,m.measureText(l).width<=mw)))break}
+  const lh=BZ?Math.min(74*S,(bot-top)*.17):0,left=bot-top-yp*.95-vp*1.5-fp*1.9-lh*1.25;let p=72*S,L;for(;p>13;p--){L=wrap(card.msg,p);if(L.length*p*1.22<=left&&L.every(l=>(m.font='800 '+p+'px '+F,m.measureText(l).width<=mw)))break}
   let y=top+Math.max(0,(left-L.length*p*1.22)/2);
   const add=(s,px,col,d)=>{y+=px*1.0;lines.push({s,px,y,col,d,x:cx});y+=px*.22};
   add('Voor '+card.to,vp,'#fff6e6',.5);add(''+YEAR,yp*.92,'#ffd36b',.7);y-=yp*.08;
   L.forEach((l,i)=>add(l,p,'#fff6e6',2+i*.35));y+=fp*.4;if(fp)add('Groetjes, '+card.from,fp,'#5fe3d0',2.4+L.length*.35);
-  lines.forEach(prerender);
+  if(lh){const o=document.createElement('canvas'),q=o.getContext('2d'),h=lh-14*S,w=h*BZ.logo.width/BZ.logo.height;o.width=W*D;o.height=lh*D;q.scale(D,D);q.fillStyle='#fff';q.beginPath();const x=cx-w/2-12*S;q.roundRect?q.roundRect(x,0,w+24*S,lh,10*S):q.rect(x,0,w+24*S,lh);q.fill();q.imageSmoothingQuality='high';q.drawImage(BZ.logo,cx-w/2,7*S,w,h);y+=lh*.2;lines.push({s:'',im:o,px:lh,pad:0,y:y+lh,col:'#fff6e6',d:2.8+L.length*.35,x:cx})}
+  lines.forEach(l=>l.im||prerender(l));
   if(still){crisp=1;lines.forEach(l=>l.a=1);return}
   if(rustig){lines.forEach((l,i)=>{l.a=0;l.d=i*.18;l.t=T-1+l.d});return} // tweede keer: alleen rustig infaden
   // letters bemonsteren tot vonken
@@ -486,7 +519,7 @@ const ball=(x,y,r,a,b)=>{const v=g.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,
 function oliebol(){g.rotate(Math.sin(T*1.3)*.25);ball(0,0,27,'#d98a42','#6d3515');ball(-15,12,10,'#c97a38','#6d3515');ball(17,-9,9,'#dc9048','#7a3d19');g.fillStyle='#3a1a0c';for(const[x,y]of[[-10,2],[9,10],[3,-8],[15,3],[-3,16]]){g.beginPath();g.ellipse(x,y,3,2.2,.4,0,TAU);g.fill()}g.fillStyle='#fffaf0';for(let i=0;i<34;i++){const a=i*2.4,q=Math.sqrt(i)*3.4;g.globalAlpha=.9-.018*i;g.beginPath();g.arc(-4+Math.cos(a)*q,-9+Math.sin(a)*q*.7,1.5,0,TAU);g.fill()}g.globalAlpha=1}
 function gull(){const f=Math.sin(T*7),w=(d,c0,c1)=>{g.fillStyle=lin(g,0,-20,d*54,0,c0,c1);g.beginPath();g.moveTo(d*2,-4);g.quadraticCurveTo(d*20,-22-f*16,d*34,-16-f*20);g.quadraticCurveTo(d*48,-12-f*22,d*62,-2-f*24);g.quadraticCurveTo(d*40,-4-f*12,d*10,8);g.fill()};
   w(-1,'#aebfc4','#39474d');g.fillStyle=lin(g,0,-8,0,14,'#ffffff','#b9c8cc');g.beginPath();g.moveTo(-34,-4);g.bezierCurveTo(-24,-14,0,-10,30,2);g.lineTo(44,2);g.lineTo(40,9);g.bezierCurveTo(10,18,-16,14,-34,2);g.fill();w(1,'#e4ecee','#4b5a60');g.fillStyle='#f2a93b';g.beginPath();g.moveTo(-33,-4);g.lineTo(-46,1);g.lineTo(-33,2);g.fill();g.fillStyle='#f6cf62';g.save();g.translate(-44,0);g.rotate(.25);g.fillRect(-2,0,4,17);g.restore();g.fillStyle='#12262b';g.beginPath();g.arc(-27,-4,1.8,0,TAU);g.fill()}
-function plane(){g.fillStyle='#8fa6ac';g.beginPath();g.moveTo(4,-4);g.lineTo(34,-30);g.lineTo(42,-30);g.lineTo(26,0);g.fill();g.fillStyle=lin(g,0,-12,0,14,'#ffffff','#dfe8ea','#8ea3aa');g.beginPath();g.moveTo(-64,3);g.bezierCurveTo(-60,-9,-44,-12,-30,-12);g.lineTo(46,-9);g.lineTo(66,-4);g.bezierCurveTo(50,8,0,13,-36,12);g.bezierCurveTo(-54,11,-62,9,-64,3);g.fill();g.fillStyle=lin(g,50,-36,60,-8,'#ff6a5e','#a51f25');g.beginPath();g.moveTo(40,-9);g.lineTo(56,-36);g.lineTo(66,-36);g.lineTo(62,-5);g.fill();g.fillStyle='#ffe2a3';for(let i=0;i<13;i++)g.fillRect(-36+i*6,-5,3,4);g.fillStyle='#17343c';g.beginPath();g.moveTo(-58,-4);g.lineTo(-47,-8);g.lineTo(-46,-3);g.lineTo(-58,-1);g.fill();g.fillStyle=lin(g,0,4,20,36,'#c5d3d7','#6d838a');g.beginPath();g.moveTo(-10,5);g.lineTo(26,36);g.lineTo(37,36);g.lineTo(18,5);g.fill();g.fillStyle='#566a71';rr(2,13,17,8,4);light(()=>{if(T%1.4<.18)glow('#ff4d4d',31,36,16);glow('#fff3d6',-62,4,20,.7)})}
+function plane(){if(BZ){const h=40,w=h*BZ.merk.width/BZ.merk.height+16,y=Math.sin(T*5)*2;g.strokeStyle='#dfe8ea';g.lineWidth=1.2;g.beginPath();g.moveTo(62,-6);g.lineTo(84,y-h/2);g.moveTo(62,-6);g.lineTo(84,y+h/2);g.stroke();g.fillStyle='#fff';rr(84,y-h/2-5,w,h+10,4);g.drawImage(BZ.merk,92,y-h/2,w-16,h)}g.fillStyle='#8fa6ac';g.beginPath();g.moveTo(4,-4);g.lineTo(34,-30);g.lineTo(42,-30);g.lineTo(26,0);g.fill();g.fillStyle=lin(g,0,-12,0,14,'#ffffff','#dfe8ea','#8ea3aa');g.beginPath();g.moveTo(-64,3);g.bezierCurveTo(-60,-9,-44,-12,-30,-12);g.lineTo(46,-9);g.lineTo(66,-4);g.bezierCurveTo(50,8,0,13,-36,12);g.bezierCurveTo(-54,11,-62,9,-64,3);g.fill();g.fillStyle=lin(g,50,-36,60,-8,'#ff6a5e','#a51f25');g.beginPath();g.moveTo(40,-9);g.lineTo(56,-36);g.lineTo(66,-36);g.lineTo(62,-5);g.fill();g.fillStyle='#ffe2a3';for(let i=0;i<13;i++)g.fillRect(-36+i*6,-5,3,4);g.fillStyle='#17343c';g.beginPath();g.moveTo(-58,-4);g.lineTo(-47,-8);g.lineTo(-46,-3);g.lineTo(-58,-1);g.fill();g.fillStyle=lin(g,0,4,20,36,'#c5d3d7','#6d838a');g.beginPath();g.moveTo(-10,5);g.lineTo(26,36);g.lineTo(37,36);g.lineTo(18,5);g.fill();g.fillStyle='#566a71';rr(2,13,17,8,4);light(()=>{if(T%1.4<.18)glow('#ff4d4d',31,36,16);glow('#fff3d6',-62,4,20,.7)})}
 function sat(){g.rotate(Math.sin(T*.6)*.18-.35);for(const d of[-1,1]){g.fillStyle='#8a9aa0';g.fillRect(d>0?14:-24,-2,10,4);const x=d>0?24:-68;g.fillStyle=lin(g,x,-14,x+44,14,'#4d9fc9','#123c63');g.fillRect(x,-14,44,28);g.strokeStyle='#cfe7f0a0';g.lineWidth=1;for(let i=0;i<=4;i++){g.beginPath();g.moveTo(x+i*11,-14);g.lineTo(x+i*11,14);g.stroke()}g.beginPath();g.moveTo(x,0);g.lineTo(x+44,0);g.stroke();g.strokeRect(x,-14,44,28)}g.fillStyle=lin(g,-15,0,15,0,'#fff0c2','#c89a45','#7a5520');g.fillRect(-15,-19,30,38);g.strokeStyle='#dfe9eb';g.lineWidth=2;g.beginPath();g.moveTo(0,-19);g.lineTo(0,-32);g.stroke();g.fillStyle=lin(g,-14,0,14,0,'#ffffff','#83979e');g.beginPath();g.arc(0,-38,14,.15,Math.PI-.15);g.fill();light(()=>{if(T%1.6<.25)glow('#5fe3d0',0,22,14)})}
 
 function balloon(){g.rotate(Math.sin(T*1.6)*.12);g.strokeStyle='#e6efec90';g.lineWidth=1.4;g.beginPath();g.moveTo(0,34);g.bezierCurveTo(9,48,-9,60,2,78);g.stroke();const v=g.createRadialGradient(-10,-14,3,0,0,36);v.addColorStop(0,'#ffc2dd');v.addColorStop(.35,'#f0569a');v.addColorStop(1,'#8c1a50');g.fillStyle=v;g.beginPath();g.moveTo(0,34);g.bezierCurveTo(-36,14,-34,-34,0,-34);g.bezierCurveTo(34,-34,36,14,0,34);g.fill();g.beginPath();g.moveTo(-5,38);g.lineTo(5,38);g.lineTo(0,32);g.fill();g.fillStyle='#fff';g.font='800 17px '+F;g.textAlign='center';g.fillText(YEAR,0,4)}
@@ -574,10 +607,12 @@ function matchbox(){
 
 /* ---------- figuren ---------- */
 const rr=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();g.fill()};
-let huid;function maakHuid(){ // het papier om de koker, uitgerold: 100 breed (rondom), 112 hoog
+let huid;function maakHuid(){if(BZ)return huidBZ(); // het papier om de koker, uitgerold: 100 breed (rondom), 112 hoog
   huid=document.createElement('canvas');huid.width=440;huid.height=448;const t=huid.getContext('2d');t.scale(4,4);t.fillStyle='#d42f36';t.fillRect(0,0,110,112);t.strokeStyle='#ffd98a';t.lineWidth=2.2;for(let x=-60;x<170;x+=12.5){t.beginPath();t.moveTo(x,112);t.lineTo(x+40,0);t.stroke()}
   t.fillStyle='#0f3f4c';t.fillRect(0,30,110,48);for(const y of[0,26,78,106]){const h=y===26||y===78?4:6;t.fillStyle=lin(t,0,y,0,y+h,'#fff0c2','#d9a441','#8a5a1c');t.fillRect(0,y,110,h)}
   t.fillStyle='#ffd36b';t.textAlign='center';t.font='800 13px '+F;for(const x of[25,75]){t.fillText(YEAR,x,62);const st5=(X,Y,q)=>{t.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,w=i%2?q*.42:q;t.lineTo(X+Math.cos(a)*w,Y+Math.sin(a)*w)}t.fill()};st5(x,43,6);st5(x+25,54,8);st5(x-25,54,8);t.fillRect(x-10,67,20,1.5)}}
+function huidBZ(){huid=document.createElement('canvas');huid.width=440;huid.height=448;const t=huid.getContext('2d');t.scale(4,4);t.fillStyle='#ffffff';t.fillRect(0,0,110,112);for(const[y,h,c]of[[0,9,BZ.kleur],[9,2.5,BZ.kleur2],[100.5,2.5,BZ.kleur2],[103,9,BZ.kleur]]){t.fillStyle=c;t.fillRect(0,y,110,h)}
+  t.fillStyle=BZ.kleur2;t.textAlign='center';t.font='800 40px '+F;const px=Math.min(21,40*82/t.measureText(BZ.naam).width);t.font='800 '+px+'px '+F;for(const x of[25,75]){t.save();t.translate(x,56);t.rotate(-Math.PI/2);t.fillText(BZ.naam,0,px*.36);t.restore()}}
 // draai: hoek om de as; p: +1 van iets boven gezien, -1 van onderen. Oorsprong: onderkant van de koker.
 function rocket(draai=0,p=1){
   if(!huid)maakHuid();const ap=Math.max(.04,Math.abs(p)),e1=4.4*ap,e2=5.8*ap,E=4.4*p,vin=v=>{for(let n=0;n<3;n++){const a=draai+n*TAU/3,z=Math.cos(a),q=Math.sin(a);if((z>0)!==v)continue;const L=v?.55+.45*Math.abs(q):.35;g.fillStyle=`rgb(${255*L|0},${206*L|0},${104*L|0})`;g.beginPath();g.moveTo(14*q,-36+E*z);g.quadraticCurveTo(28*q,-22+E*z*2,31*q,9+E*z*2);g.lineTo(27*q,6+E*z*2);g.lineTo(14*q,-3+E*z);g.fill();g.strokeStyle='#7a4d16';g.lineWidth=.8;g.stroke()}};
@@ -588,7 +623,7 @@ function rocket(draai=0,p=1){
   g.fillStyle='#00000059';g.beginPath();g.moveTo(-16,-112);g.ellipse(0,-112,16,e1,0,Math.PI,0,p>0);g.lineTo(16,-105);g.ellipse(0,-105,16,e1,0,0,Math.PI,p<0);g.fill();
   // kegel met meedraaiende banen
   const kap=()=>{g.beginPath();g.moveTo(-21,-113);g.quadraticCurveTo(-9,-134,0,-161);g.quadraticCurveTo(9,-134,21,-113);g.ellipse(0,-113,21,e2,0,0,Math.PI,p<0);g.closePath()};
-  g.save();kap();g.fillStyle='#2d8b97';g.fill();g.clip();for(let n=0;n<6;n++){const a=draai+n*TAU/6,b=a+.5;if(Math.cos(a+.25)<-.1)continue;const X=v=>21*Math.sin(cl(((v+Math.PI)%TAU+TAU)%TAU-Math.PI,-Math.PI/2,Math.PI/2));g.fillStyle='#ffd36b';g.beginPath();g.moveTo(0,-163);g.quadraticCurveTo(X(a)*.43,-134,X(a),-104);g.lineTo(X(b),-104);g.quadraticCurveTo(X(b)*.43,-134,0,-163);g.fill()}
+  g.save();kap();g.fillStyle=BZ?.kleur2||'#2d8b97';g.fill();g.clip();for(let n=0;n<6;n++){const a=draai+n*TAU/6,b=a+.5;if(Math.cos(a+.25)<-.1)continue;const X=v=>21*Math.sin(cl(((v+Math.PI)%TAU+TAU)%TAU-Math.PI,-Math.PI/2,Math.PI/2));g.fillStyle=BZ?.kleur||'#ffd36b';g.beginPath();g.moveTo(0,-163);g.quadraticCurveTo(X(a)*.43,-134,X(a),-104);g.lineTo(X(b),-104);g.quadraticCurveTo(X(b)*.43,-134,0,-163);g.fill()}
   g.fillStyle=lin(g,-21,0,21,0,'#00000078','#00000010','#ffffff90','#ffffff10','#00000030','#00000088','#000000b0');g.fillRect(-22,-165,44,64);g.restore();ball(0,-161,3,'#fff6d8','#b98325');vin(true);
 }
 function flame(x,y,k){const f=1+Math.sin(T*23)*.1+Math.sin(T*37)*.07,s=S*k;light(()=>{glow('#ff9a3c',x,y-12*s,62*s,.42);glow('#ffd36b',x,y-10*s,26*s,.7)});g.save();g.translate(x,y);g.rotate(-wind*.9+Math.sin(T*9)*.04);g.scale(s,s*f);for(const[a,b,q]of[['#ff6a2a00','#ff7a2e',1],['#ffc14a','#ffd36b',.68],['#fffbe8','#ffffff',.36]]){g.fillStyle=lin(g,0,-34*q,0,4,a,b);g.beginPath();g.moveTo(0,-36*q);g.bezierCurveTo(3*q,-22*q,9*q,-12*q,7.5*q,-2);g.bezierCurveTo(5*q,5*q,-5*q,5*q,-7.5*q,-2);g.bezierCurveTo(-9*q,-12*q,-2*q,-18*q,0,-36*q);g.fill()}g.restore()}
@@ -713,7 +748,7 @@ function frame(ms){
   }
   if(st==='dud'){rk.rot+=dt*.7;rk.a+=(Math.sin(T*3)*.12-rk.a)*dt*4;rk.y+=dt*14*S}
   if(back){alt=alt>.5?alt*Math.exp(-dt*2.6):0;lift+=((wishing?0:GY-(H-290))-lift)*Math.min(1,dt*2)}
-  if(st==='show'&&wishing&&dt){voiceStep();if(T>fadeT+2){wishing=crisp=0;lines=[];txt=[];result()}}
+  if(st==='show'&&wishing&&dt){voiceStep();if(T>fadeT+2){wishing=crisp=fT=0;lines=[];txt=[];result()}}
   if(st==='show'&&!wishing&&T>shootAt&&!calm){shootAt=T+R(1.3,2.6);burst(R(.06,.94)*W,R(.08,.5)*H,76,1);nz('lowpass',700,80,.18,.7)}
   if(!$('hud').hidden){const n=total()-(launched?0:pts.hond);shown+=(n-shown)*Math.min(1,dt*8);const v=''+Math.round(shown);if($('sc').textContent!==v)$('sc').textContent=v;const h=st==='fly'||st==='dud'?Math.round(alt)+' m hoog':'punten';if($('ht').textContent!==h)$('ht').textContent=h}
 
@@ -754,10 +789,10 @@ function frame(ms){
   // boodschap
   if(st==='show'&&wishing){
     // rustig groter worden, en aan het eind naar je toe komen en vervagen
-    const f=cl((T-fadeT)/1.9,0,1),z=.88+.12*cl((T-wishT)/(fadeT-wishT),0,1)+.4*f*f,fa=1-f,my=(GY+60)/2;
-    g.globalAlpha=.5*crisp*fa;g.fillStyle='#021014';g.fillRect(-40,-40,W+80,H+80);g.globalAlpha=1;g.save();g.translate(cx,my);g.scale(z,z);g.translate(-cx,-my);
+    const f=cl((T-fadeT)/1.9,0,1),z=(wz=Math.max(wz,.88+.12*cl((T-wishT)/(fadeT-wishT),0,1)))+.4*f*f,fe=1-f,fa=fe*(1-(fT?cl((T-fT)/.9,0,1):0)),my=(GY+60)/2;
+    g.globalAlpha=.5*crisp*fe;g.fillStyle='#021014';g.fillRect(-40,-40,W+80,H+80);g.globalAlpha=1;g.save();g.translate(cx,my);g.scale(z,z);g.translate(-cx,-my);
     for(const l of lines){if(l.t!==undefined)l.a=cl((T-l.t-1)/.8,0,1);if(!l.a)continue;crisp=Math.max(crisp,l.a);g.globalAlpha=l.a*fa;g.drawImage(l.im,0,l.y-l.px-l.pad,W,l.im.height/D)}
-    g.save();g.globalCompositeOperation='lighter';for(const p of txt){const t=T-p.l.t;if(t<0)continue;const out=1-Math.exp(-t*6),k=cl((t-.3)/.85,0,1),e=k<.5?4*k**3:1-(-2*k+2)**3/2,bx=p.x+Math.cos(p.an)*p.sp*out,by=p.y+Math.sin(p.an)*p.sp*out+t*t*12;const x=bx+(p.tx-bx)*e,y=by+(p.ty-by)*e;if(t<1.7)glow(p.l.col,x,y,p.z*3,t<1.2?1:(1.7-t)*2);else if(p.l.px>60){const v=Math.sin(T*1.7+p.ph*9);if(v>.97)glow('#fff3d6',x,y,p.z*3.4,(v-.97)*22*fa)}}g.restore();g.restore();g.globalAlpha=1}
+    g.save();g.globalCompositeOperation='lighter';for(const p of txt){const t=T-p.l.t;if(t<0)continue;const out=1-Math.exp(-t*6),k=cl((t-.3)/.85,0,1),e=k<.5?4*k**3:1-(-2*k+2)**3/2,bx=p.x+Math.cos(p.an)*p.sp*out,by=p.y+Math.sin(p.an)*p.sp*out+t*t*12;const x=bx+(p.tx-bx)*e,y=by+(p.ty-by)*e;if(t<1.7)glow(p.l.col,x,y,p.z*3,t<1.2?1:(1.7-t)*2);else if(p.l.px>60){const v=Math.sin(T*1.7+p.ph*9);if(v>.97)glow('#fff3d6',x,y,p.z*3.4,(v-.97)*22*fa)}}g.restore();g.restore();g.globalAlpha=1;if(fT)tekenFotos(fe,f)}
   g.restore();
   lens(dt);
   g.drawImage(vig,0,0,W,H);
@@ -802,9 +837,9 @@ $('wens').onclick=()=>wish(true);
 $('again').onclick=()=>{audio();restart()};
 
 /* ---------- kaart maken ---------- */
-let recBlob=null,recRef='';
-const val=()=>({to:$('to').value.trim()||'jou',msg:$('msg').value.trim().replace(/\s+/g,' ')||IDEAS[0],from:$('from').value.trim(),op:recRef});
-const url=()=>{let fr=true;try{fr=self!==top}catch{}return(fr&&HOSTED.startsWith('http')?HOSTED:location.href.split('#')[0])+'#'+enc(val())};
+let recBlob=null,recRef='',fBlobs=[],fRef='',busyF=false;
+const val=()=>({to:$('to').value.trim()||'jou',msg:$('msg').value.trim().replace(/\s+/g,' ')||IDEAS[0],from:$('from').value.trim(),op:recRef,foto:fRef});
+const url=()=>{let fr=true;try{fr=self!==top}catch{}return(fr&&HOSTED.startsWith('http')?HOSTED:thuis())+'#'+enc(val())};
 const sync=()=>{$('link').value=url();$('wa').href='https://wa.me/?text='+encodeURIComponent('Ik heb een vuurpijl voor je. Steek hem aan, houd de hond weg en kijk hoeveel punten je haalt: '+url());};
 const d=['',IDEAS[0],BASE.from];
 $('to').value=d[0];$('msg').value=d[1];$('from').value=d[2];
@@ -814,14 +849,25 @@ $('make').onclick=()=>{sync();$('dlg').showModal();$('dlg').scrollTop=0};$('clos
 /* ---------- gesproken wens: opnemen op het toestel, versturen als geluidsbestand ---------- */
 let rec=null,recTick=0;
 // alleen tonen als de opslag echt werkt
-if(navigator.mediaDevices?.getUserMedia&&window.MediaRecorder&&crypto.subtle)fetch(API+'/opnames/'+'0'.repeat(20)+'?key='+DB.k).then(a=>{if(a.status===404)return a.json().then(j=>{if(/Document/.test(j.error?.message))$('rec').hidden=false})}).catch(()=>{});
+if(crypto.subtle)fetch(API+'/opnames/'+'0'.repeat(20)+'?key='+DB.k).then(a=>{if(a.status===404)return a.json().then(j=>{if(/Document/.test(j.error?.message)){$('fot').hidden=false;$('rec').hidden=!(navigator.mediaDevices?.getUserMedia&&window.MediaRecorder)}})}).catch(()=>{});
 const recNote=t=>$('rnote').textContent=t;
 async function toWav(b){ // alleen nodig als de browser geen m4a kan maken; wav speelt overal af
   const a=new(window.AudioContext||window.webkitAudioContext)();try{const x=await new Promise(async(y,n)=>a.decodeAudioData(await b.arrayBuffer(),y,n)),o=new OfflineAudioContext(1,Math.ceil(x.duration*12000),12000),q=o.createBufferSource();q.buffer=x;q.connect(o.destination);q.start();
   const d=(await o.startRendering()).getChannelData(0),v=new DataView(new ArrayBuffer(44+d.length*2)),w=(p,t)=>[...t].forEach((k,i)=>v.setUint8(p+i,k.charCodeAt(0)));w(0,'RIFF');v.setUint32(4,36+d.length*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,12000,true);v.setUint32(28,24000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,d.length*2,true);
   for(let i=0;i<d.length;i++)v.setInt16(44+i*2,cl(d[i],-1,1)*32767,true);return new Blob([v],{type:'audio/wav'})}finally{a.close()}}
 let busyUp=false;
-function recUI(){const on=rec?.state==='recording',has=!!recBlob;$('rgo').textContent=on?'Stoppen':has?'Opnieuw opnemen':'Opnemen';$('rgo').style.background=on?'#0f5560':'';$('rgo').disabled=busyUp;$('rdel').hidden=$('rpl').hidden=on||!has||busyUp;for(const i of['wa','copy'])busyUp||on?$(i).setAttribute('aria-disabled',true):$(i).removeAttribute('aria-disabled');$('copy').disabled=busyUp||on;sync()}
+const deelUI=()=>{const b=busyUp||busyF||rec?.state==='recording';b?$('wa').setAttribute('aria-disabled',true):$('wa').removeAttribute('aria-disabled');$('copy').disabled=b;sync()};
+const verstuurd=()=>{for(const x of[recRef,fRef])if(x)gedeeld.add(x)};$('wa').addEventListener('click',verstuurd);
+/* foto's verkleinen op het toestel; daarmee verdwijnen ook plaats en tijd uit het bestand */
+async function klein(file){const im=await laadImg(file);try{for(const[m,q]of[[1280,.8],[1200,.68],[1080,.58],[900,.5],[700,.45]]){const z=Math.min(1,m/Math.max(im.naturalWidth,im.naturalHeight)),o=document.createElement('canvas');o.width=Math.max(1,im.naturalWidth*z);o.height=Math.max(1,im.naturalHeight*z);const t=o.getContext('2d');t.fillStyle='#fff';t.fillRect(0,0,o.width,o.height);t.imageSmoothingQuality='high';t.drawImage(im,0,0,o.width,o.height);const b=await new Promise(y=>o.toBlob(y,'image/jpeg',q));if(b&&b.size<300000)return b}throw Error('groot')}finally{URL.revokeObjectURL(im.src)}}
+const fNote=t=>$('fnote').textContent=t;
+function fotUI(){const h=$('fth');h.querySelectorAll('img').forEach(x=>URL.revokeObjectURL(x.src));h.replaceChildren(...fBlobs.map((b,i)=>{const d=document.createElement('div'),im=new Image(),k=document.createElement('button');im.src=URL.createObjectURL(b);im.alt='Foto '+(i+1);k.type='button';k.textContent='×';k.disabled=busyF;k.setAttribute('aria-label','Foto '+(i+1)+' weghalen');k.onclick=()=>{fBlobs.splice(i,1);fSync()};d.append(im,k);return d}));
+  h.hidden=!fBlobs.length;$('fgo').hidden=fBlobs.length>2;$('fgo').disabled=busyF;$('fgo').textContent=fBlobs.length?'Foto erbij':"Foto's kiezen";deelUI()}
+async function fSync(extra=''){const oud=fRef;busyF=true;fRef='';fotUI();try{if(fBlobs.length){fNote("Je foto's worden in de kaart gezet…");fRef=await putVoice(packF(fBlobs));fNote(extra||(fBlobs.length>1?"Klaar. Je foto's zitten":'Klaar. Je foto zit')+' in de kaart.')}else fNote(extra||'Maximaal 3. Ze draaien in beeld terwijl je stem klinkt.');dropVoice(oud)}catch{dropVoice(oud);fBlobs=[];fNote("Het is niet gelukt. Heb je internet? Kies je foto's nog eens.")}busyF=false;fotUI()}
+$('fgo').onclick=()=>$('fin').click();
+$('fin').onchange=async e=>{const l=[...e.target.files],pas=l.slice(0,3-fBlobs.length);e.target.value='';if(!pas.length)return;let fout=0;busyF=true;fotUI();fNote("Je foto's worden klaargemaakt…");for(const x of pas)try{fBlobs.push(await klein(x))}catch{fout++}
+  await fSync(fout?(fout>1?fout+" foto's konden":'Eén foto kon')+' niet geopend worden. Kies een andere.':l.length>pas.length?'Er passen 3 foto\'s in. De rest is niet meegenomen.':'')};
+function recUI(){const on=rec?.state==='recording',has=!!recBlob;$('rgo').textContent=on?'Stoppen':has?'Opnieuw opnemen':'Opnemen';$('rgo').style.background=on?'#0f5560':'';$('rgo').disabled=busyUp;$('rdel').hidden=$('rpl').hidden=on||!has||busyUp;deelUI()}
 const recStop=()=>{if(rec?.state==='recording')rec.stop()};
 const recWipe=()=>{dropVoice(recRef);recRef='';recBlob=null;if($('rpl').src)URL.revokeObjectURL($('rpl').src);$('rpl').removeAttribute('src');recNote('Maximaal 30 seconden.')};
 $('rgo').onclick=async()=>{if(rec?.state==='recording')return recStop();recWipe();let stream;
@@ -832,9 +878,9 @@ $('rgo').onclick=async()=>{if(rec?.state==='recording')return recStop();recWipe(
   rec.onstop=async()=>{clearInterval(recTick);stream.getTracks().forEach(t=>t.stop());try{let b=new Blob(bits,{type:aac?'audio/mp4':rec.mimeType});if(!b.size)throw 0;if(!aac)b=await toWav(b);recNote('Je opname wordt in de kaart gezet…');busyUp=true;recUI();recRef=await putVoice(b);recBlob=b;$('rpl').src=URL.createObjectURL(b);recNote('Klaar. Je stem zit in de kaart en klinkt vanzelf bij de boodschap.')}catch{recBlob=null;recRef='';recNote('Het is niet gelukt. Heb je internet? Probeer het nog eens.')}busyUp=false;recUI()};
   rec.start();recUI();const tel=()=>{const n=(performance.now()-t0)/1000|0;$('rgo').textContent='Stoppen 0:'+String(n).padStart(2,'0');if(n>=30)recStop()};tel();recTick=setInterval(tel,250);recNote('Spreek maar in.')};
 $('rdel').onclick=()=>{recWipe();recUI()};$('dlg').addEventListener('close',recStop);
-$('copy').onclick=async()=>{sync();try{await navigator.clipboard.writeText(url());$('note').textContent='Link gekopieerd. Plak hem in een bericht.'}catch{$('lw').hidden=false;$('link').focus();$('link').select();$('note').textContent='Houd de link ingedrukt om hem te kopiëren.'}};
-$('f').addEventListener('submit',e=>{e.preventDefault();card={...val(),eigen:1};setVoice(recRef?recBlob:null);vFail=false;$('dlg').close();restart()});
-addEventListener('hashchange',()=>{card=dec(location.hash)||BASE;fetchVoice();restart()});
+$('copy').onclick=async()=>{sync();verstuurd();try{await navigator.clipboard.writeText(url());$('note').textContent='Link gekopieerd. Plak hem in een bericht.'}catch{$('lw').hidden=false;$('link').focus();$('link').select();$('note').textContent='Houd de link ingedrukt om hem te kopiëren.'}};
+$('f').addEventListener('submit',e=>{e.preventDefault();card={...val(),foto:fBlobs.length?'eigen':'',eigen:1};setVoice(recRef?recBlob:null);vFail=fFail=false;setFotos(fBlobs.slice()).catch(()=>fFail=true);$('dlg').close();restart()});
+addEventListener('hashchange',()=>{card=dec(location.hash)||BASE;fetchVoice();fetchFotos();restart()});
 addEventListener('resize',()=>{size();if(st==='idle'){Object.assign(match,home());match.tx=match.x;match.ty=match.y}});
 
 /* ---------- installeren ---------- */
@@ -857,7 +903,7 @@ const rParts=[...$('help').querySelectorAll('p,h3,li')],rClear=()=>rParts.forEac
 function rUI(){$('rplay').className=rOn?'on':'';$('rplay').innerHTML=rOn?STOP:PLAY;$('rv').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===rG))}
 function rStop(){rOn=false;rTok++;rA.pause();rClear();rUI()}
 // elke alinea is een eigen opname: stem/f-00.mp3 (vrouw), stem/m-00.mp3 (man)
-const rA=new Audio();rA.preload='auto';const rSrc=n=>'stem/'+rG+'-'+String(n).padStart(2,'0')+'.mp3?v=28';
+const rA=new Audio();rA.preload='auto';const rSrc=n=>'stem/'+rG+'-'+String(n).padStart(2,'0')+'.mp3?v=50';
 function rStep(){if(!rOn)return;rClear();if(rN>=rParts.length)return rStop();const n=rN++,el=rParts[n],my=++rTok;el.classList.add('reading');el.scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'});
   rA.onended=()=>{if(rOn&&my===rTok)setTimeout(()=>{if(rOn&&my===rTok)rStep()},rParts[rN]?.tagName==='H3'?650:300)};
   const fout=()=>{if(my!==rTok)return;rStop();$('rplay').textContent='Lukt nu niet'};rA.onerror=fout;rA.src=rSrc(n);rA.play().catch(fout);if(rN<rParts.length)fetch(rSrc(rN)).catch(()=>{})}
@@ -871,7 +917,7 @@ document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog
 
 /* ---------- antwoord met score, terug naar de afzender; alles zit in de link ---------- */
 const check=a=>{let n=2027;for(const x of JSON.stringify(a))n=(n*31+x.codePointAt(0))%1679616;return n.toString(36)};
-const base=()=>{let fr=true;try{fr=self!==top}catch{}return fr&&HOSTED.startsWith('http')?HOSTED:location.href.split('#')[0]};
+const base=()=>{let fr=true;try{fr=self!==top}catch{}return fr&&HOSTED.startsWith('http')?HOSTED:thuis()};
 const aurl=()=>{const a=[$('an').value.trim()||'Iemand',$('at').value.trim().replace(/\s+/g,' '),card.from,Math.round(pts.lont),pts.hond,total()];return base()+'#'+pack('a',[...a,check(a)])};
 const aSync=()=>{const u=aurl(),n=total();$('alink').value=u;$('awa').href='https://wa.me/?text='+encodeURIComponent(`${$('at').value.trim()}\n\nIk haalde ${n} van de 1000 punten met jouw vuurpijl (${rank(n)}). Hier is het bewijs: ${u}`)};
 $('ans').onclick=()=>{$('ah').textContent='Antwoord aan '+(card.from||'de afzender');$('as').textContent=total()+' punten';if(!$('an').value&&card.to!=='jou')$('an').value=card.to;if(!$('at').value)$('at').value='Dank je wel! Jij ook een knallend '+YEAR+'!';$('anote').textContent='';aSync();$('adlg').showModal();$('adlg').scrollTop=0};
@@ -884,7 +930,8 @@ $('cplay').onclick=()=>$('cert').close();
 $('cmake').onclick=()=>{$('to').value=$('cn').textContent;$('cert').close();$('make').click()};
 addEventListener('hashchange',showCert);
 
-size();reset();requestAnimationFrame(frame);showCert();fetchVoice();
+const start=()=>{card=dec(location.hash)||BASE;size();reset();requestAnimationFrame(frame);showCert();fetchVoice();fetchFotos()};
+if(bId)laadBedrijf().catch(()=>{}).then(start);else start();
 try{document.fonts.load('800 40px Outfit')}catch{}
 }
 </script>

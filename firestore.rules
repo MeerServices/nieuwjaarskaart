@@ -1,7 +1,7 @@
 rules_version = "2";
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Gesproken wensen, versleuteld. Alleen op te halen met het geheime nummer uit de link,
+    // Gesproken wensen en foto's, versleuteld. Alleen op te halen met het geheime nummer uit de link,
     // tot 30 dagen na het opnemen. Niemand kan een lijst opvragen.
     match /opnames/{id} {
       allow get: if resource == null
