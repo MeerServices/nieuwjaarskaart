@@ -1,0 +1,19 @@
+{
+  "naam": "Feestwinkel Vonk",
+  "voorbeeld": true,
+  "kleur": "#e0457b",
+  "kleur2": "#3b1d6e",
+  "boodschap": "Dit jaar geen pijlen, wel sterretjes. Een sprankelend nieuw jaar!",
+  "van": "Feestwinkel Vonk",
+  "prijs": {
+    "wat": "een sterretjespakket",
+    "uitleg": "Vol sterretjes, knalerwten en trektouwtjes. Allemaal licht vuurwerk van categorie F1, dat gewoon mag.",
+    "vraag": "Wat wil jij in 2027 laten knallen?",
+    "aantal": 5,
+    "waarde": 100,
+    "tot": "2027-01-03",
+    "bekend": "2027-01-10",
+    "ophalen": "Je haalt je pakket op in de winkel.",
+    "app": "31600000000"
+  }
+}

@@ -17,6 +17,8 @@ Een map `2027/bedrijf/<naam>/` met:
 - `logo.png` (volledig logo) en `merk.png` (alleen het beeldmerk, voor achter het vliegtuig), allebei met doorzichtige achtergrond.
 - `index.html` en `voorbeeld.jpg`: het adres dat je deelt, met het voorbeeld voor WhatsApp.
 
+Winactie (antwoord en win): zet `prijs` in `kaart.json`, zie `voorbeeld-feestwinkel` (WhatsApp, `app` met landnummer) en `voorbeeld-lunchroom` (e-mail, `mail`). `waarde` is de totale waarde van alle prijzen. Na de datum `tot` verdwijnt de knop vanzelf. Met `voorbeeld: true` wordt er niets verstuurd en staat er een label op de kaart; haal dat weg voor een echte klant. Deelnames gaan rechtstreeks naar het bedrijf en worden hier niet bewaard.
+
 Voorbeeld: https://meerservices.github.io/nieuwjaarskaart/2027/bedrijf/meerservices/
 
 ## Geluid

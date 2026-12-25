@@ -57,6 +57,9 @@ button.alt,.btn.alt{background:var(--paper);color:var(--ink)}
 #btns:not(:has(button:not([hidden])~button:not([hidden]))){width:auto}#btns:not(:has(button:not([hidden])~button:not([hidden]))) button{padding-inline:34px}
 #btns svg{width:25px;height:25px;fill:none;stroke:#ffd36b;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #foot button,#snd{pointer-events:auto}
+#win{width:min(100%,430px);justify-content:flex-start;gap:14px;padding:10px 16px;border-radius:16px;background:linear-gradient(#ffe08a,#f3b63f);color:#2a1a02;text-align:left;box-shadow:0 8px 24px #0007;animation:up .5s .25s cubic-bezier(.2,.9,.3,1) both}#win svg{flex:none;width:32px;height:32px;fill:none;stroke:#a51f25;stroke-width:1.7;stroke-linejoin:round}#win b{display:block;font:800 18px/1.15 Outfit,system-ui,sans-serif}#win small{font-size:14px;font-weight:500}
+@media (max-height:780px){#intro:has(#blogo:not([hidden])) p{display:none}}
+#vb{display:table;margin:0 auto 10px;padding:4px 12px;border-radius:99px;background:#ffd36b;color:#2a1a02;font-size:14px;font-weight:700}
 #biz{pointer-events:auto;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 6px;min-height:44px;margin-bottom:-10px;padding:6px 14px;font-size:14px;color:var(--paper);text-decoration:none;text-shadow:0 0 4px #021014,0 1px 3px #021014}#biz b{color:#ffd36b;text-decoration:underline;text-underline-offset:3px}
 #hud:not([hidden])~#info{display:none}#info{left:12px;pointer-events:auto}#snd{right:12px}
 #snd,#info{position:fixed;top:10px;min-height:44px;padding:8px 14px;background:#0c3d48;color:var(--paper);font-size:14px}
@@ -73,10 +76,10 @@ button.alt,.btn.alt{background:var(--paper);color:var(--ink)}
 </style>
 <div id="hud" hidden><b id="sc">0</b><span id="ht">punten</span></div>
 <button id="info" class="top" type="button">Uitleg</button>
-<div id="intro"><img id="blogo" alt="" hidden><h1 id="hi"></h1><p>Strijk een lucifer aan, houd de hond weg en stuur de pijl: pak groen, ontwijk rood. Haal jij 1000 punten?</p></div>
+<div id="intro"><span id="vb" hidden>Voorbeeld, geen echte actie</span><img id="blogo" alt="" hidden><h1 id="hi"></h1><p>Strijk een lucifer aan, houd de hond weg en stuur de pijl: pak groen, ontwijk rood. Haal jij 1000 punten?</p></div>
 <div id="say" role="status" hidden></div>
 <button id="snd" type="button" aria-pressed="true">Geluid aan</button>
-<div id="foot"><p id="hint"></p><section id="res" aria-label="Je score" hidden><div><span id="pt">0</span><span id="rank"></span></div><ul id="rows"></ul></section><div id="btns"><button id="again" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.500h4.500"/></svg><span>Opnieuw</span></button><button id="wens" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15.300 4 9.700A4.200 4.200 0 0 1 12 7.600a4.200 4.200 0 0 1 8 2.100C20 15.300 12 20 12 20z"/></svg><span>Wens</span></button><button id="ans" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5M4 12h9a7 7 0 0 1 7 7"/></svg><span>Antwoord</span></button><button id="make" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19zM14 6.500l3.500 3.500"/></svg><span>Maak kaart</span></button><button id="inst" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 10.500L12 15l4.500-4.500M5 20h14"/></svg><span>Installeer</span></button></div><a id="biz" hidden href="mailto:info@meerservices.nl?subject=Nieuwjaarskaart%20voor%20mijn%20bedrijf&amp;body=Hallo%20MeerServices%2C%0A%0AIk%20wil%20graag%20meer%20weten%20over%20zo%27n%20vuurpijlkaart%20voor%20mijn%20bedrijf.%0A%0ABedrijf%3A%20%0ATelefoon%3A%20">Ook zo'n kaart voor je bedrijf? <b>MeerServices</b></a></div>
+<div id="foot"><p id="hint"></p><section id="res" aria-label="Je score" hidden><div><span id="pt">0</span><span id="rank"></span></div><ul id="rows"></ul></section><button id="win" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C10 2 5 3 6.500 6 7 7 9 7 12 7zM12 7c2-5 7-4 5.500-1C17 7 15 7 12 7z"/></svg><span><b id="wt"></b><small>Geef antwoord en doe gratis mee</small></span></button><div id="btns"><button id="again" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.500h4.500"/></svg><span>Opnieuw</span></button><button id="wens" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15.300 4 9.700A4.200 4.200 0 0 1 12 7.600a4.200 4.200 0 0 1 8 2.100C20 15.300 12 20 12 20z"/></svg><span>Wens</span></button><button id="ans" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5M4 12h9a7 7 0 0 1 7 7"/></svg><span>Antwoord</span></button><button id="make" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19zM14 6.500l3.500 3.500"/></svg><span>Maak kaart</span></button><button id="inst" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 10.500L12 15l4.500-4.500M5 20h14"/></svg><span>Installeer</span></button></div><a id="biz" hidden href="mailto:info@meerservices.nl?subject=Nieuwjaarskaart%20voor%20mijn%20bedrijf&amp;body=Hallo%20MeerServices%2C%0A%0AIk%20wil%20graag%20meer%20weten%20over%20zo%27n%20vuurpijlkaart%20voor%20mijn%20bedrijf.%0A%0ABedrijf%3A%20%0ATelefoon%3A%20">Ook zo'n kaart voor je bedrijf? <b>MeerServices</b></a></div>
 
 <style>
 dialog{border:0;padding:0;margin:auto;width:min(94vw,440px);max-height:94%;border-radius:20px;background:var(--paper);color:var(--ink);overflow:auto;-webkit-user-select:text;user-select:text}
@@ -128,7 +131,7 @@ form .alt{background:#0f5560;color:#fff}
 #dkm{width:100%;gap:10px}#dkm svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#dank .kl{font-size:14px}.cr{padding:16px 18px 20px;text-align:center;font-size:14px}
 #ins ol{padding:0 18px 6px 40px}#ins li{margin:12px 0}#ins p{margin:0;padding:0 18px 20px}#ins svg{width:24px;height:24px;vertical-align:-6px;fill:none;stroke:#0a62d0;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 </style>
-<dialog id="uit" class="sheet" aria-labelledby="uh"><div class="hd"><span id="uh">Uitleg <small>versie 5.0</small></span><button type="button" data-x>Sluiten</button></div>
+<dialog id="uit" class="sheet" aria-labelledby="uh"><div class="hd"><span id="uh">Uitleg <small>versie 5.1</small></span><button type="button" data-x>Sluiten</button></div>
 <div id="read"><button type="button" id="rplay"></button><button type="button" id="rprev" aria-label="Vorige hoofdstuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5l-9 7 9 7z"/></svg></button><button type="button" id="rnext" aria-label="Volgende hoofdstuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l9 7-9 7z"/></svg></button>
 <span id="rv" role="group" aria-label="Stem"><button type="button" data-g="f" aria-label="Vrouwenstem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></svg></button><button type="button" data-g="m" aria-label="Mannenstem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="14" r="5"/><path d="M14 10l6-6M15 4h5v5"/></svg></button></span></div>
 <div id="help">
@@ -171,6 +174,17 @@ form .alt{background:#0f5560;color:#fff}
 <button id="ax" type="button" class="alt">Sluiten</button>
 <label id="alw" hidden>Link naar je antwoord<input id="alink" readonly></label>
 <p id="anote" role="status" style="margin:0;font-size:14px"></p>
+</form></dialog>
+<style>#wf p,#wf ul{margin:0}#wf ul{padding-left:20px;font-size:15px;display:grid;gap:3px}#wf .ok{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:500}#wf .ok input{flex:none;width:24px;height:24px;margin:0;accent-color:#0f5560}#wpre{white-space:pre-wrap;background:#d5e6e4;border-radius:12px;padding:12px 14px;font-size:15px;overflow-wrap:anywhere}</style>
+<dialog id="wdlg" aria-labelledby="wh"><form id="wf">
+<h2 id="wh"></h2><p id="wo"></p>
+<label><span id="wq"></span><textarea id="wa_" maxlength="300" required></textarea></label>
+<label>Jouw naam<input id="wn" maxlength="40" autocomplete="name" required></label>
+<label class="ok"><input id="w18" type="checkbox" required>Ik ben 18 jaar of ouder</label>
+<button type="submit" id="wgo" style="background:#177245"></button>
+<p id="wnote" role="status" hidden></p><p id="wpre" hidden></p>
+<h3 style="margin:4px 0 0;font:800 18px/1.2 Outfit,system-ui,sans-serif">Zo werkt het</h3><ul id="wr"></ul>
+<button type="button" class="alt" data-x>Sluiten</button>
 </form></dialog>
 <dialog id="cert" aria-labelledby="ch"><div class="in"><h2 id="ch">Bewijs van lancering</h2><p id="cn"></p><p>haalde</p><p id="cs"></p><p id="cr"></p><p id="cb"></p><p id="cq"></p><p id="cg"></p><div class="bt"><button id="cplay" type="button">Zelf spelen</button><button id="cmake" type="button" style="background:var(--paper);color:var(--ink)">Kaart terugsturen</button></div></div></dialog>
 <script>
@@ -240,7 +254,7 @@ let card=dec(location.hash)||BASE;
 const bId=/^[a-z0-9-]{1,40}$/.exec(new URLSearchParams(location.search).get('b')||'')?.[0];let BZ=null;
 const plaat=u=>new Promise((y,n)=>{const i=new Image();i.onload=()=>y(i);i.onerror=n;i.src=u});
 async function laadBedrijf(){const m='bedrijf/'+bId+'/',a=await fetch(m+'kaart.json');if(!a.ok)throw 0;const j=await a.json(),[logo,merk]=await Promise.all([plaat(m+'logo.png'),plaat(m+'merk.png')]);BZ={...j,logo,merk};
-  Object.assign(BASE,{msg:j.boodschap,from:j.van});IDEAS[2]=j.boodschap;$('msg').value=j.boodschap;$('from').value=j.van;$('blogo').src=logo.src;$('blogo').alt=j.naam;$('blogo').hidden=false;huid=null;
+  Object.assign(BASE,{msg:j.boodschap,from:j.van});IDEAS[2]=j.boodschap;$('msg').value=j.boodschap;$('from').value=j.van;$('blogo').src=logo.src;$('blogo').alt=j.naam;$('blogo').hidden=false;huid=null;$('vb').hidden=!j.voorbeeld;if(j.prijs)winVul();
   if(j.site){$('biz').href=j.site;$('biz').target='_blank';$('biz').rel='noopener';$('biz').innerHTML='Met de groeten van <b></b>';$('biz').querySelector('b').textContent=j.naam}}
 const thuis=()=>{const u=location.href.split(/[?#]/)[0];return BZ?new URL('bedrijf/'+bId+'/',u).href:u};
 
@@ -388,7 +402,7 @@ function reset(){
   st='idle';fT=0;timers=[];stopUit=0;if(lampen===3)lampen=0;stage=0;match={...home(),tx:home().x,ty:home().y,lit:0,p:0,used:0,drag:false};fuse=1;burn=false;car=-2;carV=0;muffs=0;alt=0;lift=0;parts=[];smoke=[];floats=[];txt=[];lines=[];wishing=zoom=flash=shake=wind=cut=crisp=sky=0;busy=false;launched=false;back=false;bits=[];rings=[];dust=[];obs=[];nextObs=0;passed=0;glitch=0;
   dog={x:basket(),m:'sit',w:5,dir:1,ph:0,miss:0,ball:null};pts={lont:0,hond:200,vlucht:0};got=[];ready=T;shown=0;
   rk={x:cx,y:GY-92*S,a:0,tx:cx,ty:H*.68,spin:0,safe:0,rot:0};hissOff();
-  $('say').hidden=$('hud').hidden=$('biz').hidden=$('res').hidden=$('wens').hidden=$('ans').hidden=true;stem(0);$('intro').hidden=false;$('hi').textContent='Een vuurpijl voor '+card.to;idleHint();$('again').hidden=true;$('make').hidden=!!dec(location.hash);instUI();
+  $('say').hidden=$('hud').hidden=$('biz').hidden=$('win').hidden=$('res').hidden=$('wens').hidden=$('ans').hidden=true;stem(0);$('intro').hidden=false;$('hi').textContent='Een vuurpijl voor '+card.to;idleHint();$('again').hidden=true;$('make').hidden=!!dec(location.hash);instUI();
 }
 const tip=()=>({x:cx+(8+70*fuse)*S,y:GY-(98-6*fuse+Math.sin(fuse*3.1)*-10)*S});
 
@@ -461,7 +475,7 @@ function bang(){
   after(2.2,()=>{burst(W*.5,H*.16,140,1.5,1);boom(.75);shake=calm?0:14});shootAt=T+3.6;
 }
 function wish(again){
-  wishing=1;crisp=0;$('biz').hidden=$('res').hidden=$('again').hidden=$('make').hidden=$('wens').hidden=$('ans').hidden=true;hint('');floats=[];$('say').hidden=true;layout(false,again);wishT=T;
+  wishing=1;crisp=0;$('biz').hidden=$('win').hidden=$('res').hidden=$('again').hidden=$('make').hidden=$('wens').hidden=$('ans').hidden=true;hint('');floats=[];$('say').hidden=true;layout(false,again);wishT=T;
   const klaar=Math.max(...lines.map(l=>l.d))+2.5;fadeT=T+klaar+cl(card.msg.length*.065,4,8.5);const mf=card.foto&&!fFail;fT=0;wz=0;stem(mf?klaar-1+cl(card.msg.length*.035,1,3.6):again?.4:1.5);
 }
 const rank=n=>n>=900?'Vuurwerkmeester':n>=750?'Gediplomeerd pijlenprof':n>=550?'Enthousiaste amateur':'Blijf bij sterretjes';
@@ -472,7 +486,7 @@ function result(){
   $('rank').textContent=rank(n);$('ans').hidden=!!card.eigen;
   const sm=document.createElement('small');sm.textContent='van de 1000 punten';$('rank').append(sm);
   $('rows').innerHTML=[['Lont',pts.lont,300],['Hond',pts.hond,200],['Vlucht',Math.round(pts.vlucht),500]].map(([a,b,m])=>`<li>${a}<br>${b}/${m}<i style="--w:${b/m*100}%"></i></li>`).join('');
-  $('biz').hidden=$('res').hidden=$('again').hidden=$('make').hidden=false;const t0=T;let k=0;
+  $('biz').hidden=$('res').hidden=$('again').hidden=$('make').hidden=false;$('win').hidden=!winLoopt();const t0=T;let k=0;
   const up=()=>{const p=cl((T-t0)/1.3,0,1);$('pt').textContent=Math.round(n*(1-(1-p)**3));if(p<1){if(++k%4==0)tone('sine',500+p*500,500+p*500,.05,.06);after(.03,up)}else ding(2)};up();
 }
 
@@ -914,6 +928,16 @@ $('rv').onclick=e=>{const b=e.target.closest('button');if(!b)return;rG=b.dataset
 $('help').onclick=e=>{const el=e.target.closest('p,h3,li');if(rOn&&el)rFrom(rParts.indexOf(el))};
 $('info').onclick=()=>{rUI();$('uit').showModal();$('uit').scrollTop=0};$('uit').addEventListener('close',rStop);
 document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+
+/* ---------- antwoord en win: alleen op een bedrijfskaart met 'prijs' in kaart.json. Meedoen gaat rechtstreeks naar het bedrijf. ---------- */
+const winLoopt=()=>!!BZ?.prijs&&(BZ.voorbeeld||new Date()<=new Date(BZ.prijs.tot+'T23:59:59')),dag=d=>new Date(d+'T12:00:00').toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'});
+function winVul(){const w=BZ.prijs,n=w.aantal>1;$('wt').textContent=$('wh').textContent='Win '+w.wat;$('wo').textContent=w.uitleg;$('wq').textContent=w.vraag;$('wgo').textContent=w.app?'Doe mee via WhatsApp':'Doe mee per e-mail';
+  $('wr').replaceChildren(...[`Meedoen is gratis en kan tot en met ${dag(w.tot)}.`,`${w.aantal} ${n?'prijzen':'prijs'}, ${n?'samen':''} ter waarde van € ${w.waarde}.`.replace(/  +/g,' '),`${BZ.naam} trekt de ${n?'winnaars':'winnaar'} door loting. Je score telt niet mee, één deelname per persoon.`,`${n?'Winnaars krijgen':'De winnaar krijgt'} uiterlijk ${dag(w.bekend)} bericht. ${w.ophalen}`,`Je antwoord gaat rechtstreeks naar ${BZ.naam} en wordt alleen voor deze actie gebruikt.`].map(t=>{const l=document.createElement('li');l.textContent=t;return l}))}
+$('win').onclick=()=>{if(!$('wn').value&&card.to!=='jou')$('wn').value=card.to;$('wnote').hidden=$('wpre').hidden=true;$('wdlg').showModal();$('wdlg').scrollTop=0};
+$('wf').addEventListener('submit',e=>{e.preventDefault();const w=BZ.prijs,t=`Ik doe mee en wil graag ${w.wat} winnen.\n\n${w.vraag}\n${$('wa_').value.trim()}\n\nNaam: ${$('wn').value.trim()}\nIk ben 18 jaar of ouder.\nMijn score: ${total()} van de 1000 punten`;
+  if(BZ.voorbeeld){$('wnote').textContent=`Dit is een voorbeeld, er wordt niets verstuurd. Bij een echte kaart opent nu ${w.app?'WhatsApp':'je mailapp'} met dit bericht aan het bedrijf:`;$('wpre').textContent=t;$('wnote').hidden=$('wpre').hidden=false;$('wnote').scrollIntoView({block:'start',behavior:calm?'auto':'smooth'});return}
+  if(w.app)open('https://wa.me/'+w.app+'?text='+encodeURIComponent(t),'_blank','noopener');else location.href='mailto:'+w.mail+'?subject='+encodeURIComponent('Winactie: '+w.wat)+'&body='+encodeURIComponent(t.replace(/\n/g,'\r\n'));
+  $('wnote').textContent='Verstuur het bericht nog even zelf. Daarna doe je mee.';$('wnote').hidden=false});
 
 /* ---------- antwoord met score, terug naar de afzender; alles zit in de link ---------- */
 const check=a=>{let n=2027;for(const x of JSON.stringify(a))n=(n*31+x.codePointAt(0))%1679616;return n.toString(36)};
