@@ -58,6 +58,7 @@ button.alt,.btn.alt{background:var(--paper);color:var(--ink)}
 #btns svg{width:25px;height:25px;fill:none;stroke:#ffd36b;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #foot button,#snd{pointer-events:auto}
 #res #rows{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#tb{display:flex;flex-wrap:wrap;gap:10px}#tb button{flex:1 1 150px;gap:8px;padding-inline:12px;background:#0f5560}#tb #spr.aan{background:var(--red)}#tb svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#tb #aib{background:#5b2d8a}#tb button:disabled{opacity:.6}#tnote{margin:0;font-size:14px}
 #win{width:min(100%,430px);justify-content:flex-start;gap:14px;padding:10px 16px;border-radius:16px;background:linear-gradient(#ffe08a,#f3b63f);color:#2a1a02;text-align:left;box-shadow:0 8px 24px #0007;animation:up .5s .25s cubic-bezier(.2,.9,.3,1) both}#win svg{flex:none;width:32px;height:32px;fill:none;stroke:#a51f25;stroke-width:1.7;stroke-linejoin:round}#win b{display:block;font:800 18px/1.15 Outfit,system-ui,sans-serif}#win small{font-size:14px;font-weight:500}
 @media (max-height:780px){#intro:has(#blogo:not([hidden])) p{display:none}}
 #vb{display:table;margin:0 auto 10px;padding:4px 12px;border-radius:99px;background:#ffd36b;color:#2a1a02;font-size:14px;font-weight:700}
@@ -101,6 +102,7 @@ form .alt{background:#0f5560;color:#fff}
 <h2 id="dh">Jouw boodschap in de lucht</h2>
 <label>Voor wie?<input id="to" maxlength="24" autocomplete="off" placeholder="Bijvoorbeeld: Oma"></label>
 <label>Boodschap<textarea id="msg" maxlength="130" placeholder="Wat moet er ontploffen?"></textarea></label>
+<div id="tb"><button type="button" id="spr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21M8.500 21h7"/></svg><span>Spreek je tekst in</span></button><button type="button" id="aib" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4l1.800 5.200L18 11l-5.200 1.800L11 18l-1.800-5.200L4 11l5.200-1.800zM18.500 3v4M16.500 5h4M19 16v4M17 18h4"/></svg><span>Verbeter met AI</span></button><button type="button" id="aiu" class="alt" hidden>Zet mijn tekst terug</button></div><p id="tnote" role="status" hidden></p>
 <div id="ideas"><button type="button">Grappig</button><button type="button">Lief</button><button type="button">Zakelijk</button></div>
 <label>Van<input id="from" maxlength="28" autocomplete="off"></label>
 <fieldset id="rec" class="vak" hidden><legend>Gesproken wens, als je wilt</legend>
@@ -111,7 +113,7 @@ form .alt{background:#0f5560;color:#fff}
 <p id="fnote" role="status">Maximaal 3. Ze draaien in beeld terwijl je stem klinkt.</p></fieldset>
 <div class="row"><a id="wa" class="btn" target="_blank" rel="noopener" href="https://wa.me/">WhatsApp</a><button id="copy" type="button" class="alt">Kopieer link</button><button type="submit">Bekijk kaart</button><button id="close" type="button" class="alt">Sluiten</button></div>
 <label id="lw" hidden>Link naar deze kaart<input id="link" readonly></label>
-<p id="priv">Namen, boodschap en score worden niet bewaard; die zitten alleen in de link. Een opname en foto's staan versleuteld online en zijn na 30 dagen niet meer op te vragen.</p>
+<p id="priv">Namen, boodschap en score worden niet bewaard; die zitten alleen in de link. Een opname en foto's staan versleuteld online en zijn na 30 dagen niet meer op te vragen. Spreek je je tekst in, dan zet je browser de spraak om, meestal via Google of Apple.</p>
 <p id="note" role="status"></p>
 </form></dialog>
 
@@ -132,7 +134,7 @@ form .alt{background:#0f5560;color:#fff}
 #dkm{width:100%;gap:10px}#dkm svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#dank .kl{font-size:14px}.cr{padding:16px 18px 20px;text-align:center;font-size:14px}
 #ins ol{padding:0 18px 6px 40px}#ins li{margin:12px 0}#ins p{margin:0;padding:0 18px 20px}#ins svg{width:24px;height:24px;vertical-align:-6px;fill:none;stroke:#0a62d0;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 </style>
-<dialog id="uit" class="sheet" aria-labelledby="uh"><div class="hd"><span id="uh">Uitleg <small>versie 5.2</small></span><button type="button" data-x>Sluiten</button></div>
+<dialog id="uit" class="sheet" aria-labelledby="uh"><div class="hd"><span id="uh">Uitleg <small>versie 5.3</small></span><button type="button" data-x>Sluiten</button></div>
 <div id="read"><button type="button" id="rplay"></button><button type="button" id="rprev" aria-label="Vorige hoofdstuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5l-9 7 9 7z"/></svg></button><button type="button" id="rnext" aria-label="Volgende hoofdstuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l9 7-9 7z"/></svg></button>
 <span id="rv" role="group" aria-label="Stem"><button type="button" data-g="f" aria-label="Vrouwenstem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></svg></button><button type="button" data-g="m" aria-label="Mannenstem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="14" r="5"/><path d="M14 10l6-6M15 4h5v5"/></svg></button></span></div>
 <div id="help">
@@ -141,9 +143,9 @@ form .alt{background:#0f5560;color:#fff}
 <h3>De hond</h3><ul><li>De hond is dol op lonten. Hoor je hem blaffen, tik dan op hem. Hij rent weg achter een balletje aan.</li><li>Komt hij toch bij de pijl, dan kost dat vijftig punten. Houd je hem weg, dan krijg je er tweehonderd.</li></ul>
 <h3>De kerstboom</h3><ul><li>Buiten staat een kerstboom, maar hij is nog uit. Tik erop om hem aan te zetten, voordat de pijl vertrekt. Dat levert honderd punten op. Tik je door, dan krijg je andere lampjes. Wat er gebeurt als je blijft tikken, moet je zelf maar ontdekken.</li></ul>
 <h3>De vlucht</h3><ul><li>Sleep met je vinger over het scherm om de vuurpijl te sturen.</li><li>Groene ring met een plus: raken. Dat zijn oliebollen, ballonnen en kometen.</li><li>Rode ring met een uitroepteken: ontwijken. Dat zijn kerstbomen, meeuwen, vliegtuigen en satellieten.</li><li>De vlucht is goed voor vierhonderd punten.</li></ul>
-<h3>De boodschap</h3><ul><li>Bovenin ontploft de vuurpijl en verschijnt de boodschap. Hij wordt groter en verdwijnt dan langzaam.</li><li>Daarna zie je je score, tot maximaal duizend punten. Met de knop Wens onderaan zie je de boodschap opnieuw. Tik in de lucht voor extra vuurwerk.</li></ul>
+<h3>De boodschap</h3><ul><li>Bovenin ontploft de vuurpijl en verschijnt de boodschap. Hij wordt groter en verdwijnt dan langzaam, terwijl de maan boven de daken opkomt.</li><li>Daarna zie je je score, tot maximaal duizend punten. Met de knop Wens onderaan zie je de boodschap opnieuw. Tik in de lucht voor extra vuurwerk.</li></ul>
 <h3>Antwoorden</h3><ul><li>Tik na afloop onderaan op Antwoord. Schrijf een berichtje terug en verstuur het via WhatsApp naar de afzender.</li><li>Je score gaat mee als bewijs. De afzender opent de link en ziet je oorkonde.</li></ul>
-<h3>Zelf een kaart sturen</h3><ul><li>Tik op Maak kaart. Vul in voor wie hij is, wat er moet ontploffen en van wie hij komt.</li><li>Verstuur hem via WhatsApp, of kopieer de link.</li><li>Je kunt ook je stem opnemen, tot dertig seconden, en drie foto's meesturen. Die draaien van klein naar groot in beeld, terwijl je stem klinkt.</li></ul>
+<h3>Zelf een kaart sturen</h3><ul><li>Tik op Maak kaart. Vul in voor wie hij is, wat er moet ontploffen en van wie hij komt. Je kunt je tekst ook inspreken.</li><li>Verstuur hem via WhatsApp, of kopieer de link.</li><li>Je kunt ook je stem opnemen, tot dertig seconden, en drie foto's meesturen. Die draaien van klein naar groot in beeld, terwijl je stem klinkt.</li></ul>
 <h3>Op je beginscherm</h3><ul><li>Tik op Installeer op het eerste scherm. Op de iPhone laten we zien hoe het gaat, op Android gaat het vanzelf.</li></ul>
 <h3>Wat er wordt bewaard</h3><ul><li>Namen, boodschappen en scores worden nergens bewaard.</li><li>De boodschap zit alleen in de link zelf. Alleen wie de link heeft, kan hem lezen.</li><li>Alleen een gesproken wens en foto's staan tijdelijk online. Ze zijn versleuteld, de sleutel zit in de link, en na dertig dagen kan niemand ze nog ophalen.</li><li>Je score gaat alleen naar de afzender als je zelf een antwoord verstuurt.</li></ul>
 </div>
@@ -400,6 +402,7 @@ function drawTown(){
 let st='idle',T=0,timers=[],stage=0,match,fuse,burn,dog,car,carV,muffs,alt,lift,rk,parts=[],smoke=[],floats=[],txt=[],lines=[],flash=0,shake=0,wind=0,cut=0,crisp=0,sky=0,skyC,skyX,skyY,busy,launched,back,bits=[],rings=[],dust=[],obs=[],nextObs,passed,glitch=0,shootAt,wishing=0,wishT=0,fadeT=0,zoom=0,pts,got,ready,shown,flyT=0;
 const after=(s,f)=>timers.push([T+s,f]);
 let wz=0;
+let mT=0;
 let sayId=0;
 function say(t,s=2.4){const e=$('say');e.hidden=true;e.className='';if(!t)return;void e.offsetWidth;e.textContent=t;e.hidden=false;const id=++sayId;after(s,()=>{if(id===sayId)e.className='out'});after(s+.8,()=>{if(id===sayId)e.hidden=true})}
 const hint=t=>$('hint').textContent=t;
@@ -473,7 +476,7 @@ function opJeAf(x,y,n){for(let i=0;i<n;i++){const a=R(0,TAU),v=R(50,190)*S,m=R(.
   if(i%2)parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:m,m,c:COL[Math.random()*6|0],w:R(.8,1.4)*S,d:-1.7,g:20*S,t:.06,gr:1.9});
   else bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,rot:R(0,6),vr:R(-9,9),l:m,m,g:30,d:-1.7,q:R(.5,1),gr:1.7,s:i%4?'rect':'star',c:COL[Math.random()*6|0],w:7,h:11})}}
 function bang(){
-  st='show';back=true;flash=calm?.2:1;shake=calm?0:36;zoom=calm?0:1.15;boom(1);tone('sine',70,24,.9,1.6);nz('lowpass',260,40,.9,2);buzz([300,60,120,60,80]);$('hud').hidden=true;
+  st='show';mT=T;back=true;flash=calm?.2:1;shake=calm?0:36;zoom=calm?0:1.15;boom(1);tone('sine',70,24,.9,1.6);nz('lowpass',260,40,.9,2);buzz([300,60,120,60,80]);$('hud').hidden=true;
   const bx=rk.x,by=rk.y-50*S,o={x:bx,y:by};burst(bx,by,190,2.1,0);burst(bx,by,130,1.55,1);burst(bx,by,70,1,2);sky=1;
   wave(bx,by,'#ffffff',420);wave(bx,by,COL[1],300);wave(bx,by,COL[0],190);for(let i=0;i<22;i++)smoke.push({x:bx,y:by,vx:R(-260,260)*S,vy:R(-260,260)*S,r:R(24,48)*S,l:2.2,m:2.2});
   bit(o,60,520,i=>({s:i%3?'rect':'star',c:COL[i%6],w:6,h:10,q:R(1,1.9),g:90,l:R(1.8,3),m:3}));
@@ -708,11 +711,12 @@ let carVel=0;
 const gevelT=()=>{g.translate(0,-laagY(20));g.transform(1,0,-cam*.065,1,cam*.065*RY,0);g.translate(0,RY);g.scale(1,1-camY*.09);g.translate(0,-RY)};
 function ground(off){
   const Ry=RY-laagY(20);
-  if(off>H+20)return;g.save();g.translate(0,off);g.save();g.transform(1,0,-cam*.1,1,cam*.1*Ry,0);g.drawImage(ver,laag(19)-MA,Ry-TH-laagY(24),W+2*MA,TH);g.restore();g.save();gevelT();g.drawImage(town,laag(9)-MA,RY-TH,W+2*MA,TH);g.restore();if(st==='show'){g.fillStyle=lin(g,0,Ry-TH,0,Ry-TH*.55,'#05181e00','#05181eb0');g.fillRect(0,Ry-TH,W,TH)}
+  if(off>H+20)return;g.save();g.translate(0,off);g.save();g.transform(1,0,-cam*.1,1,cam*.1*Ry,0);g.drawImage(ver,laag(19)-MA,Ry-TH-laagY(24),W+2*MA,TH);g.restore();g.save();gevelT();g.drawImage(town,laag(9)-MA,RY-TH,W+2*MA,TH);g.restore();if(st==='show'){donker+=((wishing?1:.22)-donker)*.03;g.globalAlpha=donker;g.fillStyle=lin(g,0,Ry-TH,0,Ry-TH*.55,'#05181e00','#05181eb0');g.fillRect(0,Ry-TH,W,TH);g.globalAlpha=1}
   g.save();gevelT();g.translate(laag(9),0);gevelLicht();g.restore();
   // natte weg met weerspiegeling
   g.fillStyle=lin(g,0,Ry,0,GY-14*S,'#12333c','#0b2129');g.fillRect(0,Ry,W,GY-10*S-Ry);g.save();g.beginPath();g.rect(0,Ry+3*S,W,GY-14*S-Ry);g.clip();g.globalAlpha=.24;g.translate(0,Ry+3*S);g.scale(1,-.4);g.drawImage(town,laag(9)-MA,-TH,W+2*MA,TH);g.restore();g.fillStyle='#dcebe9';g.fillRect(0,Ry-1*S,W,4*S);
   g.fillStyle='#ffffff30';for(let x=(cx%(70*S))-70*S;x<W;x+=70*S)g.fillRect(x+laag(5),(Ry+GY-12*S)/2,34*S,2*S);
+  if(st==='show')maanWater(Ry);
   if(car>-1.9)drawCar();
   // besneeuwde stoep
   g.fillStyle='#6f8f97';g.fillRect(0,GY-15*S,W,7*S);g.fillStyle=lin(g,0,GY-19*S,0,GY+100*S,'#eef7f6','#a9c5ca','#4a727d');g.beginPath();g.moveTo(0,GY-15*S);for(let x=0;x<=W+20;x+=20)g.lineTo(x,GY-(16+Math.sin(x*.05)*1.6+Math.sin(x*.021)*2)*S);g.lineTo(W+20,H+300);g.lineTo(0,H+300);g.fill();
@@ -748,6 +752,19 @@ function ground(off){
   for(const[a,b,q,o]of[[-.02,176,120,.75],[.14,214,110,.6],[1.03,170,126,.75],[.86,212,112,.6]])glow('#e6f2f2',a*W-laag(30),GY+b*S+laagY(34),q*S,o);g.globalAlpha=1;
   g.restore();
 }
+
+/* ---------- de maan aan het eind: komt achter de daken op, met slierten wolk ervoor ---------- */
+let schijf,donker=1;
+function maanBeeld(){const n=360,o=schijf=document.createElement('canvas');o.width=o.height=n;const q=o.getContext('2d'),m=n/2,v=q.createRadialGradient(m*.8,m*.74,m*.1,m,m,m);v.addColorStop(0,'#fffdf0');v.addColorStop(.6,'#fdeec4');v.addColorStop(1,'#e3bd7c');q.fillStyle=v;q.beginPath();q.arc(m,m,m-1,0,TAU);q.fill();q.clip();
+  for(const[x,y,w,h,a]of[[-.32,-.3,.3,.24,.3],[-.02,-.42,.2,.15,.24],[.26,-.2,.24,.2,.28],[.46,.08,.14,.2,.2],[-.44,.1,.24,.32,.26],[-.1,.06,.2,.14,.16],[.1,.36,.2,.14,.14]]){const X=m+x*m,Y=m+y*m,k=q.createRadialGradient(0,0,0,0,0,1);k.addColorStop(0,`rgba(190,150,96,${a*1.1})`);k.addColorStop(.6,`rgba(190,150,96,${a*.8})`);k.addColorStop(1,'rgba(190,150,96,0)');q.save();q.translate(X,Y);q.scale(w*m*1.25,h*m*1.25);q.fillStyle=k;q.beginPath();q.arc(0,0,1,0,TAU);q.fill();q.restore()}
+  for(const[x,y,z]of[[.05,.66,.07],[-.3,.52,.045],[.4,.5,.05],[.62,-.32,.04],[-.62,-.2,.035]]){const X=m+x*m,Y=m+y*m,z_=z*m;q.fillStyle='#fffbe6aa';q.beginPath();q.arc(X,Y,z_,0,TAU);q.fill();q.strokeStyle='#b8986533';q.lineWidth=2;for(let i=0;i<9;i++){const A=i*TAU/9;q.beginPath();q.moveTo(X+Math.cos(A)*z_*1.2,Y+Math.sin(A)*z_*1.2);q.lineTo(X+Math.cos(A)*z_*3,Y+Math.sin(A)*z_*3);q.stroke()}}}
+const maanP=()=>{const p=cl((T-mT-1)/9,0,1);return calm?1:1-(1-p)**3};
+const maanXY=()=>{const r=Math.min(74*S,W*.17),dak=RY-250*S+alt*4*S-lift,top=Math.max(66+r*.75,dak-r*.35);return{x:W*.5+laag(22),y:top+(1-maanP())*(r*2.6),r}};
+function eindMaan(){if(!schijf)maanBeeld();const{x,y,r}=maanXY(),a=cl((T-mT-.6)/2.5,0,1);if(!a)return;
+  light(()=>{glow('#ffe2a6',x,y,r*4.6,.42*a);glow('#ffe9b8',x,y,r*2.3,.5*a)});g.globalAlpha=a;g.imageSmoothingQuality='high';g.drawImage(schijf,x-r,y-r,r*2,r*2);
+  for(const[k,h,b,sp,o]of[[0,.28,1.5,.05,.34],[1,-.34,1.05,.037,.24],[2,.62,1.8,.028,.3]]){const u=(T*sp+k*.41+.35)%1,X=x+(u*2-1)*r*3.6,f=Math.sin(u*Math.PI)*a*o;for(let i=-3;i<=3;i++){g.globalAlpha=1;glow(i%2?'#9fb7c4':'#c9d6da',X+i*r*b*.3,y+h*r+Math.sin(i*1.7+k)*r*.06,r*(.36-Math.abs(i)*.055),f)}}g.globalAlpha=1}
+// maanlicht op de gracht
+function maanWater(Ry){const{x}=maanXY(),a=maanP()*(wishing?.6:1);if(a<.02)return;light(()=>{for(let i=0;i<7;i++){const y=Ry+(6+i*8)*S;if(y>GY-18*S)break;const w=(16+i*7)*S*(1+.25*Math.sin(T*2.1+i*1.9));g.globalAlpha=.42*a*(.65+.35*Math.sin(T*1.7+i*2.3));g.fillStyle='#ffe2a6';g.beginPath();g.ellipse(x+Math.sin(T*1.3+i)*4*S,y,w,1.7*S,0,0,TAU);g.fill()}});g.globalAlpha=1}
 
 /* ---------- lus ---------- */
 let last=0,wolkVoor=null;
@@ -792,6 +809,7 @@ function frame(ms){
     const wolk=near=>{for(let i=0;i<16;i++){const z=[.55,1,1.9][i%3];if((z>1.5)!==near)continue;const y=H*.5-(130+i*92-alt)*4*S*z+laagY(near?-60:26);if(y<-150*z||y>H+150*z)continue;const x=((i*.37+.1)%1)*W+Math.sin(T*.3+i)*10+laag(near?-46:16);for(const[a,b,r]of[[0,0,70],[52,8,54],[-54,10,50],[20,-18,46],[-24,-14,42],[90,16,34]])glow('#b9d6dc',x+a*S*z,y+b*S*.7*z,r*S*z,near?.16:z<1?.22:.34)}g.globalAlpha=1};wolk(false);wolkVoor=()=>wolk(true);
     drawObs();
   }
+  if(st==='show')eindMaan();
   ground(alt*4*S-lift);
   // lucifer
   if(st==='idle'){g.save();g.translate(match.x,match.y);g.scale(S,S);g.rotate(-.55);g.fillStyle=lin(g,-3,0,3,0,'#f3d6a3','#a97b45');g.fillRect(-3,2,6,80);if(match.used||burn){g.fillStyle='#1b1512';g.fillRect(-3,2,6,12)}ball(0,1,6,match.used?'#4a4340':'#ff7a5e',match.used?'#120f0d':'#8c1f1a');g.restore();if(match.lit)flame(match.x,match.y-1*S,1+match.flare*1.1);else if(match.p>.05&&!match.used)light(()=>glow('#ff9a3c',match.x,match.y,34*S,match.p*.8));
@@ -871,7 +889,30 @@ const sync=()=>{$('link').value=url();$('wa').href='https://wa.me/?text='+encode
 const d=['',IDEAS[0],BASE.from];
 $('to').value=d[0];$('msg').value=d[1];$('from').value=d[2];
 $('f').addEventListener('input',()=>{$('note').textContent='';sync()});
-[...$('ideas').children].forEach((b,i)=>b.onclick=()=>{$('msg').value=IDEAS[i];sync()});
+[...$('ideas').children].forEach((b,i)=>b.onclick=()=>{$('msg').value=IDEAS[i];$('aiu').hidden=true;tNote('');sync()});
+/* tekst inspreken: de spraakherkenning van de browser vult het boodschapvak */
+const tNote=t=>{$('tnote').textContent=t;$('tnote').hidden=!t},SR=window.SpeechRecognition||window.webkitSpeechRecognition;let sr=null;
+const pas=t=>{t=t.replace(/\s+/g,' ').trim();if(t.length<=130)return t;const k=t.slice(0,131);return k.slice(0,Math.max(k.lastIndexOf(' '),1)).trim()};
+const netjes=t=>{t=t.replace(/\s+/g,' ').trim();if(!t)return'';t=t[0].toUpperCase()+t.slice(1);return pas(/[.!?…]$/.test(t)?t:t+'.')};
+const sprUI=()=>{$('spr').classList.toggle('aan',!!sr);$('spr').querySelector('span').textContent=sr?'Klaar met inspreken':'Spreek je tekst in';$('msg').readOnly=!!sr;$('aib').disabled=$('rgo').disabled=!!sr};
+$('spr').onclick=()=>{if(sr){sr.stop();return}
+  const toets='Dat kan deze browser niet. Tik in het tekstvak en gebruik de microfoon van je toetsenbord.';if(!SR){tNote(toets);$('msg').focus();return}
+  if(rec?.state==='recording'){tNote('Stop eerst de opname van je gesproken wens.');return}
+  const oud=$('msg').value.trim(),voor=!oud||IDEAS.includes(oud)?'':oud,q=new SR();let tekst='',fout='';q.lang='nl-NL';q.interimResults=true;q.continuous=false;q.maxAlternatives=1;
+  q.onresult=e=>{tekst=[...e.results].map(x=>x[0].transcript).join(' ');$('msg').value=pas((voor?voor+' ':'')+tekst);sync()};
+  q.onerror=e=>{fout=e.error};
+  q.onend=()=>{if(sr!==q)return;sr=null;sprUI();$('aiu').hidden=true;const heel=(voor?voor+' ':'')+(tekst?netjes(tekst):'');$('msg').value=tekst?pas(heel):oud;sync();
+    tNote(tekst?heel.length>130?'Er passen 130 tekens op de kaart. De rest is weggelaten.':'Klopt het? Je kunt de tekst nog aanpassen of er nog iets bij inspreken.':fout==='not-allowed'?'Geef de microfoon toestemming en probeer het nog eens.':fout==='service-not-allowed'||fout==='language-not-supported'?toets:fout==='network'?'Dit lukt alleen met internet.':'Ik hoorde niets. Tik nog eens en begin meteen te praten.')};
+  sr=q;try{q.start();sprUI();tNote('Ik luister. Zeg je boodschap.')}catch{sr=null;sprUI();tNote(toets)}};
+$('dlg').addEventListener('close',()=>{try{sr?.abort()}catch{}});
+/* verbeteren met AI: via het tussenstation in de map ai/. Leeg adres: knop blijft verborgen */
+const AI_URL='';let aiOud='';$('aib').hidden=!AI_URL;
+$('aib').onclick=async()=>{const oud=$('msg').value.trim();if(oud.length<2){tNote('Typ of spreek eerst een paar woorden in.');return}
+  const ab=new AbortController(),kl=setTimeout(()=>ab.abort(),20000);$('aib').disabled=$('spr').disabled=true;$('msg').readOnly=true;tNote('De AI schrijft…');
+  try{const a=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({t:oud}),signal:ab.signal}),j=await a.json();if(!a.ok||!j.t)throw Error(a.status);if($('aiu').hidden)aiOud=oud;$('msg').value=pas(j.t);$('aiu').hidden=false;sync();tNote('Lees hem even na. Tik nog eens voor een andere versie.')}
+  catch(e){tNote(e.message==='429'?'Even wachten, en dan nog eens proberen.':'De AI is nu niet bereikbaar. Je tekst is niet veranderd.')}
+  clearTimeout(kl);$('aib').disabled=$('spr').disabled=false;$('msg').readOnly=false};
+$('aiu').onclick=()=>{$('msg').value=aiOud;$('aiu').hidden=true;tNote('');sync()};
 $('make').onclick=()=>{sync();$('dlg').showModal();$('dlg').scrollTop=0};$('close').onclick=()=>$('dlg').close();
 /* ---------- gesproken wens: opnemen op het toestel, versturen als geluidsbestand ---------- */
 let rec=null,recTick=0;
@@ -930,7 +971,7 @@ const rParts=[...$('help').querySelectorAll('p,h3,li')],rClear=()=>rParts.forEac
 function rUI(){$('rplay').className=rOn?'on':'';$('rplay').innerHTML=rOn?STOP:PLAY;$('rv').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===rG))}
 function rStop(){rOn=false;rTok++;rA.pause();rClear();rUI()}
 // elke alinea is een eigen opname: stem/f-00.mp3 (vrouw), stem/m-00.mp3 (man)
-const rA=new Audio();rA.preload='auto';const rSrc=n=>'stem/'+rG+'-'+String(n).padStart(2,'0')+'.mp3?v=52';
+const rA=new Audio();rA.preload='auto';const rSrc=n=>'stem/'+rG+'-'+String(n).padStart(2,'0')+'.mp3?v=53';
 function rStep(){if(!rOn)return;rClear();if(rN>=rParts.length)return rStop();const n=rN++,el=rParts[n],my=++rTok;el.classList.add('reading');el.scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'});
   rA.onended=()=>{if(rOn&&my===rTok)setTimeout(()=>{if(rOn&&my===rTok)rStep()},rParts[rN]?.tagName==='H3'?650:300)};
   const fout=()=>{if(my!==rTok)return;rStop();$('rplay').textContent='Lukt nu niet'};rA.onerror=fout;rA.src=rSrc(n);rA.play().catch(fout);if(rN<rParts.length)fetch(rSrc(rN)).catch(()=>{})}

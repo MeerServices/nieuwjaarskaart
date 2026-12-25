@@ -1,0 +1,8 @@
+{
+  "name": "kaart-ai",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "ai": { "binding": "AI" },
+  "vars": { "ORIGINS": "https://meerservices.github.io" }
+}
