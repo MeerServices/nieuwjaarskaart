@@ -69,7 +69,7 @@ button.alt,.btn.alt{background:var(--paper);color:var(--ink)}
 <div id="intro"><h1 id="hi"></h1><p>Strijk een lucifer aan, houd de hond weg en stuur de pijl: pak groen, ontwijk rood. Haal jij 1000 punten?</p></div>
 <div id="say" role="status" hidden></div>
 <button id="snd" type="button" aria-pressed="true">Geluid aan</button>
-<div id="foot"><p id="hint"></p><button id="wens" type="button" class="alt" hidden>Wens nog eens lezen</button><section id="res" aria-label="Je score" hidden><div><span id="pt">0</span><span id="rank"></span><button id="ans" type="button">Antwoord</button></div><ul id="rows"></ul></section><div id="btns"><button id="again" type="button" hidden>Nog een keer</button><button id="make" type="button" class="alt">Maak je eigen kaart</button><button id="inst" type="button" class="alt" hidden>Installeer</button></div></div>
+<div id="foot"><p id="hint"></p><section id="res" aria-label="Je score" hidden><div><span id="pt">0</span><span id="rank"></span><button id="ans" type="button">Antwoord</button></div><ul id="rows"></ul></section><div id="btns"><button id="again" type="button" hidden>Nog een keer</button><button id="make" type="button" class="alt">Maak je eigen kaart</button><button id="inst" type="button" class="alt" hidden>Installeer</button></div><button id="wens" type="button" class="alt" hidden>Wens nog eens lezen</button></div>
 
 <style>
 dialog{border:0;padding:0;margin:auto;width:min(94vw,440px);max-height:94%;border-radius:20px;background:var(--paper);color:var(--ink);overflow:auto;-webkit-user-select:text;user-select:text}
@@ -95,7 +95,7 @@ form .alt{background:#0f5560;color:#fff}
 <fieldset id="rec"><legend>Gesproken wens, als je wilt</legend>
 <div class="rb"><button type="button" id="rgo">Opnemen</button><button type="button" id="rdel" class="alt" hidden>Wissen</button></div>
 <audio id="rpl" controls hidden></audio><p id="rnote" role="status">Maximaal 30 seconden.</p></fieldset>
-<div class="row"><a id="wa" class="btn" target="_blank" rel="noopener" href="https://wa.me/">WhatsApp</a><button id="copy" type="button" class="alt">Kopieer link</button><button id="rsend" type="button" hidden>Stuur daarna de opname</button><button type="submit">Bekijk kaart</button><button id="close" type="button" class="alt">Sluiten</button></div>
+<div class="row"><a id="wa" class="btn" target="_blank" rel="noopener" href="https://wa.me/">WhatsApp</a><button id="rsend" type="button" hidden>2. Stuur opname</button><button id="copy" type="button" class="alt">Kopieer link</button><button type="submit">Bekijk kaart</button><button id="close" type="button" class="alt">Sluiten</button></div>
 <label id="lw" hidden>Link naar deze kaart<input id="link" readonly></label>
 <p id="priv">Er wordt niets bewaard. Je boodschap zit alleen in de link. Een opname blijft op je toestel, tot je hem zelf verstuurt.</p>
 <p id="note" role="status"></p>
@@ -114,7 +114,7 @@ form .alt{background:#0f5560;color:#fff}
 #help .reading{background:#ffe08a;border-radius:6px;box-shadow:0 0 0 4px #ffe08a}
 #ins ol{padding:0 18px 6px 40px}#ins li{margin:12px 0}#ins p{margin:0;padding:0 18px 20px}#ins svg{width:24px;height:24px;vertical-align:-6px;fill:none;stroke:#0a62d0;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 </style>
-<dialog id="uit" class="sheet" aria-labelledby="uh"><div class="hd"><span id="uh">Uitleg <small>versie 2.3</small></span><button type="button" data-x>Sluiten</button></div>
+<dialog id="uit" class="sheet" aria-labelledby="uh"><div class="hd"><span id="uh">Uitleg <small>versie 2.4</small></span><button type="button" data-x>Sluiten</button></div>
 <div id="read"><button type="button" id="rplay"></button><button type="button" id="rprev" aria-label="Vorige hoofdstuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5l-9 7 9 7z"/></svg></button><button type="button" id="rnext" aria-label="Volgende hoofdstuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l9 7-9 7z"/></svg></button>
 <span id="rv" role="group" aria-label="Stem"><button type="button" data-g="f" aria-label="Vrouwenstem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></svg></button><button type="button" data-g="m" aria-label="Mannenstem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="14" r="5"/><path d="M14 10l6-6M15 4h5v5"/></svg></button></span></div>
 <div id="help">
@@ -140,6 +140,7 @@ form .alt{background:#0f5560;color:#fff}
 #cq{font:700 21px/1.35 Figtree,system-ui,sans-serif;padding:12px 0;border-block:1px solid #ffffff2e;width:100%}
 #cert .bt{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}
 </style>
+<dialog id="stap" aria-labelledby="sh"><form method="dialog"><h2 id="sh">Nu nog je opname</h2><p id="st" style="margin:0"></p><button id="sgo" type="button" style="background:#177245;min-height:60px;font-size:19px">Stuur opname</button><button class="alt">Later</button></form></dialog>
 <dialog id="adlg" aria-labelledby="ah"><form id="af">
 <h2 id="ah"></h2>
 <p style="margin:0">Je score van <b id="as"></b> gaat mee als bewijs.</p>
@@ -581,7 +582,7 @@ function frame(ms){
     if(alt>=TOP)dud();
   }
   if(st==='dud'){rk.a+=(Math.sin(T*3)*.12-rk.a)*dt*4;rk.y+=dt*14*S}
-  if(back){alt=alt>.5?alt*Math.exp(-dt*2.6):0;lift+=((wishing?0:GY-(H-225))-lift)*Math.min(1,dt*2)}
+  if(back){alt=alt>.5?alt*Math.exp(-dt*2.6):0;lift+=((wishing?0:GY-(H-285))-lift)*Math.min(1,dt*2)}
   if(st==='show'&&!wishing&&T>shootAt&&!calm){shootAt=T+R(1.3,2.6);burst(R(.06,.94)*W,R(.08,.5)*H,76,1);nz('lowpass',700,80,.18,.7)}
   if(!$('hud').hidden){const n=total()-(launched?0:pts.hond);shown+=(n-shown)*Math.min(1,dt*8);const v=''+Math.round(shown);if($('sc').textContent!==v)$('sc').textContent=v;const h=st==='fly'||st==='dud'?Math.round(alt)+' m hoog':'punten';if($('ht').textContent!==h)$('ht').textContent=h}
 
@@ -669,7 +670,7 @@ const d=['',IDEAS[0],BASE.from];
 $('to').value=d[0];$('msg').value=d[1];$('from').value=d[2];
 $('f').addEventListener('input',()=>{$('note').textContent='';sync()});
 [...$('ideas').children].forEach((b,i)=>b.onclick=()=>{$('msg').value=IDEAS[i];sync()});
-$('make').onclick=()=>{sync();$('dlg').showModal();$('dlg').scrollTop=0};$('close').onclick=()=>$('dlg').close();
+$('make').onclick=()=>{sync();$('dlg').showModal();$('dlg').scrollTop=0};$('close').onclick=()=>{$('dlg').close();stap('Je opname is nog niet verstuurd. Stuur hem naar de persoon die ook de kaart krijgt.')};
 /* ---------- gesproken wens: opnemen op het toestel, versturen als geluidsbestand ---------- */
 let rec=null,recTick=0,recExt='m4a';
 if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)$('rec').hidden=true;
@@ -678,21 +679,24 @@ async function toWav(b){ // alleen nodig als de browser geen m4a kan maken; wav 
   const a=new(window.AudioContext||window.webkitAudioContext)();try{const x=await new Promise(async(y,n)=>a.decodeAudioData(await b.arrayBuffer(),y,n)),o=new OfflineAudioContext(1,Math.ceil(x.duration*16000),16000),q=o.createBufferSource();q.buffer=x;q.connect(o.destination);q.start();
   const d=(await o.startRendering()).getChannelData(0),v=new DataView(new ArrayBuffer(44+d.length*2)),w=(p,t)=>[...t].forEach((k,i)=>v.setUint8(p+i,k.charCodeAt(0)));w(0,'RIFF');v.setUint32(4,36+d.length*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,16000,true);v.setUint32(28,32000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,d.length*2,true);
   for(let i=0;i<d.length;i++)v.setInt16(44+i*2,cl(d[i],-1,1)*32767,true);return new Blob([v],{type:'audio/wav'})}finally{a.close()}}
-function recUI(){const on=rec?.state==='recording',has=!!recBlob;$('rgo').textContent=on?'Stoppen':has?'Opnieuw opnemen':'Opnemen';$('rgo').style.background=on?'#0f5560':'';$('rdel').hidden=$('rpl').hidden=$('rsend').hidden=on||!has;sync()}
+function recUI(){const on=rec?.state==='recording',has=!!recBlob;$('rgo').textContent=on?'Stoppen':has?'Opnieuw opnemen':'Opnemen';$('rgo').style.background=on?'#0f5560':'';$('rdel').hidden=$('rpl').hidden=$('rsend').hidden=on||!has;$('wa').textContent=has?'1. Stuur kaart':'WhatsApp';$('wa').style.gridColumn=has?'1/-1':'';$('copy').style.gridColumn=has?'1/-1':'';$('copy').textContent=has?'Of kopieer de link van de kaart':'Kopieer link';sync()}
 const recStop=()=>{if(rec?.state==='recording')rec.stop()};
-const recWipe=()=>{recBlob=null;if($('rpl').src)URL.revokeObjectURL($('rpl').src);$('rpl').removeAttribute('src');recNote('Maximaal 30 seconden.')};
+const recWipe=()=>{recBlob=null;sent=false;if($('rpl').src)URL.revokeObjectURL($('rpl').src);$('rpl').removeAttribute('src');recNote('Maximaal 30 seconden.')};
 $('rgo').onclick=async()=>{if(rec?.state==='recording')return recStop();recWipe();let stream;
   try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch{recNote('Geen toegang tot de microfoon. Sta die toe in de instellingen van je browser.');return recUI()}
   if(!$('dlg').open){stream.getTracks().forEach(t=>t.stop());return}
   const aac=['audio/mp4;codecs=mp4a.40.2',...(ios?['audio/mp4']:[])].find(t=>MediaRecorder.isTypeSupported(t)),bits=[],t0=performance.now();rec=new MediaRecorder(stream,aac?{mimeType:aac,audioBitsPerSecond:64000}:{});
   rec.ondataavailable=e=>e.data.size&&bits.push(e.data);
-  rec.onstop=async()=>{clearInterval(recTick);stream.getTracks().forEach(t=>t.stop());try{let b=new Blob(bits,{type:aac?'audio/mp4':rec.mimeType});if(!b.size)throw 0;recExt='m4a';if(!aac){b=await toWav(b);recExt='wav'}recBlob=b;$('rpl').src=URL.createObjectURL(b);recNote('Verstuur eerst de kaart en daarna de opname, naar dezelfde persoon.')}catch{recBlob=null;recNote('Opnemen is niet gelukt. Probeer het nog eens.')}recUI()};
+  rec.onstop=async()=>{clearInterval(recTick);stream.getTracks().forEach(t=>t.stop());try{let b=new Blob(bits,{type:aac?'audio/mp4':rec.mimeType});if(!b.size)throw 0;recExt='m4a';if(!aac){b=await toWav(b);recExt='wav'}recBlob=b;$('rpl').src=URL.createObjectURL(b);recNote('De opname gaat als los geluidsbericht mee. Verstuur hieronder eerst de kaart en dan de opname.')}catch{recBlob=null;recNote('Opnemen is niet gelukt. Probeer het nog eens.')}recUI()};
   rec.start();recUI();const tel=()=>{const n=(performance.now()-t0)/1000|0;$('rgo').textContent='Stoppen 0:'+String(n).padStart(2,'0');if(n>=30)recStop()};tel();recTick=setInterval(tel,250);recNote('Spreek maar in.')};
 $('rdel').onclick=()=>{recWipe();recUI()};$('dlg').addEventListener('close',recStop);
-$('rsend').onclick=async()=>{const n='Nieuwjaarswens'+($('from').value.trim()?' van '+$('from').value.trim().replace(/[^\p{L}\p{N} _-]/gu,''):'')+'.'+recExt,f=new File([recBlob],n,{type:recBlob.type});
-  if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch(e){if(e.name!=='AbortError')recNote('Versturen lukt nu niet. Probeer het nog eens.')}return}
-  const a=document.createElement('a');a.href=$('rpl').src;a.download=n;a.click();recNote('De opname staat bij je downloads. Voeg hem toe in je bericht.')};
-$('copy').onclick=async()=>{sync();try{await navigator.clipboard.writeText(url());$('note').textContent='Link gekopieerd. Plak hem in een bericht.'}catch{$('lw').hidden=false;$('link').focus();$('link').select();$('note').textContent='Houd de link ingedrukt om hem te kopiëren.'}};
+let sent=false;
+const stap=t=>{if(recBlob&&!sent&&!$('stap').open){$('st').textContent=t;$('stap').showModal()}};
+$('wa').addEventListener('click',()=>setTimeout(()=>stap('Heb je de kaart in WhatsApp verstuurd? Stuur dan hier je gesproken wens naar dezelfde persoon.'),900));
+$('sgo').onclick=$('rsend').onclick=async()=>{const n='Nieuwjaarswens'+($('from').value.trim()?' van '+$('from').value.trim().replace(/[^\p{L}\p{N} _-]/gu,''):'')+'.'+recExt,f=new File([recBlob],n,{type:recBlob.type});
+  if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});sent=true;recNote('Opname doorgegeven.');$('stap').close()}catch(e){if(e.name==='AbortError')return;const t='Versturen lukt niet ('+e.name+'). Speel de opname af, tik op de drie puntjes en kies Downloaden.';recNote(t);$('st').textContent=t}return}
+  const a=document.createElement('a');a.href=$('rpl').src;a.download=n;a.click();sent=true;recNote('De opname staat bij je downloads. Voeg hem toe in je bericht.');$('stap').close()};
+$('copy').onclick=async()=>{sync();try{await navigator.clipboard.writeText(url());$('note').textContent=recBlob?'Link gekopieerd. Plak hem in een bericht en stuur daarna de opname.':'Link gekopieerd. Plak hem in een bericht.'}catch{$('lw').hidden=false;$('link').focus();$('link').select();$('note').textContent='Houd de link ingedrukt om hem te kopiëren.'}};
 $('f').addEventListener('submit',e=>{e.preventDefault();card={...val(),eigen:1};$('dlg').close();restart()});
 addEventListener('hashchange',()=>{card=dec(location.hash)||BASE;restart()});
 addEventListener('resize',()=>{size();if(st==='idle'){Object.assign(match,home());match.tx=match.x;match.ty=match.y}});
