@@ -7,7 +7,7 @@ Interactieve nieuwjaarskaart met een digitale vuurpijl.
 
 Elk jaar heeft een eigen map. Een persoonlijke kaart (naam, boodschap, afzender) zit gecodeerd in de link achter het #-teken.
 
-Er wordt niets bewaard: geen namen, boodschappen of scores.
+Namen, boodschappen en scores worden niet bewaard. Alleen een gesproken wens staat versleuteld in Firestore (`opnames`); de sleutel zit in de link. De regels staan in `firestore.rules`.
 
 ## Geluid
 
