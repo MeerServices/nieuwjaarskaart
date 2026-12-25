@@ -56,6 +56,7 @@ button.alt,.btn.alt{background:var(--paper);color:var(--ink)}
 #btns:not(:has(button:not([hidden])~button:not([hidden]))){width:auto}#btns:not(:has(button:not([hidden])~button:not([hidden]))) button{padding-inline:34px}
 #btns svg{width:25px;height:25px;fill:none;stroke:#ffd36b;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #foot button,#snd{pointer-events:auto}
+#biz{pointer-events:auto;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 6px;min-height:44px;margin-bottom:-10px;padding:6px 14px;font-size:14px;color:var(--paper);text-decoration:none;text-shadow:0 0 4px #021014,0 1px 3px #021014}#biz b{color:#ffd36b;text-decoration:underline;text-underline-offset:3px}
 #hud:not([hidden])~#info{display:none}#info{left:12px;pointer-events:auto}#snd{right:12px}
 #snd,#info{position:fixed;top:10px;min-height:44px;padding:8px 14px;background:#0c3d48;color:var(--paper);font-size:14px}
 #hud{position:fixed;left:16px;top:10px;pointer-events:none;font-weight:700;font-size:14px;line-height:1.25;font-variant-numeric:tabular-nums}
@@ -74,7 +75,7 @@ button.alt,.btn.alt{background:var(--paper);color:var(--ink)}
 <div id="intro"><h1 id="hi"></h1><p>Strijk een lucifer aan, houd de hond weg en stuur de pijl: pak groen, ontwijk rood. Haal jij 1000 punten?</p></div>
 <div id="say" role="status" hidden></div>
 <button id="snd" type="button" aria-pressed="true">Geluid aan</button>
-<div id="foot"><p id="hint"></p><section id="res" aria-label="Je score" hidden><div><span id="pt">0</span><span id="rank"></span></div><ul id="rows"></ul></section><div id="btns"><button id="again" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.500h4.500"/></svg><span>Opnieuw</span></button><button id="wens" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15.300 4 9.700A4.200 4.200 0 0 1 12 7.600a4.200 4.200 0 0 1 8 2.100C20 15.300 12 20 12 20z"/></svg><span>Wens</span></button><button id="ans" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5M4 12h9a7 7 0 0 1 7 7"/></svg><span>Antwoord</span></button><button id="make" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19zM14 6.500l3.500 3.500"/></svg><span>Maak kaart</span></button><button id="inst" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 10.500L12 15l4.500-4.500M5 20h14"/></svg><span>Installeer</span></button></div></div>
+<div id="foot"><p id="hint"></p><section id="res" aria-label="Je score" hidden><div><span id="pt">0</span><span id="rank"></span></div><ul id="rows"></ul></section><div id="btns"><button id="again" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.500h4.500"/></svg><span>Opnieuw</span></button><button id="wens" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15.300 4 9.700A4.200 4.200 0 0 1 12 7.600a4.200 4.200 0 0 1 8 2.100C20 15.300 12 20 12 20z"/></svg><span>Wens</span></button><button id="ans" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5M4 12h9a7 7 0 0 1 7 7"/></svg><span>Antwoord</span></button><button id="make" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19zM14 6.500l3.500 3.500"/></svg><span>Maak kaart</span></button><button id="inst" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 10.500L12 15l4.500-4.500M5 20h14"/></svg><span>Installeer</span></button></div><a id="biz" hidden href="mailto:info@meerservices.nl?subject=Nieuwjaarskaart%20voor%20mijn%20bedrijf&amp;body=Hallo%20MeerServices%2C%0A%0AIk%20wil%20graag%20meer%20weten%20over%20zo%27n%20vuurpijlkaart%20voor%20mijn%20bedrijf.%0A%0ABedrijf%3A%20%0ATelefoon%3A%20">Ook zo'n kaart voor je bedrijf? <b>MeerServices</b></a></div>
 
 <style>
 dialog{border:0;padding:0;margin:auto;width:min(94vw,440px);max-height:94%;border-radius:20px;background:var(--paper);color:var(--ink);overflow:auto;-webkit-user-select:text;user-select:text}
@@ -123,7 +124,7 @@ form .alt{background:#0f5560;color:#fff}
 #dkm{width:100%;gap:10px}#dkm svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#dank .kl{font-size:14px}.cr{padding:16px 18px 20px;text-align:center;font-size:14px}
 #ins ol{padding:0 18px 6px 40px}#ins li{margin:12px 0}#ins p{margin:0;padding:0 18px 20px}#ins svg{width:24px;height:24px;vertical-align:-6px;fill:none;stroke:#0a62d0;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 </style>
-<dialog id="uit" class="sheet" aria-labelledby="uh"><div class="hd"><span id="uh">Uitleg <small>versie 4.2</small></span><button type="button" data-x>Sluiten</button></div>
+<dialog id="uit" class="sheet" aria-labelledby="uh"><div class="hd"><span id="uh">Uitleg <small>versie 4.3</small></span><button type="button" data-x>Sluiten</button></div>
 <div id="read"><button type="button" id="rplay"></button><button type="button" id="rprev" aria-label="Vorige hoofdstuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5l-9 7 9 7z"/></svg></button><button type="button" id="rnext" aria-label="Volgende hoofdstuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l9 7-9 7z"/></svg></button>
 <span id="rv" role="group" aria-label="Stem"><button type="button" data-g="f" aria-label="Vrouwenstem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></svg></button><button type="button" data-g="m" aria-label="Mannenstem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="14" r="5"/><path d="M14 10l6-6M15 4h5v5"/></svg></button></span></div>
 <div id="help">
@@ -355,7 +356,7 @@ function reset(){
   st='idle';timers=[];stopUit=0;if(lampen===3)lampen=0;stage=0;match={...home(),tx:home().x,ty:home().y,lit:0,p:0,used:0,drag:false};fuse=1;burn=false;car=-2;carV=0;muffs=0;alt=0;lift=0;parts=[];smoke=[];floats=[];txt=[];lines=[];wishing=zoom=flash=shake=wind=cut=crisp=sky=0;busy=false;launched=false;back=false;bits=[];rings=[];dust=[];obs=[];nextObs=0;passed=0;glitch=0;
   dog={x:basket(),m:'sit',w:5,dir:1,ph:0,miss:0,ball:null};pts={lont:0,hond:200,vlucht:0};got=[];ready=T;shown=0;
   rk={x:cx,y:GY-92*S,a:0,tx:cx,ty:H*.68,spin:0,safe:0,rot:0};hissOff();
-  $('say').hidden=$('hud').hidden=$('res').hidden=$('wens').hidden=$('ans').hidden=true;stem(0);$('intro').hidden=false;$('hi').textContent='Een vuurpijl voor '+card.to;idleHint();$('again').hidden=true;$('make').hidden=!!dec(location.hash);instUI();
+  $('say').hidden=$('hud').hidden=$('biz').hidden=$('res').hidden=$('wens').hidden=$('ans').hidden=true;stem(0);$('intro').hidden=false;$('hi').textContent='Een vuurpijl voor '+card.to;idleHint();$('again').hidden=true;$('make').hidden=!!dec(location.hash);instUI();
 }
 const tip=()=>({x:cx+(8+70*fuse)*S,y:GY-(98-6*fuse+Math.sin(fuse*3.1)*-10)*S});
 
@@ -428,7 +429,7 @@ function bang(){
   after(2.2,()=>{burst(W*.5,H*.16,140,1.5,1);boom(.75);shake=calm?0:14});shootAt=T+3.6;
 }
 function wish(again){
-  wishing=1;crisp=0;$('res').hidden=$('again').hidden=$('make').hidden=$('wens').hidden=$('ans').hidden=true;hint('');floats=[];$('say').hidden=true;layout(false,again);wishT=T;
+  wishing=1;crisp=0;$('biz').hidden=$('res').hidden=$('again').hidden=$('make').hidden=$('wens').hidden=$('ans').hidden=true;hint('');floats=[];$('say').hidden=true;layout(false,again);wishT=T;
   const klaar=Math.max(...lines.map(l=>l.d))+2.5;fadeT=T+klaar+cl(card.msg.length*.065,4,8.5);stem(again?.4:1.5);
 }
 const rank=n=>n>=900?'Vuurwerkmeester':n>=750?'Gediplomeerd pijlenprof':n>=550?'Enthousiaste amateur':'Blijf bij sterretjes';
@@ -439,7 +440,7 @@ function result(){
   $('rank').textContent=rank(n);$('ans').hidden=!!card.eigen;
   const sm=document.createElement('small');sm.textContent='van de 1000 punten';$('rank').append(sm);
   $('rows').innerHTML=[['Lont',pts.lont,300],['Hond',pts.hond,200],['Vlucht',Math.round(pts.vlucht),500]].map(([a,b,m])=>`<li>${a}<br>${b}/${m}<i style="--w:${b/m*100}%"></i></li>`).join('');
-  $('res').hidden=$('again').hidden=$('make').hidden=false;const t0=T;let k=0;
+  $('biz').hidden=$('res').hidden=$('again').hidden=$('make').hidden=false;const t0=T;let k=0;
   const up=()=>{const p=cl((T-t0)/1.3,0,1);$('pt').textContent=Math.round(n*(1-(1-p)**3));if(p<1){if(++k%4==0)tone('sine',500+p*500,500+p*500,.05,.06);after(.03,up)}else ding(2)};up();
 }
 
