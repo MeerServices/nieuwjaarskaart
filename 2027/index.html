@@ -134,7 +134,7 @@ form .alt{background:#0f5560;color:#fff}
 #dkm{width:100%;gap:10px}#dkm svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#dank .kl{font-size:14px}.cr{padding:16px 18px 20px;text-align:center;font-size:14px}
 #ins ol{padding:0 18px 6px 40px}#ins li{margin:12px 0}#ins p{margin:0;padding:0 18px 20px}#ins svg{width:24px;height:24px;vertical-align:-6px;fill:none;stroke:#0a62d0;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 </style>
-<dialog id="uit" class="sheet" aria-labelledby="uh"><div class="hd"><span id="uh">Uitleg <small>versie 5.4</small></span><button type="button" data-x>Sluiten</button></div>
+<dialog id="uit" class="sheet" aria-labelledby="uh"><div class="hd"><span id="uh">Uitleg <small>versie 5.5</small></span><button type="button" data-x>Sluiten</button></div>
 <div id="read"><button type="button" id="rplay"></button><button type="button" id="rprev" aria-label="Vorige hoofdstuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5l-9 7 9 7z"/></svg></button><button type="button" id="rnext" aria-label="Volgende hoofdstuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l9 7-9 7z"/></svg></button>
 <span id="rv" role="group" aria-label="Stem"><button type="button" data-g="f" aria-label="Vrouwenstem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></svg></button><button type="button" data-g="m" aria-label="Mannenstem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="14" r="5"/><path d="M14 10l6-6M15 4h5v5"/></svg></button></span></div>
 <div id="help">
@@ -812,7 +812,7 @@ function frame(ms){
   if(st==='show')eindMaan();
   ground(alt*4*S-lift);
   // lucifer
-  if(st==='idle'){g.save();g.translate(match.x,match.y);g.scale(S,S);g.rotate(-.55);g.fillStyle=lin(g,-3,0,3,0,'#f3d6a3','#a97b45');g.fillRect(-3,2,6,80);if(match.used||burn){g.fillStyle='#1b1512';g.fillRect(-3,2,6,12)}ball(0,1,6,match.used?'#4a4340':'#ff7a5e',match.used?'#120f0d':'#8c1f1a');g.restore();if(match.lit)flame(match.x,match.y-1*S,1+match.flare*1.1);else if(match.p>.05&&!match.used)light(()=>glow('#ff9a3c',match.x,match.y,34*S,match.p*.8));
+  if(st==='idle'){g.save();g.translate(match.x,match.y);{const h=match.greep=(match.greep||0)+((match.drag?1:0)-(match.greep||0))*.18,z=S*(1+(Math.max(1,(match.vast||0)/(82*S))*1.12-1)*h);g.scale(z,z);g.rotate(-.55+.39*h)}g.fillStyle=lin(g,-3,0,3,0,'#f3d6a3','#a97b45');g.fillRect(-3,2,6,80);if(match.used||burn){g.fillStyle='#1b1512';g.fillRect(-3,2,6,12)}ball(0,1,6,match.used?'#4a4340':'#ff7a5e',match.used?'#120f0d':'#8c1f1a');g.restore();if(match.lit)flame(match.x,match.y-1*S,1+match.flare*1.1);else if(match.p>.05&&!match.used)light(()=>glow('#ff9a3c',match.x,match.y,34*S,match.p*.8));
     if(!busy&&!match.lit&&!match.drag){const B=box(),k=(T%1.7)/1.7,q=k<.5?k*2:2-k*2,X=B.x+(-34+68*q)*S,Y=B.y-34*S;g.strokeStyle=g.fillStyle='#ffd36b';g.lineWidth=3*S;g.lineCap=g.lineJoin='round';g.globalAlpha=.9;g.beginPath();g.moveTo(B.x-34*S,Y);g.lineTo(B.x+34*S,Y);for(const d of[-1,1]){g.moveTo(B.x+d*27*S,Y-6*S);g.lineTo(B.x+d*34*S,Y);g.lineTo(B.x+d*27*S,Y+6*S)}g.stroke();g.beginPath();g.arc(X,Y,6*S,0,TAU);g.fill();g.globalAlpha=1}
     if(!busy&&match.lit){const t=tip(),k=(T%1.5)/1.5,e=1-(1-k)**3;g.strokeStyle='#ffd36b';g.lineWidth=2.5*S;g.globalAlpha=1-e;g.beginPath();g.arc(t.x,t.y,(6+e*30)*S,0,TAU);g.stroke();g.globalAlpha=1}
     if(dog.m==='walk'||dog.m==='near'){const k=(T%.9)/.9;g.strokeStyle='#fff6e6';g.lineWidth=3*S;g.globalAlpha=1-k;g.beginPath();g.arc(dog.x,GY-24*S,(34+k*18)*S,0,TAU);g.stroke();g.globalAlpha=1}}
@@ -854,9 +854,11 @@ if(/Android/.test(navigator.userAgent)&&window.DeviceOrientationEvent)addEventLi
 const keys={l:0,r:0};let px=0,py=0,nag=0;
 function steer(dx,dy){const m=Math.min(W/2-26*S,340*S);rk.tx=cl(rk.tx+dx,cx-m,cx+m);rk.ty=cl(rk.ty+dy,H*.42,H-110*S)}
 const at=e=>{const x=e.clientX,y=e.clientY,mx=x-px,my=y-py;px=x;py=y;
-  if(st==='idle'&&match.drag&&!busy){const t=tip(),near=Math.hypot(x-t.x,y-t.y)<62*S,B=box();
-    if(!match.lit&&Math.abs(x-B.x)<70*S&&y>B.y-52*S&&y<B.y+66*S){match.tx=cl(x,B.x-44*S,B.x+44*S);match.ty=B.y-16*S;strike(Math.hypot(mx,my))}
-    else{match.tx=near&&match.lit?t.x:x;match.ty=near&&match.lit?t.y:y-34*S;if(near&&!match.lit&&T-nag>3){nag=T;say('Eerst aanstrijken. Hij gaat niet vanzelf aan.',2)}}}
+  // je houdt de lucifer onderaan het houtje vast, zodat de kop boven je duim uitsteekt
+  if(st==='idle'&&match.drag&&!busy){const t=tip(),B=box(),vinger=e.pointerType!=='mouse',oy=vinger?Math.max(66,82*S):34*S,ox=vinger?13*S:0,hx=x-ox,hy=y-oy;match.vast=oy;
+    const near=Math.hypot(hx-t.x,hy-t.y)<48*S||Math.hypot(x-t.x,y-t.y)<(vinger?36:62)*S,raakt=(a,b,on)=>Math.abs(a-B.x)<70*S&&b>B.y-52*S&&b<B.y+on*S,kop=raakt(hx,hy,34);
+    if(!match.lit&&(kop||raakt(x,y,66))){match.tx=cl(kop?hx:x,B.x-44*S,B.x+44*S);match.ty=kop?cl(hy,B.y-22*S,B.y-8*S):cl(y-46*S,B.y-40*S,B.y-8*S);strike(Math.hypot(mx,my))}
+    else{match.tx=near&&match.lit?t.x:hx;match.ty=near&&match.lit?t.y:hy;if(near&&!match.lit&&T-nag>3){nag=T;say('Eerst aanstrijken. Hij gaat niet vanzelf aan.',2)}}}
   if(st==='fly'){if(e.pointerType==='mouse'){steer(x-rk.tx,0);steer(0,my)}else steer(mx*1.25,my*1.1)}};
 c.addEventListener('pointerdown',e=>{e.preventDefault();audio();px=e.clientX;py=e.clientY;if(st==='idle')tapFx(px,py);
   if(onDog(e.clientX,e.clientY)){shoo();return}
