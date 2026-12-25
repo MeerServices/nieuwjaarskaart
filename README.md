@@ -1,5 +1,8 @@
 # Nieuwjaarskaart
 
-Interactieve nieuwjaarskaart met een digitale vuurpijl: https://meerservices.github.io/nieuwjaarskaart/
+Interactieve nieuwjaarskaart met een digitale vuurpijl.
 
-Alles staat in `index.html`. Een persoonlijke kaart (naam, boodschap, afzender) zit gecodeerd in de link achter het #-teken.
+- Kaart 2027: https://meerservices.github.io/nieuwjaarskaart/2027/
+- Het hoofdadres stuurt door naar de nieuwste kaart (zie `index.html` in de hoofdmap).
+
+Elk jaar heeft een eigen map. Een persoonlijke kaart (naam, boodschap, afzender) zit gecodeerd in de link achter het #-teken.
