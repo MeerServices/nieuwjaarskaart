@@ -119,7 +119,7 @@ form .alt{background:#0f5560;color:#fff}
 #help .reading{background:#ffe08a;border-radius:6px;box-shadow:0 0 0 4px #ffe08a}
 #ins ol{padding:0 18px 6px 40px}#ins li{margin:12px 0}#ins p{margin:0;padding:0 18px 20px}#ins svg{width:24px;height:24px;vertical-align:-6px;fill:none;stroke:#0a62d0;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 </style>
-<dialog id="uit" class="sheet" aria-labelledby="uh"><div class="hd"><span id="uh">Uitleg <small>versie 2.5</small></span><button type="button" data-x>Sluiten</button></div>
+<dialog id="uit" class="sheet" aria-labelledby="uh"><div class="hd"><span id="uh">Uitleg <small>versie 2.6</small></span><button type="button" data-x>Sluiten</button></div>
 <div id="read"><button type="button" id="rplay"></button><button type="button" id="rprev" aria-label="Vorige hoofdstuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5l-9 7 9 7z"/></svg></button><button type="button" id="rnext" aria-label="Volgende hoofdstuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l9 7-9 7z"/></svg></button>
 <span id="rv" role="group" aria-label="Stem"><button type="button" data-g="f" aria-label="Vrouwenstem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></svg></button><button type="button" data-g="m" aria-label="Mannenstem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="14" r="5"/><path d="M14 10l6-6M15 4h5v5"/></svg></button></span></div>
 <div id="help">
@@ -183,19 +183,28 @@ async function putVoice(blob){const id=Array.from(rnd(20),x=>'abcdefghijklmnopqr
   const a=await fetch(API+':commit?key='+DB.k,{method:'POST',body:JSON.stringify({writes:[{update:{name:DOC+'/opnames/'+id,fields:{d:{bytesValue:btoa(b)}}},currentDocument:{exists:false},updateTransforms:[{fieldPath:'at',setToServerValue:'REQUEST_TIME'}]}]})});if(!a.ok)throw Error(a.status);return id+'.'+key}
 const dropVoice=ref=>{if(ref)fetch(API+'/opnames/'+ref.split('.')[0]+'?key='+DB.k,{method:'DELETE'}).catch(()=>{})};
 async function getVoice(ref){const[id,key]=ref.split('.'),a=await fetch(API+'/opnames/'+id+'?key='+DB.k);if(!a.ok)throw Error(a.status);const v=Uint8Array.from(atob((await a.json()).fields.d.bytesValue),x=>x.charCodeAt(0)),pl=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:v.slice(0,12)},await slot(key,'decrypt'),v.slice(12)));return new Blob([pl.slice(16)],{type:new TextDecoder().decode(pl.slice(0,16)).trim()})}
-// een gewoon audio-element: dat hoor je op de iPhone ook in de stille stand. De eerste aanraking geeft het vrij.
-let vBlob=null,vFail=false,vFree=false,vDur=0;const vA=new Audio(),STIL='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
-const freeVoice=()=>{if(vFree||!(card.op||vBlob))return;vFree=true;vA.src=STIL;vA.play().catch(()=>{})};
+// Een gewoon audio-element: dat hoor je op de iPhone ook in de stille stand. Een aanraking (loslaten telt, indrukken niet) geeft het vrij.
+// Weigert de telefoon het toch, dan speelt dezelfde opname via het geluid van het spel.
+let vBlob=null,vBuf=null,vFail=false,vFree=false,vTry=false,vSt='',vStart=0,vSrc=null;const vA=new Audio();
+const STIL=(()=>{const v=new DataView(new ArrayBuffer(1644)),w=(p,t)=>[...t].forEach((k,i)=>v.setUint8(p+i,k.charCodeAt(0)));w(0,'RIFF');v.setUint32(4,1636,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,16000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,1600,true);return URL.createObjectURL(new Blob([v],{type:'audio/wav'}))})();
+const freeVoice=()=>{if(vFree||vTry||vSt==='speelt'||!(card.op||vBlob))return;vTry=true;vA.src=STIL;vA.play().then(()=>{vFree=true}).catch(()=>{}).finally(()=>vTry=false)};
+for(const n of['touchend','click','pointerup'])addEventListener(n,freeVoice,{capture:true,passive:true});
 const duck=v=>{if(master)master.gain.setTargetAtTime(on?v:0,ac.currentTime,.15)};
-function stem(s){vA.onended=null;vA.pause();duck(.7);if(!s||!vBlob)return;after(s,()=>{if(!wishing||!vBlob)return;vA.src=URL.createObjectURL(vBlob);vA.muted=!on;vA.onended=()=>duck(.7);duck(.16);vA.play().catch(()=>duck(.7))})}
-function fetchVoice(){vBlob=null;vFail=false;vDur=0;if(card.op)getVoice(card.op).then(b=>{vBlob=b;const a=new Audio();a.preload='metadata';a.onloadedmetadata=()=>{if(isFinite(a.duration))vDur=a.duration};a.src=URL.createObjectURL(b)}).catch(()=>vFail=true)}
+const voiceEnd=()=>{if(vSt==='speelt'){vSt='klaar';duck(.7)}};
+function stem(s){vA.onended=null;vA.pause();try{vSrc?.stop()}catch{}vSrc=null;duck(.7);vSt=s?'wacht':'';vStart=s}
+function voicePlay(){vSt='speelt';duck(.14);vA.src=URL.createObjectURL(vBlob);vA.muted=!on;vA.onended=voiceEnd;
+  vA.play().catch(()=>{if(vSt!=='speelt')return;if(!ac||!vBuf)return voiceEnd();const q=ac.createBufferSource(),v=ac.createGain();q.buffer=vBuf;v.gain.value=on?1.2:0;q.connect(v).connect(ac.destination);q.onended=()=>{if(vSrc===q)voiceEnd()};q.start();vSrc=q})}
+// elke beeldstap tijdens de wens: beginnen zodra het kan, en de wens laten staan tot de stem klaar is
+function voiceStep(){const t=T-wishT;if(vSt==='wacht'){if(!vBlob&&(vFail||!card.op||t>10))vSt='';else if(vBlob&&t>vStart)voicePlay()}if((vSt==='wacht'||vSt==='speelt')&&t<50)fadeT=Math.max(fadeT,T+.8)}
+const setVoice=b=>{vBlob=b;vBuf=null;if(b)b.arrayBuffer().then(x=>new OfflineAudioContext(1,1,44100).decodeAudioData(x,y=>vBuf=y,()=>{})).catch(()=>{})};
+function fetchVoice(){setVoice(null);vFail=false;if(card.op){const ref=card.op,go=n=>getVoice(ref).then(b=>{if(card.op===ref)setVoice(b)}).catch(e=>{if(n&&!/404|403/.test(e.message))setTimeout(()=>go(n-1),1500);else vFail=true});go(3)}}
 let card=dec(location.hash)||BASE;
 
 /* ---------- geluid ---------- */
 let ac,master,noise,hiss,on=true;
 const audio=()=>{try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=on?.7:0;const lim=ac.createDynamicsCompressor();lim.threshold.value=-9;lim.ratio.value=8;master.connect(lim).connect(ac.destination);
   noise=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
-  if(ac.state!=='running')ac.resume();loadBark()}catch{}freeVoice()};
+  if(ac.state!=='running')ac.resume();loadBark()}catch{}};
 const nz=(type,f0,f1,vol,dur,delay=0)=>{if(!ac)return;const t=ac.currentTime+delay,s=ac.createBufferSource(),f=ac.createBiquadFilter(),v=ac.createGain();s.buffer=noise;s.loop=true;f.type=type;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+dur);v.gain.setValueAtTime(vol,t);v.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(f).connect(v).connect(master);s.start(t,Math.random());s.stop(t+dur)};
 const tone=(type,a,b,vol,dur,delay=0)=>{if(!ac)return;const t=ac.currentTime+delay,o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+dur);v.gain.setValueAtTime(vol,t);v.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(v).connect(master);o.start(t);o.stop(t+dur)};
 const hissOn=(f,vol)=>{hissOff();if(!ac)return;const s=ac.createBufferSource(),q=ac.createBiquadFilter(),v=ac.createGain();s.buffer=noise;s.loop=true;q.type='highpass';q.frequency.value=f;v.gain.value=vol;s.connect(q).connect(v).connect(master);s.start();hiss=s};
@@ -342,8 +351,7 @@ function bang(){
 }
 function wish(again){
   wishing=1;crisp=0;$('res').hidden=$('again').hidden=$('make').hidden=$('wens').hidden=$('ans').hidden=true;hint('');floats=[];$('say').hidden=true;layout(false,again);wishT=T;
-  const klaar=Math.max(...lines.map(l=>l.d))+2.5;const sp=again?.7:2.4;fadeT=T+Math.max(klaar+cl(card.msg.length*.065,4,8.5),vBlob?sp+(vDur||(card.eigen?recDur:0))+1:0);stem(sp);
-  after(fadeT-T+2,()=>{wishing=crisp=0;lines=[];txt=[];result()});
+  const klaar=Math.max(...lines.map(l=>l.d))+2.5;fadeT=T+klaar+cl(card.msg.length*.065,4,8.5);stem(again?.4:1.5);
 }
 const rank=n=>n>=900?'Vuurwerkmeester':n>=750?'Gediplomeerd pijlenprof':n>=550?'Enthousiaste amateur':'Blijf bij sterretjes';
 function result(){
@@ -602,6 +610,7 @@ function frame(ms){
   }
   if(st==='dud'){rk.a+=(Math.sin(T*3)*.12-rk.a)*dt*4;rk.y+=dt*14*S}
   if(back){alt=alt>.5?alt*Math.exp(-dt*2.6):0;lift+=((wishing?0:GY-(H-290))-lift)*Math.min(1,dt*2)}
+  if(st==='show'&&wishing&&dt){voiceStep();if(T>fadeT+2){wishing=crisp=0;lines=[];txt=[];result()}}
   if(st==='show'&&!wishing&&T>shootAt&&!calm){shootAt=T+R(1.3,2.6);burst(R(.06,.94)*W,R(.08,.5)*H,76,1);nz('lowpass',700,80,.18,.7)}
   if(!$('hud').hidden){const n=total()-(launched?0:pts.hond);shown+=(n-shown)*Math.min(1,dt*8);const v=''+Math.round(shown);if($('sc').textContent!==v)$('sc').textContent=v;const h=st==='fly'||st==='dud'?Math.round(alt)+' m hoog':'punten';if($('ht').textContent!==h)$('ht').textContent=h}
 
@@ -674,7 +683,7 @@ c.addEventListener('contextmenu',e=>e.preventDefault());
 for(const n of['keydown','keyup'])addEventListener(n,e=>{const k={ArrowLeft:'l',ArrowRight:'r'}[e.code];if(k&&!$('dlg').open)keys[k]=n==='keydown'?1:0});
 addEventListener('keydown',e=>{if(e.code!=='Space'||document.querySelector('dialog[open]')||e.target.tagName==='BUTTON')return;e.preventDefault();audio();
   if(st==='idle'&&(dog.m==='near'||dog.m==='walk'&&(burn||dogNear())))shoo();else if(st==='idle'&&!busy){if(!match.lit){match.x=match.tx=box().x+R(-30,30)*S;match.y=match.ty=box().y-16*S;strike(45*S)}else{match.tx=tip().x;match.ty=tip().y}}});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)vA.pause();if(ac)document.hidden?ac.suspend():ac.resume()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)vA.pause();else if(vSt==='speelt'&&!vSrc)vA.play().catch(voiceEnd);if(ac)document.hidden?ac.suspend():ac.resume()});
 $('snd').onclick=()=>{on=!on;vA.muted=!on;audio();if(master)master.gain.value=on?.7:0;$('snd').textContent=on?'Geluid aan':'Geluid uit';$('snd').setAttribute('aria-pressed',on)};
 const restart=reset;
 $('wens').onclick=()=>wish(true);
@@ -691,7 +700,7 @@ $('f').addEventListener('input',()=>{$('note').textContent='';sync()});
 [...$('ideas').children].forEach((b,i)=>b.onclick=()=>{$('msg').value=IDEAS[i];sync()});
 $('make').onclick=()=>{sync();$('dlg').showModal();$('dlg').scrollTop=0};$('close').onclick=()=>$('dlg').close();
 /* ---------- gesproken wens: opnemen op het toestel, versturen als geluidsbestand ---------- */
-let rec=null,recTick=0,recDur=0;
+let rec=null,recTick=0;
 // alleen tonen als de opslag echt werkt
 if(navigator.mediaDevices?.getUserMedia&&window.MediaRecorder&&crypto.subtle)fetch(API+'/opnames/'+'0'.repeat(20)+'?key='+DB.k).then(a=>{if(a.status===404)return a.json().then(j=>{if(/Document/.test(j.error?.message))$('rec').hidden=false})}).catch(()=>{});
 const recNote=t=>$('rnote').textContent=t;
@@ -708,11 +717,11 @@ $('rgo').onclick=async()=>{if(rec?.state==='recording')return recStop();recWipe(
   if(!$('dlg').open){stream.getTracks().forEach(t=>t.stop());return}
   const aac=['audio/mp4;codecs=mp4a.40.2',...(ios?['audio/mp4']:[])].find(t=>MediaRecorder.isTypeSupported(t)),bits=[],t0=performance.now();rec=new MediaRecorder(stream,aac?{mimeType:aac,audioBitsPerSecond:48000}:{});
   rec.ondataavailable=e=>e.data.size&&bits.push(e.data);
-  rec.onstop=async()=>{clearInterval(recTick);stream.getTracks().forEach(t=>t.stop());try{let b=new Blob(bits,{type:aac?'audio/mp4':rec.mimeType});if(!b.size)throw 0;recDur=(performance.now()-t0)/1000;if(!aac)b=await toWav(b);recNote('Je opname wordt in de kaart gezet…');busyUp=true;recUI();recRef=await putVoice(b);recBlob=b;$('rpl').src=URL.createObjectURL(b);recNote('Klaar. Je stem zit in de kaart en klinkt vanzelf bij de boodschap.')}catch{recBlob=null;recRef='';recNote('Het is niet gelukt. Heb je internet? Probeer het nog eens.')}busyUp=false;recUI()};
+  rec.onstop=async()=>{clearInterval(recTick);stream.getTracks().forEach(t=>t.stop());try{let b=new Blob(bits,{type:aac?'audio/mp4':rec.mimeType});if(!b.size)throw 0;if(!aac)b=await toWav(b);recNote('Je opname wordt in de kaart gezet…');busyUp=true;recUI();recRef=await putVoice(b);recBlob=b;$('rpl').src=URL.createObjectURL(b);recNote('Klaar. Je stem zit in de kaart en klinkt vanzelf bij de boodschap.')}catch{recBlob=null;recRef='';recNote('Het is niet gelukt. Heb je internet? Probeer het nog eens.')}busyUp=false;recUI()};
   rec.start();recUI();const tel=()=>{const n=(performance.now()-t0)/1000|0;$('rgo').textContent='Stoppen 0:'+String(n).padStart(2,'0');if(n>=30)recStop()};tel();recTick=setInterval(tel,250);recNote('Spreek maar in.')};
 $('rdel').onclick=()=>{recWipe();recUI()};$('dlg').addEventListener('close',recStop);
 $('copy').onclick=async()=>{sync();try{await navigator.clipboard.writeText(url());$('note').textContent='Link gekopieerd. Plak hem in een bericht.'}catch{$('lw').hidden=false;$('link').focus();$('link').select();$('note').textContent='Houd de link ingedrukt om hem te kopiëren.'}};
-$('f').addEventListener('submit',e=>{e.preventDefault();card={...val(),eigen:1};vBlob=recRef?recBlob:null;$('dlg').close();restart()});
+$('f').addEventListener('submit',e=>{e.preventDefault();card={...val(),eigen:1};setVoice(recRef?recBlob:null);vFail=false;$('dlg').close();restart()});
 addEventListener('hashchange',()=>{card=dec(location.hash)||BASE;fetchVoice();restart()});
 addEventListener('resize',()=>{size();if(st==='idle'){Object.assign(match,home());match.tx=match.x;match.ty=match.y}});
 
