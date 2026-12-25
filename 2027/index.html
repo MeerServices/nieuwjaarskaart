@@ -119,7 +119,7 @@ form .alt{background:#0f5560;color:#fff}
 #help .reading{background:#ffe08a;border-radius:6px;box-shadow:0 0 0 4px #ffe08a}
 #ins ol{padding:0 18px 6px 40px}#ins li{margin:12px 0}#ins p{margin:0;padding:0 18px 20px}#ins svg{width:24px;height:24px;vertical-align:-6px;fill:none;stroke:#0a62d0;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 </style>
-<dialog id="uit" class="sheet" aria-labelledby="uh"><div class="hd"><span id="uh">Uitleg <small>versie 2.8</small></span><button type="button" data-x>Sluiten</button></div>
+<dialog id="uit" class="sheet" aria-labelledby="uh"><div class="hd"><span id="uh">Uitleg <small>versie 2.9</small></span><button type="button" data-x>Sluiten</button></div>
 <div id="read"><button type="button" id="rplay"></button><button type="button" id="rprev" aria-label="Vorige hoofdstuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5l-9 7 9 7z"/></svg></button><button type="button" id="rnext" aria-label="Volgende hoofdstuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l9 7-9 7z"/></svg></button>
 <span id="rv" role="group" aria-label="Stem"><button type="button" data-g="f" aria-label="Vrouwenstem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></svg></button><button type="button" data-g="m" aria-label="Mannenstem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="14" r="5"/><path d="M14 10l6-6M15 4h5v5"/></svg></button></span></div>
 <div id="help">
@@ -221,7 +221,7 @@ const buzz=p=>{try{navigator.vibrate?.(p)}catch{}};
 /* ---------- maten en decor ---------- */
 let W,H,S,D,cx,GY,RY,town,TH,vig;
 const STARS=Array.from({length:120},()=>[Math.random(),Math.random(),R(.6,1.6),Math.random()*6]);
-const FLAKES=Array.from({length:60},(_,i)=>[Math.random(),Math.random(),i<44?R(.8,1.7):R(2.2,3.6),Math.random()*6]);
+const FLAKES=Array.from({length:360},(_,i)=>[Math.random(),Math.random(),i<200?R(.7,1.4):i<320?R(1.5,2.5):R(3,5),Math.random()*6]);
 // zachte lichtbollen, vooraf getekend: snel op elke telefoon
 const COL=['#ff4d4d','#ffd36b','#5fe3d0','#ff7fc0','#fff3d6','#6fb5ff'],GLOW={};
 const glowOf=h=>GLOW[h]||(GLOW[h]=(()=>{const o=document.createElement('canvas');o.width=o.height=64;const q=o.getContext('2d'),v=q.createRadialGradient(32,32,0,32,32,32);v.addColorStop(0,h);v.addColorStop(.18,h+'b0');v.addColorStop(.5,h+'30');v.addColorStop(1,h+'00');q.fillStyle=v;q.fillRect(0,0,64,64);return o})());
@@ -235,10 +235,11 @@ function size(){
   if(st==='show'&&wishing)layout(true);
 }
 /* ---------- kerstboom op de stoep: een keer getekend, de lampjes leven ---------- */
-let spar;const treeX=()=>cx+cl(182,0,(W/2)/S-42)*S,treeY=()=>GY-9*S;
+const BG=1.3;let spar;const treeX=()=>cx+cl(196,0,(W/2)/S-49)*S,treeY=()=>GY-9*S;
 const LAMPS=[];for(let n=0;n<8;n++)for(let i=0,k=2+n;i<k;i++){const h=4+n*5.6,x=-h+2*h*i/(k-1)+(n%2?1.5:-1.5);LAMPS.push([x,-146+n*16.5+(1-(x/h)**2)*5,n*3+i])}
+let RAAM=[],SNOER=[];
 function drawSpar(){
-  spar=document.createElement('canvas');spar.width=120*S*D;spar.height=196*S*D;const t=spar.getContext('2d');t.scale(S*D,S*D);t.translate(60,186);let seed=5;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  spar=document.createElement('canvas');spar.width=120*BG*S*D;spar.height=196*BG*S*D;const t=spar.getContext('2d');t.scale(BG*S*D,BG*S*D);t.translate(60,186);let seed=5;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
   // stam en houten kruis
   t.fillStyle=lin(t,-5,0,5,0,'#7a4d2b','#3a2112');t.fillRect(-4.5,-26,9,24);t.fillStyle='#8d6335';t.fillRect(-20,-5,40,5);t.fillStyle='#5f3e1f';t.fillRect(-20,-1.5,40,2);t.fillStyle='#a97b45';t.fillRect(-6,-8,12,9);
   for(let n=8;n>=0;n--){ // van onder naar boven, elke krans hangt over de vorige
@@ -253,21 +254,31 @@ function drawSpar(){
 }
 let lampen=0,stopUit=0;
 function drawTree(){
-  const x=treeX(),y=treeY();g.fillStyle='#0a262e55';g.beginPath();g.ellipse(x+6*S,y+1*S,46*S,6*S,0,0,TAU);g.fill();
-  light(()=>{if(!stopUit)glow(lampen?COL[(T*1.2|0)%6]:'#ffc67a',x,y-4*S,80*S,.2)});g.drawImage(spar,x-60*S,y-186*S,120*S,196*S);
-  light(()=>{for(const[a,b,i]of LAMPS){let c='#ffd99a',k=.75+.25*Math.sin(T*2+i*2.1);if(lampen===1){c=COL[(i+(T*1.3|0))%6]}else if(lampen===2){c=COL[(i>>1)%6];k=.12+.88*Math.max(0,Math.sin(T*4-b*.07))}else if(lampen===3){c=COL[i%6];k=1}if(stopUit)k=0;glow(c,x+a*S,y+b*S,(lampen?11:8)*S,k);if(k>.2){g.globalAlpha=k;g.fillStyle='#fff';g.beginPath();g.arc(x+a*S,y+b*S,1.1*S,0,TAU);g.fill()}}
-    glow('#ffd36b',x,y-176*S,30*S,stopUit?0:.7+.2*Math.sin(T*3))});
-  g.save();g.translate(x,y-176*S);g.scale(S,S);g.fillStyle=lin(g,-9,0,9,0,'#fff3c9','#dca93f');star(0,0,9.5);g.restore();
+  const x=treeX(),y=treeY(),Z=S*BG;g.fillStyle='#0a262e55';g.beginPath();g.ellipse(x+6*Z,y+1*Z,46*Z,6*Z,0,0,TAU);g.fill();
+  light(()=>{if(!stopUit)glow(lampen?COL[(T*1.2|0)%6]:'#ffc67a',x,y-4*Z,80*Z,.2)});g.drawImage(spar,x-60*Z,y-186*Z,120*Z,196*Z);
+  light(()=>{for(const[a,b,i]of LAMPS){let c='#ffd99a',k=.75+.25*Math.sin(T*2+i*2.1);if(lampen===1){c=COL[(i+(T*1.3|0))%6]}else if(lampen===2){c=COL[(i>>1)%6];k=.12+.88*Math.max(0,Math.sin(T*4-b*.07))}else if(lampen===3){c=COL[i%6];k=1}if(stopUit)k=0;glow(c,x+a*Z,y+b*Z,(lampen?11:8)*Z,k);if(k>.2){g.globalAlpha=k;g.fillStyle='#fff';g.beginPath();g.arc(x+a*Z,y+b*Z,1.1*Z,0,TAU);g.fill()}}
+    glow('#ffd36b',x,y-176*Z,30*Z,stopUit?0:.7+.2*Math.sin(T*3))});
+  g.save();g.translate(x,y-176*Z);g.scale(Z,Z);g.fillStyle=lin(g,-9,0,9,0,'#fff3c9','#dca93f');star(0,0,9.5);g.restore();
 }
-const onTree=(x,y)=>(st==='idle'||st==='show'&&!wishing)&&Math.abs(x-treeX())<44*S&&y>treeY()+(alt*4*S-lift)-192*S&&y<treeY()+(alt*4*S-lift)-(st==='idle'?88:20)*S;
+const onTree=(x,y)=>(st==='idle'||st==='show'&&!wishing)&&Math.abs(x-treeX())<54*S&&y>treeY()+(alt*4*S-lift)-246*S&&y<treeY()+(alt*4*S-lift)-(st==='idle'?88:20)*S;
+function gevelLicht(){
+  const oy=RY-TH,a=wishing?.3:1;light(()=>{
+    for(const[x,y,c,n]of SNOER){const k=.55+.45*Math.sin(T*2.6+n*1.9);glow(c<0?'#ffd99a':COL[c],x,oy+y,5.5*S,k*a)}
+    for(const[x,y,w,h,lit,z]of RAAM){
+      if(z>.42)for(let n=0;n<7;n++){const u=n/6,k=.45+.55*Math.sin(T*(1.6+z*2)+n*1.7+z*40),px=n<2?x:n>4?x+w:x+w*(n-2)/2,py=n<2?y+h*(.8-.6*n):n>4?y+h*(n===5?.2:.8):y;glow(z>.72?COL[(n+(z*50|0))%6]:'#ffe0a0',px,oy+py,4.6*S,k*a)}
+      if(lit){const f=Math.sin(T*(1+z*3)+z*60);if(f>.3)glow('#ffc67a',x+w/2,oy+y+h/2,h*.95,(f-.3)*.4*a)}
+      // glinstering: een sterretje dat kort oplicht op het glas
+      const p=(T*.23+z*7.3)%1;if(p<.09){const m=Math.sin(p/.09*Math.PI),q=(5+z*7)*S*m,X=x+w*(.25+z*.5),Y=oy+y+h*.3;g.globalAlpha=m*a;g.fillStyle='#ffffff';g.beginPath();for(let n=0;n<8;n++){const R_=n%2?q*.13:q,A=n*Math.PI/4+T*.4;g.lineTo(X+Math.cos(A)*R_,Y+Math.sin(A)*R_)}g.fill();glow('#fff3d6',X,Y,q*1.3,m*.7*a)}
+    }});g.globalAlpha=1;
+}
 function tapTree(){
   if(stopUit)return;lampen=(lampen+1)%4;$('intro').hidden=true;buzz(20);[1568,1976,2349,3136].forEach((f,i)=>{tone('sine',f,f,.09,.7,i*.07);tone('sine',f*2.76,f*2.76,.025,.25,i*.07)});
-  const x=treeX(),y=treeY()+(alt*4*S-lift);for(let i=0;i<34;i++){const h=R(.1,1),m=R(.9,1.6);bits.push({x:x+R(-46,46)*h*S,y:y-(170-h*140)*S,vx:R(-22,22)*S,vy:R(-20,30)*S,rot:0,vr:0,l:m,m,g:150,d:.8,q:R(.5,1.1),s:'dot',c:'#ffffff'})}
+  const x=treeX(),y=treeY()+(alt*4*S-lift);for(let i=0;i<60;i++){const h=R(.1,1),m=R(.9,1.6);bits.push({x:x+R(-58,58)*h*S,y:y-(222-h*180)*S,vx:R(-22,22)*S,vy:R(-20,30)*S,rot:0,vr:0,l:m,m,g:150,d:.8,q:R(.5,1.1),s:'dot',c:'#ffffff'})}
   if(st==='idle')say(['','Gekleurde lampjes. Nu is het pas feest.','Knipperstand. De buren zijn er blij mee.','Alles op vol. Dat kan de stop nét hebben.'][lampen]||'Zo. Weer gezellig warm wit.',2);
   if(lampen===3)after(2.6,()=>{if(lampen!==3)return;stopUit=1;nz('highpass',1500,500,.5,.25);tone('square',120,50,.12,.3);spark(x,treeY()+(alt*4*S-lift)-30*S,26,190);if(st==='idle')say('En daar ging de stop.',1.7);after(2.2,()=>{stopUit=0;lampen=0;ding()})});
 }
 function drawTown(){
-  drawSpar();
+  drawSpar();RAAM=[];SNOER=[];
   TH=330*S;town=document.createElement('canvas');town.width=W*D;town.height=TH*D;const t=town.getContext('2d');t.scale(D,D);
   let seed=11;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
   const row=(c0,c1,base,vary,w0)=>{t.fillStyle=lin(t,0,TH-base-vary,0,TH,c0,c1);for(let x=-6*S;x<W;){const w=(w0+r()*w0)*S,h=base+r()*vary,k=r();t.beginPath();t.moveTo(x,TH);t.lineTo(x,TH-h);if(k<.6)t.lineTo(x+w/2,TH-h-24*S);t.lineTo(x+w,TH-h);t.lineTo(x+w,TH);t.fill();x+=w}};
@@ -287,12 +298,14 @@ function drawTown(){
     t.fillStyle='#00000014';for(let yy=y;yy<TH;yy+=5*S)t.fillRect(x,yy,w,S);
     t.fillStyle=lin(t,x,0,x+w,0,'#ffffff1f','#ffffff00','#00000000','#00000066');t.fillRect(x,y,w,h);
     t.fillStyle='#e9f3f1';t.fillRect(x+w*.04,y-1*S,w*.92,3*S);t.fillStyle='#00000040';t.fillRect(x+w*.04,y+2*S,w*.92,3*S);
-    t.strokeStyle='#eef7f6';t.lineWidth=3*S;t.lineJoin=t.lineCap='round';
+    t.strokeStyle='#f4fbfa';t.lineWidth=5.5*S;t.lineJoin=t.lineCap='round';
     if(k==0)for(let n=1;n<15;n+=2){if(P[n+1]&&P[n][1]===P[n+1][1]){t.beginPath();t.moveTo(x+P[n][0]*w,y+P[n][1]*S);t.lineTo(x+P[n+1][0]*w,y+P[n+1][1]*S);t.stroke()}}
     else{t.beginPath();P.forEach(([a,d],n)=>t[n?'lineTo':'moveTo'](x+a*w,y+d*S));t.stroke()}
-    const win=(wx,yy,ww,hh,lit)=>{if(lit){t.save();t.globalCompositeOperation='lighter';t.globalAlpha=.28;t.drawImage(glowOf('#ffb765'),wx-ww,yy-hh*.6,ww*3,hh*2.2);t.restore()}t.fillStyle='#e6efec';t.fillRect(wx-1.6*S,yy-1.6*S,ww+3.2*S,hh+3.2*S);t.fillStyle=lit?lin(t,0,yy,0,yy+hh,'#ffe2a3','#f0a04f'):lin(t,wx,yy,wx+ww,yy+hh,'#23505c','#0a222a');t.fillRect(wx,yy,ww,hh);if(lit&&r()>.5){t.fillStyle='#a65a2a70';t.fillRect(wx,yy,ww*.28,hh);t.fillRect(wx+ww*.72,yy,ww*.28,hh)}t.fillStyle='#e6efec';t.fillRect(wx+ww/2-.6*S,yy,1.2*S,hh);t.fillRect(wx,yy+hh*.36,ww,1.2*S);t.fillStyle='#f4fbfa';t.fillRect(wx-3*S,yy+hh+1.5*S,ww+6*S,2.6*S)};
+    const win=(wx,yy,ww,hh,lit)=>{if(lit){t.save();t.globalCompositeOperation='lighter';t.globalAlpha=.28;t.drawImage(glowOf('#ffb765'),wx-ww,yy-hh*.6,ww*3,hh*2.2);t.restore()}t.fillStyle='#e6efec';t.fillRect(wx-1.6*S,yy-1.6*S,ww+3.2*S,hh+3.2*S);t.fillStyle=lit?lin(t,0,yy,0,yy+hh,'#ffe2a3','#f0a04f'):lin(t,wx,yy,wx+ww,yy+hh,'#23505c','#0a222a');t.fillRect(wx,yy,ww,hh);if(lit&&r()>.5){t.fillStyle='#a65a2a70';t.fillRect(wx,yy,ww*.28,hh);t.fillRect(wx+ww*.72,yy,ww*.28,hh)}t.fillStyle='#e6efec';t.fillRect(wx+ww/2-.6*S,yy,1.2*S,hh);t.fillRect(wx,yy+hh*.36,ww,1.2*S);t.fillStyle='#f4fbfa';t.beginPath();t.ellipse(wx+ww/2,yy+hh+2.6*S,ww/2+3.500*S,2.7*S,0,0,TAU);t.fill();if(hh>20*S)RAAM.push([wx,yy,ww,hh,lit,r()])};
     win(x+w*.41,y-(k==2?16:30)*S,w*.18,14*S,r()>.5);
     for(let yy=y+14*S;yy<TH-58*S;yy+=35*S)for(let n=0;n<3;n++)win(x+w*(.12+n*.28),yy,w*.19,22*S,r()>.42);
+    // snoer langs de daklijst, om en om warm en gekleurd per huis
+    {const N=Math.max(5,Math.round(w/(8*S)));for(let n=0;n<=N;n++)SNOER.push([x+w*(.05+.9*n/N),y+(5+Math.abs(Math.sin(n/N*Math.PI*3))*5)*S,i%2?-1:n%6,n+i*3])}
     // deur met licht
     t.fillStyle='#e6efec';t.fillRect(x+w*.36,TH-42*S,w*.28,42*S);t.fillStyle=lin(t,x,0,x+w,0,'#0c3a40','#123f33');t.fillRect(x+w*.4,TH-32*S,w*.2,32*S);t.fillStyle='#ffd99a';t.fillRect(x+w*.4,TH-39*S,w*.2,5*S);
     x+=w;
@@ -588,6 +601,7 @@ let carVel=0;
 
 function ground(off){
   if(off>H+20)return;g.save();g.translate(0,off);g.drawImage(town,0,RY-TH,W,TH);if(st==='show'){g.fillStyle=lin(g,0,RY-TH,0,RY-TH*.55,'#05181e00','#05181eb0');g.fillRect(0,RY-TH,W,TH)}
+  gevelLicht();
   // natte weg met weerspiegeling
   g.fillStyle=lin(g,0,RY,0,GY-14*S,'#12333c','#0b2129');g.fillRect(0,RY,W,50*S);g.save();g.beginPath();g.rect(0,RY+3*S,W,46*S);g.clip();g.globalAlpha=.24;g.translate(0,RY+3*S);g.scale(1,-.4);g.drawImage(town,0,-TH,W,TH);g.restore();g.fillStyle='#dcebe9';g.fillRect(0,RY-1*S,W,4*S);
   g.fillStyle='#ffffff30';for(let x=(cx%(70*S))-70*S;x<W;x+=70*S)g.fillRect(x,RY+25*S,34*S,2*S);
@@ -667,7 +681,7 @@ function frame(ms){
     if(dog.m==='walk'||dog.m==='near'){const k=(T%.9)/.9;g.strokeStyle='#fff6e6';g.lineWidth=3*S;g.globalAlpha=1-k;g.beginPath();g.arc(dog.x,GY-24*S,(34+k*18)*S,0,TAU);g.stroke();g.globalAlpha=1}}
   // rook
   smoke=smoke.filter(p=>(p.l-=dt)>0);for(const p of smoke){p.vx*=1-dt*1.2;p.vy=p.vy*(1-dt*1.2)+(p.g||0)*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;const k=p.l/p.m;glow('#cfdfe2',p.x,p.y,p.r*(3.4-1.8*k),k*.4)}g.globalAlpha=1;
-  if(alt<200&&!calm){g.fillStyle='#fff';for(const f of FLAKES){const big=f[2]>2,x=(f[0]*W+T*12+Math.sin(T*.8+f[3])*14+(1-wind)*0+wind*190)%W,y=(f[1]*H+T*30*f[2]*S+alt*4*S)%H;g.globalAlpha=big?.35:.75;g.beginPath();g.arc(x,y,f[2]*S*.9,0,TAU);g.fill()}g.globalAlpha=1}
+  if(alt<200&&!calm){g.fillStyle='#fff';const dun=wishing?.45:1;for(const f of FLAKES){const z=f[2],x=((f[0]*W+T*(5+z*7)+Math.sin(T*.8+f[3])*(6+z*5)+wind*190)%(W+20))-10,y=(f[1]*H+T*24*z*S+alt*4*S)%(H+20)-10;if(z>2.8)glow('#ffffff',x,y,z*2.6*S,.5*dun);else{g.globalAlpha=(z<1.5?.65:.9)*dun;g.beginPath();g.arc(x,y,z*S*.85,0,TAU);g.fill()}}g.globalAlpha=1}
   if(wind>0){for(let i=0;i<6;i++){const x=(1-wind)*W*1.9-W*.35+i*22*S,y=GY-(180-i*30)*S;g.strokeStyle=lin(g,x-130*S,0,x+70*S,0,'#ffffff00','#ffffffaa','#ffffff00');g.lineWidth=(i%2?1.5:2.5)*S;g.beginPath();g.moveTo(x-130*S,y);g.bezierCurveTo(x-40*S,y-16*S,x,y+14*S,x+70*S,y-4*S);g.stroke()}}
   // pijl in de lucht
   if(st==='fly'||st==='dud'){if(st==='fly')light(()=>{glow('#ff9a3c',rk.x,rk.y+14*S,95*S,.55);glow('#fff3d6',rk.x-Math.sin(rk.a)*6*S,rk.y+10*S,30*S,1)});g.save();g.translate(rk.x,rk.y);if(rk.spin){g.translate(0,-50*S);g.rotate(TAU*(1-rk.spin)**2*-rk.sd);g.translate(0,50*S)}g.rotate(rk.a);g.scale(S*.85,S*.85);if(rk.safe>0)g.globalAlpha=.65+.35*Math.sin(T*22);if(st==='fly'){const f=1+Math.sin(T*47)*.14;g.fillStyle=lin(g,0,0,0,52*f,'#fffbe8','#ffc14a','#ff6a2a00');g.beginPath();g.moveTo(-9,0);g.quadraticCurveTo(-10,22,0,54*f);g.quadraticCurveTo(10,22,9,0);g.fill()}rocket();g.restore()}
