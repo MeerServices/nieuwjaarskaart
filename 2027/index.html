@@ -60,6 +60,7 @@ button.alt,.btn.alt{background:var(--paper);color:var(--ink)}
 #res>div{display:flex;align-items:center;gap:14px}
 #pt{font:800 40px/1 Outfit,system-ui,sans-serif;color:#ffd36b;font-variant-numeric:tabular-nums}
 #rank{font-weight:700;line-height:1.25}#rank small{display:block;font-size:13px;font-weight:500}
+#ans{margin-left:auto;flex:none;padding-inline:14px}#pt{flex:none}#res>div{gap:12px}
 #res ul{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;font-size:13px;font-variant-numeric:tabular-nums}
 #res i{display:block;height:5px;border-radius:3px;background:#ffffff2b;margin-top:4px;overflow:hidden}#res i::before{content:"";display:block;height:100%;width:var(--w);background:#5fe3d0;border-radius:3px}
 </style>
@@ -68,7 +69,7 @@ button.alt,.btn.alt{background:var(--paper);color:var(--ink)}
 <div id="intro"><h1 id="hi"></h1><p>Strijk een lucifer aan, houd de hond weg en stuur de pijl: pak groen, ontwijk rood. Haal jij 1000 punten?</p></div>
 <div id="say" role="status" hidden></div>
 <button id="snd" type="button" aria-pressed="true">Geluid aan</button>
-<div id="foot"><p id="hint"></p><section id="res" aria-label="Je score" hidden><div><span id="pt">0</span><span id="rank"></span></div><ul id="rows"></ul></section><div id="btns"><button id="again" type="button" hidden>Nog een keer</button><button id="make" type="button" class="alt">Maak je eigen kaart</button><button id="inst" type="button" class="alt" hidden>Installeer</button></div></div>
+<div id="foot"><p id="hint"></p><section id="res" aria-label="Je score" hidden><div><span id="pt">0</span><span id="rank"></span><button id="ans" type="button">Antwoord</button></div><ul id="rows"></ul></section><div id="btns"><button id="again" type="button" hidden>Nog een keer</button><button id="make" type="button" class="alt">Maak je eigen kaart</button><button id="inst" type="button" class="alt" hidden>Installeer</button></div></div>
 
 <style>
 dialog{border:0;padding:0;margin:auto;width:min(94vw,440px);max-height:94%;border-radius:20px;background:var(--paper);color:var(--ink);overflow:auto;-webkit-user-select:text;user-select:text}
@@ -93,7 +94,7 @@ form .alt{background:#0f5560;color:#fff}
 <label>Van<input id="from" maxlength="28" autocomplete="off"></label>
 <div class="row"><a id="wa" class="btn" target="_blank" rel="noopener" href="https://wa.me/">WhatsApp</a><button id="copy" type="button" class="alt">Kopieer link</button><button type="submit">Bekijk kaart</button><button id="close" type="button" class="alt">Sluiten</button></div>
 <label id="lw" hidden>Link naar deze kaart<input id="link" readonly></label>
-<p id="priv" hidden>Naam, boodschap en score worden bewaard. Alleen de beheerder van deze kaart kan ze zien.</p>
+<p id="priv">Er wordt niets bewaard. Je boodschap zit alleen in de link die je verstuurt.</p>
 <p id="note" role="status"></p>
 </form></dialog>
 
@@ -110,7 +111,7 @@ form .alt{background:#0f5560;color:#fff}
 #help .reading{background:#ffe08a;border-radius:6px;box-shadow:0 0 0 4px #ffe08a}
 #ins ol{padding:0 18px 6px 40px}#ins li{margin:12px 0}#ins p{margin:0;padding:0 18px 20px}#ins svg{width:24px;height:24px;vertical-align:-6px;fill:none;stroke:#0a62d0;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 </style>
-<dialog id="uit" class="sheet" aria-labelledby="uh"><div class="hd"><span id="uh">Uitleg <small>versie 2.0</small></span><button type="button" data-x>Sluiten</button></div>
+<dialog id="uit" class="sheet" aria-labelledby="uh"><div class="hd"><span id="uh">Uitleg <small>versie 2.1</small></span><button type="button" data-x>Sluiten</button></div>
 <div id="read"><button type="button" id="rplay"></button><button type="button" id="rprev" aria-label="Vorige hoofdstuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5l-9 7 9 7z"/></svg></button><button type="button" id="rnext" aria-label="Volgende hoofdstuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l9 7-9 7z"/></svg></button>
 <span id="rv" role="group" aria-label="Stem"><button type="button" data-g="f" aria-label="Vrouwenstem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></svg></button><button type="button" data-g="m" aria-label="Mannenstem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="14" r="5"/><path d="M14 10l6-6M15 4h5v5"/></svg></button></span></div>
 <div id="help">
@@ -118,16 +119,35 @@ form .alt{background:#0f5560;color:#fff}
 <h3>De lucifer</h3><ul><li>Pak de lucifer met je vinger en strijk hem heen en weer over het doosje, tot hij brandt.</li><li>Sleep de vlam daarna naar de lont. Je moet een paar keer opnieuw beginnen, want het waait en er komt bezoek.</li><li>Hoe sneller je bent, hoe meer punten. Hier haal je er driehonderd.</li></ul>
 <h3>De hond</h3><ul><li>De hond is dol op lonten. Hoor je hem blaffen, tik dan op hem. Hij rent weg achter een balletje aan.</li><li>Komt hij toch bij de pijl, dan kost dat vijftig punten. Houd je hem weg, dan krijg je er tweehonderd.</li></ul>
 <h3>De vlucht</h3><ul><li>Sleep met je vinger over het scherm om de vuurpijl te sturen.</li><li>Groene ring met een plus: raken. Dat zijn oliebollen, ballonnen en kometen.</li><li>Rode ring met een uitroepteken: ontwijken. Dat zijn kerstbomen, meeuwen, vliegtuigen en satellieten.</li><li>De vlucht is goed voor vijfhonderd punten.</li></ul>
-<h3>De boodschap</h3><ul><li>Bovenin ontploft de vuurpijl en verschijnt de boodschap. Tik daarna in de lucht voor meer vuurwerk.</li><li>Je ziet je score, tot maximaal duizend punten. Je eigen record blijft op dit toestel bewaard.</li></ul>
+<h3>De boodschap</h3><ul><li>Bovenin ontploft de vuurpijl en verschijnt de boodschap. Hij wordt groter en verdwijnt dan langzaam.</li><li>Daarna zie je je score, tot maximaal duizend punten. Tik in de lucht om de boodschap nog eens te zien.</li></ul>
+<h3>Antwoorden</h3><ul><li>Tik na afloop op Antwoord bij je score. Schrijf een berichtje terug en verstuur het via WhatsApp naar de afzender.</li><li>Je score gaat mee als bewijs. De afzender opent de link en ziet je oorkonde.</li></ul>
 <h3>Zelf een kaart sturen</h3><ul><li>Tik op Maak je eigen kaart. Vul in voor wie hij is, wat er moet ontploffen en van wie hij komt.</li><li>Verstuur hem via WhatsApp, of kopieer de link.</li></ul>
 <h3>Op je beginscherm</h3><ul><li>Tik op Installeer op het eerste scherm. Op de iPhone laten we zien hoe het gaat, op Android gaat het vanzelf.</li></ul>
-<h3 class="pv">Wat er wordt bewaard</h3><ul class="pv"><li>De naam, de boodschap en de score worden bewaard. Alleen de beheerder van deze kaart kan ze zien, met een wachtwoord.</li></ul>
+<h3>Er wordt niets bewaard</h3><ul><li>Deze kaart bewaart niets: geen namen, geen boodschappen en geen scores.</li><li>De boodschap zit alleen in de link zelf. Alleen wie de link heeft, kan hem lezen.</li><li>Je score gaat alleen naar de afzender als je zelf een antwoord verstuurt.</li></ul>
 </div></dialog>
 <dialog id="ins" class="sheet" aria-labelledby="ih"><div class="hd"><span id="ih">Op je beginscherm</span><button type="button" data-x>Sluiten</button></div>
 <ol><li>Tik onderin Safari op de deelknop <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>. Zie je hem niet? Tik dan eerst op de drie puntjes.</li><li>Scrol omlaag en kies <b>Zet op beginscherm</b> <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>.</li><li>Tik rechtsboven op <b>Voeg toe</b>.</li></ol>
 <p>De vuurpijl staat dan als app tussen je andere apps.</p></dialog>
 
-<script src="firebase-config.js"></script>
+<style>
+#cert{background:#0b2f39;color:var(--paper);text-align:center;border:3px solid #ffd36b}
+#cert .in{margin:8px;padding:24px 18px;border:1px solid #ffd36b88;border-radius:13px;display:grid;gap:10px;justify-items:center}
+#cert h2{font-size:30px}#cert p{margin:0;overflow-wrap:anywhere}#cn{font:800 26px/1.15 Outfit,system-ui,sans-serif}
+#cs{font:800 76px/1 Outfit,system-ui,sans-serif;color:#ffd36b;font-variant-numeric:tabular-nums}#cr{font-weight:700;font-size:19px}
+#cq{font:700 21px/1.35 Figtree,system-ui,sans-serif;padding:12px 0;border-block:1px solid #ffffff2e;width:100%}
+#cert .bt{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}
+</style>
+<dialog id="adlg" aria-labelledby="ah"><form id="af">
+<h2 id="ah"></h2>
+<p style="margin:0">Je score van <b id="as"></b> gaat mee als bewijs.</p>
+<label>Jouw naam<input id="an" maxlength="24" autocomplete="off"></label>
+<label>Je antwoord<textarea id="at" maxlength="130"></textarea></label>
+<div class="row"><a id="awa" class="btn" style="background:#177245" target="_blank" rel="noopener" href="https://wa.me/">WhatsApp</a><button id="acopy" type="button" class="alt">Kopieer link</button></div>
+<button id="ax" type="button" class="alt">Sluiten</button>
+<label id="alw" hidden>Link naar je antwoord<input id="alink" readonly></label>
+<p id="anote" role="status" style="margin:0;font-size:14px"></p>
+</form></dialog>
+<dialog id="cert" aria-labelledby="ch"><div class="in"><h2 id="ch">Bewijs van lancering</h2><p id="cn"></p><p>haalde</p><p id="cs"></p><p id="cr"></p><p id="cb"></p><p id="cq"></p><p id="cg"></p><div class="bt"><button id="cplay" type="button">Zelf spelen</button><button id="cmake" type="button" style="background:var(--paper);color:var(--ink)">Kaart terugsturen</button></div></div></dialog>
 <script>
 {
 const HOSTED='https://claude.ai/artifact/4sdb5NQ1Db3Edf4LszRKyP'; // adres van de kaart als die in een frame draait
@@ -139,17 +159,13 @@ const BASE={to:'jou',msg:IDEAS[0],from:'Martin'};
 const R=(a,b)=>a+Math.random()*(b-a), cl=(v,a,b)=>Math.max(a,Math.min(b,v)), TAU=Math.PI*2;
 
 /* ---------- kaart in de link (alleen letters, cijfers en streepjes) ---------- */
-const enc=o=>{let s='';for(const b of new TextEncoder().encode(JSON.stringify(o.id?[o.to,o.msg,o.from,o.id]:[o.to,o.msg,o.from])))s+=String.fromCharCode(b);return 'k-'+btoa(s).replace(/=+$/,'').replace(/\+/g,'-a').replace(/\//g,'-b')};
-const dec=h=>{try{if(!h.startsWith('#k-'))return null;const s=atob(h.slice(3).replace(/-a/g,'+').replace(/-b/g,'/'));const a=JSON.parse(new TextDecoder().decode(Uint8Array.from(s,x=>x.charCodeAt(0))));
-  const t=(v,n)=>String(v??'').slice(0,n);return{to:t(a[0],24)||'jou',msg:t(a[1],130)||IDEAS[0],from:t(a[2],28),id:/^[a-z0-9]{16}$/.test(a[3])?a[3]:''}}catch{return null}};
-/* ---------- bewaren (alleen toevoegen; lezen kan alleen de beheerder na inloggen) ---------- */
-const DB=window.KAART_DB||{},live=!!(DB.projectId&&DB.apiKey),rid=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>'abcdefghijklmnopqrstuvwxyz012345'[b&31]).join('');
-const queue=f=>{try{const q=JSON.parse(localStorage.getItem('pijlRij')||'[]'),n=f?f(q):q;if(f)localStorage.setItem('pijlRij',JSON.stringify(n.slice(-30)));return n}catch{return[]}};
-async function send(x){const root=`projects/${DB.projectId}/databases/(default)/documents`,fields={};for(const[k,v]of Object.entries(x.d))fields[k]=typeof v==='number'?{integerValue:''+v}:{stringValue:v};
-  try{const a=await fetch(`https://firestore.googleapis.com/v1/${root}:commit?key=${DB.apiKey}`,{method:'POST',keepalive:true,body:JSON.stringify({writes:[{update:{name:`${root}/${x.c}/${x.id}`,fields},currentDocument:{exists:false},updateTransforms:[{fieldPath:'at',setToServerValue:'REQUEST_TIME'}]}]})});
-    if(a.ok||a.status===409)queue(q=>q.filter(y=>y.id!==x.id))}catch{}} // geen internet: blijft in de rij en gaat de volgende keer mee
-const store=(c,id,d)=>{if(!live)return;const x={c,id,d};queue(q=>[...q.filter(y=>y.id!==id),x]);send(x)};
-if(live)queue().forEach(send);
+const pack=(p,a)=>{let s='';for(const b of new TextEncoder().encode(JSON.stringify(a)))s+=String.fromCharCode(b);return p+'-'+btoa(s).replace(/=+$/,'').replace(/\+/g,'-a').replace(/\//g,'-b')};
+const enc=o=>pack('k',[o.to,o.msg,o.from]);
+const unpack=(p,h)=>{if(!h.startsWith('#'+p+'-'))return null;const s=atob(h.slice(3).replace(/-a/g,'+').replace(/-b/g,'/'));return JSON.parse(new TextDecoder().decode(Uint8Array.from(s,x=>x.charCodeAt(0))))};
+const dec=h=>{try{const a=unpack('k',h);if(!a)return null;
+  const t=(v,n)=>String(v??'').slice(0,n);return{to:t(a[0],24)||'jou',msg:t(a[1],130)||IDEAS[0],from:t(a[2],28)}}catch{return null}};
+// eerdere versies bewaarden iets op het toestel; dat ruimen we op
+try{for(const k of Object.keys(localStorage))if(k.startsWith('pijl'))localStorage.removeItem(k)}catch{}
 let card=dec(location.hash)||BASE;
 
 /* ---------- geluid ---------- */
@@ -185,7 +201,7 @@ function size(){
   W=innerWidth;H=innerHeight;D=Math.min(devicePixelRatio||1,2);S=cl(Math.min(W/390,H/760),.55,1.5);cx=W/2;GY=H-Math.max(118*S,136);RY=GY-62*S;
   c.width=W*D;c.height=H*D;drawTown();
   vig=document.createElement('canvas');vig.width=64;vig.height=64;const q=vig.getContext('2d'),v=q.createRadialGradient(32,30,20,32,32,46);v.addColorStop(0,'#01090c00');v.addColorStop(1,'#01090ca0');q.fillStyle=v;q.fillRect(0,0,64,64);
-  if(st==='show')layout(true);
+  if(st==='show'&&wishing)layout(true);
 }
 function drawTown(){
   TH=330*S;town=document.createElement('canvas');town.width=W*D;town.height=TH*D;const t=town.getContext('2d');t.scale(D,D);
@@ -223,7 +239,7 @@ function drawTown(){
 }
 
 /* ---------- toestand ---------- */
-let st='idle',T=0,timers=[],stage=0,match,fuse,burn,dog,car,carV,muffs,alt,lift,rk,parts=[],smoke=[],floats=[],txt=[],lines=[],flash=0,shake=0,wind=0,cut=0,crisp=0,sky=0,skyC,skyX,skyY,busy,launched,back,bits=[],rings=[],dust=[],obs=[],nextObs,passed,glitch=0,shootAt,zoom=0,pts,got,ready,shown,flyT=0;
+let st='idle',T=0,timers=[],stage=0,match,fuse,burn,dog,car,carV,muffs,alt,lift,rk,parts=[],smoke=[],floats=[],txt=[],lines=[],flash=0,shake=0,wind=0,cut=0,crisp=0,sky=0,skyC,skyX,skyY,busy,launched,back,bits=[],rings=[],dust=[],obs=[],nextObs,passed,glitch=0,shootAt,wishing=0,wishT=0,fadeT=0,zoom=0,pts,got,ready,shown,flyT=0;
 const after=(s,f)=>timers.push([T+s,f]);
 let sayId=0;
 function say(t,s=2.4){const e=$('say');e.hidden=true;e.className='';if(!t)return;void e.offsetWidth;e.textContent=t;e.hidden=false;const id=++sayId;after(s,()=>{if(id===sayId)e.className='out'});after(s+.8,()=>{if(id===sayId)e.hidden=true})}
@@ -233,7 +249,7 @@ const box=()=>({x:cx+112*S,y:GY-11*S}), home=()=>({x:cx+138*S,y:GY-72*S}), baske
 const total=()=>Math.round(pts.lont+pts.hond+pts.vlucht);
 const pop=(x,y,t,ok=1)=>{const m=/^(.*?)\s*([+-]\d+)$/.exec(t);floats.push({x,y,a:m?m[1]:t,b:m?m[2]:'',l:2,c:ok?'#ffd36b':'#ff8a80'})};
 function reset(){
-  st='idle';timers=[];stage=0;match={...home(),tx:home().x,ty:home().y,lit:0,p:0,used:0,drag:false};fuse=1;burn=false;car=-2;carV=0;muffs=0;alt=0;lift=0;parts=[];smoke=[];floats=[];txt=[];lines=[];zoom=flash=shake=wind=cut=crisp=sky=0;busy=false;launched=false;back=false;bits=[];rings=[];dust=[];obs=[];nextObs=0;passed=0;glitch=0;
+  st='idle';timers=[];stage=0;match={...home(),tx:home().x,ty:home().y,lit:0,p:0,used:0,drag:false};fuse=1;burn=false;car=-2;carV=0;muffs=0;alt=0;lift=0;parts=[];smoke=[];floats=[];txt=[];lines=[];wishing=zoom=flash=shake=wind=cut=crisp=sky=0;busy=false;launched=false;back=false;bits=[];rings=[];dust=[];obs=[];nextObs=0;passed=0;glitch=0;
   dog={x:basket(),m:'sit',w:5,dir:1,ph:0,miss:0,ball:null};pts={lont:0,hond:200,vlucht:0};got=[];ready=T;shown=0;
   rk={x:cx,y:GY-92*S,a:0,tx:cx,ty:H*.68,spin:0,safe:0};hissOff();
   $('say').hidden=$('hud').hidden=$('res').hidden=true;$('intro').hidden=false;$('hi').textContent='Een vuurpijl voor '+card.to;idleHint();$('again').hidden=true;$('make').hidden=!!dec(location.hash);instUI();
@@ -299,14 +315,22 @@ function bang(){
   wave(bx,by,'#ffffff',420);wave(bx,by,COL[1],300);wave(bx,by,COL[0],190);for(let i=0;i<22;i++)smoke.push({x:bx,y:by,vx:R(-260,260)*S,vy:R(-260,260)*S,r:R(24,48)*S,l:2.2,m:2.2});
   bit(o,60,520,i=>({s:i%3?'rect':'star',c:COL[i%6],w:6,h:10,q:R(1,1.9),g:90,l:R(1.8,3),m:3}));
   for(let i=0;i<7;i++)after(.35+i*.12,()=>{const a=i*TAU/7;burst(bx+Math.cos(a)*150*S,by+Math.sin(a)*130*S,26,.55,0);nz('highpass',1800,3000,.22,.12);tone('sine',150,50,.25,.3)});
-  layout(false);
+  wish();
   after(.9,()=>{burst(W*.2,H*.22,120,1.35);boom(.7);shake=calm?0:9});after(1.5,()=>{burst(W*.82,H*.3,120,1.35,2);boom(.7);shake=calm?0:9;buzz(60)});
-  after(2.2,()=>{burst(W*.5,H*.16,140,1.5,1);boom(.75);shake=calm?0:9});after(5.2,result);shootAt=T+3.6;
+  after(2.2,()=>{burst(W*.5,H*.16,140,1.5,1);boom(.75);shake=calm?0:9});shootAt=T+3.6;
 }
+function wish(){
+  wishing=1;crisp=0;$('res').hidden=$('again').hidden=$('make').hidden=true;hint('');layout(false);wishT=T;
+  const klaar=Math.max(...lines.map(l=>l.d))+2.5;fadeT=T+klaar+cl(card.msg.length*.065,4,8.5);
+  after(fadeT-T+2,()=>{wishing=crisp=0;lines=[];txt=[];result()});
+}
+const rank=n=>n>=900?'Vuurwerkmeester':n>=750?'Gediplomeerd pijlenprof':n>=550?'Enthousiaste amateur':'Blijf bij sterretjes';
 function result(){
-  const n=total();let best=0;store('scores',rid(),{kaart:card.id||'',naam:card===BASE?'':card.to,van:card===BASE?'':card.from,score:n,lont:Math.round(pts.lont),hond:pts.hond,vlucht:n-Math.round(pts.lont)-pts.hond,proef:card.proef?1:0});try{best=+localStorage.getItem('pijlBest3')||0;if(n>best)localStorage.setItem('pijlBest3',n)}catch{}
-  $('rank').textContent=n>=900?'Vuurwerkmeester':n>=750?'Gediplomeerd pijlenprof':n>=550?'Enthousiaste amateur':'Blijf bij sterretjes';
-  const sm=document.createElement('small');sm.textContent=n>best?(best?'Nieuw record! Was '+best:'van de 1000 punten'):'van de 1000. Record: '+best;$('rank').append(sm);
+  hint('Tik in de lucht voor de wens');
+
+  const n=total();
+  $('rank').textContent=rank(n);$('ans').hidden=!!card.eigen;
+  const sm=document.createElement('small');sm.textContent='van de 1000 punten';$('rank').append(sm);
   $('rows').innerHTML=[['Lont',pts.lont,300],['Hond',pts.hond,200],['Vlucht',Math.round(pts.vlucht),500]].map(([a,b,m])=>`<li>${a}<br>${b}/${m}<i style="--w:${b/m*100}%"></i></li>`).join('');
   $('res').hidden=$('again').hidden=$('make').hidden=false;const t0=T;let k=0;
   const up=()=>{const p=cl((T-t0)/1.3,0,1);$('pt').textContent=Math.round(n*(1-(1-p)**3));if(p<1){if(++k%4==0)tone('sine',500+p*500,500+p*500,.05,.06);after(.03,up)}else ding(2)};up();
@@ -318,11 +342,11 @@ const F='Outfit,system-ui,sans-serif';
 function prerender(l){const o=l.im=document.createElement('canvas'),pad=l.px*.5;l.pad=pad;o.width=W*D;o.height=(l.px*1.4+pad*2)*D;const q=o.getContext('2d');q.scale(D,D);q.font='800 '+l.px+'px '+F;q.textAlign='center';const y=pad+l.px;
   const v=q.createLinearGradient(0,y-l.px*.75,0,y+l.px*.1);v.addColorStop(0,'#ffffff');v.addColorStop(1,l.col);q.fillStyle='#021014';q.shadowColor='#021014';q.shadowBlur=l.px*.3*D;for(let i=0;i<3;i++)q.fillText(l.s,l.x,y);q.shadowColor=l.col+'99';q.shadowBlur=l.px*.22*D;q.fillStyle=v;q.fillText(l.s,l.x,y);q.shadowBlur=0;q.fillText(l.s,l.x,y)}
 function layout(still){
-  const mw=Math.min(W-36,640),top=66,bot=H-225-96*S,m=document.createElement('canvas').getContext('2d');lines=[];txt=[];
+  const mw=Math.min(W-28,760),top=66,bot=GY-6*S,m=document.createElement('canvas').getContext('2d');lines=[];txt=[];
   const wrap=(s,px)=>{m.font='800 '+px+'px '+F;const o=[];let l='';for(const w of s.split(/\s+/)){const n=l?l+' '+w:w;if(m.measureText(n).width>mw&&l){o.push(l);l=w}else l=n}if(l)o.push(l);return o};
   const fit=(s,max)=>{let p=max;m.font='800 '+p+'px '+F;const w=m.measureText(s).width;return w>mw?p*mw/w:p};
-  const yp=Math.min(fit(''+YEAR,150*S),(bot-top)*.32),vp=fit('Voor '+card.to,25*S),fp=card.from?fit('Groetjes, '+card.from,22*S):0;
-  const left=bot-top-yp*.95-vp*1.5-fp*1.9;let p=44*S,L;for(;p>13;p--){L=wrap(card.msg,p);if(L.length*p*1.22<=left&&L.every(l=>(m.font='800 '+p+'px '+F,m.measureText(l).width<=mw)))break}
+  const yp=Math.min(fit(''+YEAR,170*S),(bot-top)*.27),vp=fit('Voor '+card.to,36*S),fp=card.from?fit('Groetjes, '+card.from,31*S):0;
+  const left=bot-top-yp*.95-vp*1.5-fp*1.9;let p=72*S,L;for(;p>13;p--){L=wrap(card.msg,p);if(L.length*p*1.22<=left&&L.every(l=>(m.font='800 '+p+'px '+F,m.measureText(l).width<=mw)))break}
   let y=top+Math.max(0,(left-L.length*p*1.22)/2);
   const add=(s,px,col,d)=>{y+=px*1.0;lines.push({s,px,y,col,d,x:cx});y+=px*.22};
   add('Voor '+card.to,vp,'#fff6e6',.5);add(''+YEAR,yp*.92,'#ffd36b',.7);y-=yp*.08;
@@ -546,7 +570,7 @@ function frame(ms){
     if(alt>=TOP)dud();
   }
   if(st==='dud'){rk.a+=(Math.sin(T*3)*.12-rk.a)*dt*4;rk.y+=dt*14*S}
-  if(back){alt=alt>.5?alt*Math.exp(-dt*2.6):0;lift+=(GY-(H-225)-lift)*Math.min(1,dt*2)}
+  if(back){alt=alt>.5?alt*Math.exp(-dt*2.6):0;lift+=((wishing?0:GY-(H-225))-lift)*Math.min(1,dt*2)}
   if(st==='show'&&T>shootAt&&!calm){shootAt=T+R(1.3,2.6);burst(R(.06,.94)*W,R(.08,.5)*H,76,1);nz('lowpass',700,80,.18,.7)}
   if(!$('hud').hidden){const n=total()-(launched?0:pts.hond);shown+=(n-shown)*Math.min(1,dt*8);const v=''+Math.round(shown);if($('sc').textContent!==v)$('sc').textContent=v;const h=st==='fly'||st==='dud'?Math.round(alt)+' m hoog':'punten';if($('ht').textContent!==h)$('ht').textContent=h}
 
@@ -580,9 +604,12 @@ function frame(ms){
     const row=(t,px,yy)=>{if(!t)return;g.font='800 '+px+'px '+F;const hw=g.measureText(t).width/2*sc+10;g.save();g.translate(cl(p.x,hw,W-hw),yy);g.scale(sc,sc);g.globalAlpha=Math.min(1,p.l/1.1)**1.5;g.lineWidth=px*.2;g.lineJoin='round';g.strokeStyle='#031519';g.strokeText(t,0,0);g.fillStyle=p.c;g.fillText(t,0,0);g.restore()};
     row(p.a,(p.b?28:44)*S,p.b?y-46*S:y);row(p.b,54*S,y)}g.globalAlpha=1;
   // boodschap
-  if(st==='show'){
-    for(const l of lines){if(l.t!==undefined)l.a=cl((T-l.t-1)/.8,0,1);if(!l.a)continue;crisp=1;g.globalAlpha=l.a;g.drawImage(l.im,0,l.y-l.px-l.pad,W,l.im.height/D)}
-    g.save();g.globalCompositeOperation='lighter';for(const p of txt){const t=T-p.l.t;if(t<0)continue;const out=1-Math.exp(-t*6),k=cl((t-.3)/.85,0,1),e=k<.5?4*k**3:1-(-2*k+2)**3/2,bx=p.x+Math.cos(p.an)*p.sp*out,by=p.y+Math.sin(p.an)*p.sp*out+t*t*12;const x=bx+(p.tx-bx)*e,y=by+(p.ty-by)*e;if(t<1.7)glow(p.l.col,x,y,p.z*3,t<1.2?1:(1.7-t)*2);else if(p.l.px>60){const v=Math.sin(T*1.7+p.ph*9);if(v>.97)glow('#fff3d6',x,y,p.z*3.4,(v-.97)*22)}}g.restore();g.globalAlpha=1}
+  if(st==='show'&&wishing){
+    // rustig groter worden, en aan het eind naar je toe komen en vervagen
+    const f=cl((T-fadeT)/1.9,0,1),z=.88+.12*cl((T-wishT)/(fadeT-wishT),0,1)+.4*f*f,fa=1-f,my=(GY+60)/2;
+    g.globalAlpha=.5*crisp*fa;g.fillStyle='#021014';g.fillRect(-40,-40,W+80,H+80);g.globalAlpha=1;g.save();g.translate(cx,my);g.scale(z,z);g.translate(-cx,-my);
+    for(const l of lines){if(l.t!==undefined)l.a=cl((T-l.t-1)/.8,0,1);if(!l.a)continue;crisp=Math.max(crisp,l.a);g.globalAlpha=l.a*fa;g.drawImage(l.im,0,l.y-l.px-l.pad,W,l.im.height/D)}
+    g.save();g.globalCompositeOperation='lighter';for(const p of txt){const t=T-p.l.t;if(t<0)continue;const out=1-Math.exp(-t*6),k=cl((t-.3)/.85,0,1),e=k<.5?4*k**3:1-(-2*k+2)**3/2,bx=p.x+Math.cos(p.an)*p.sp*out,by=p.y+Math.sin(p.an)*p.sp*out+t*t*12;const x=bx+(p.tx-bx)*e,y=by+(p.ty-by)*e;if(t<1.7)glow(p.l.col,x,y,p.z*3,t<1.2?1:(1.7-t)*2);else if(p.l.px>60){const v=Math.sin(T*1.7+p.ph*9);if(v>.97)glow('#fff3d6',x,y,p.z*3.4,(v-.97)*22*fa)}}g.restore();g.restore();g.globalAlpha=1}
   g.restore();
   lens(dt);
   g.drawImage(vig,0,0,W,H);
@@ -604,7 +631,7 @@ c.addEventListener('pointerdown',e=>{e.preventDefault();audio();px=e.clientX;py=
   if(onDog(e.clientX,e.clientY)){shoo();return}
   down=true;try{c.setPointerCapture(e.pointerId)}catch{}
   if(st==='idle'&&!busy)match.drag=true;
-  if(st==='show'&&crisp){burst(e.clientX,e.clientY,80,.9);boom(.35);buzz(20)}at(e)});
+  if(st==='show'&&(crisp||!wishing)){if(!wishing&&!$('res').hidden)wish();burst(e.clientX,e.clientY,80,.9);boom(.35);buzz(20)}at(e)});
 c.addEventListener('pointermove',e=>{if(down||e.pointerType==='mouse')at(e)});
 const goHome=()=>{down=false;audio();if(match.drag){match.drag=false;if(!busy)Object.assign(match,{tx:home().x,ty:home().y})}};
 // een korte tik op de lont is genoeg: laat de lucifer dan uitvliegen
@@ -622,18 +649,16 @@ const restart=reset;
 $('again').onclick=()=>{audio();restart()};
 
 /* ---------- kaart maken ---------- */
-let cid=rid(),ckey='';
-const val=()=>{const o={to:$('to').value.trim()||'jou',msg:$('msg').value.trim().replace(/\s+/g,' ')||IDEAS[0],from:$('from').value.trim()},k=JSON.stringify(o);if(k!==ckey){if(ckey)cid=rid();ckey=k}if(live)o.id=cid;return o};
-const keep=()=>{const o=val();store('kaarten',o.id,{naam:o.to,boodschap:o.msg,van:o.from})};$('wa').addEventListener('click',keep);$('priv').hidden=!live;
+const val=()=>({to:$('to').value.trim()||'jou',msg:$('msg').value.trim().replace(/\s+/g,' ')||IDEAS[0],from:$('from').value.trim()});
 const url=()=>{let fr=true;try{fr=self!==top}catch{}return(fr&&HOSTED.startsWith('http')?HOSTED:location.href.split('#')[0])+'#'+enc(val())};
-const sync=()=>{$('link').value=url();$('wa').href='https://wa.me/?text='+encodeURIComponent('Ik heb een vuurpijl voor je. Steek hem aan, houd de hond weg en kijk hoeveel punten je haalt: '+url());try{localStorage.setItem('pijl',JSON.stringify([$('to').value,$('msg').value,$('from').value]))}catch{}};
-let d=['',IDEAS[0],BASE.from];try{d=JSON.parse(localStorage.getItem('pijl'))||d}catch{}
+const sync=()=>{$('link').value=url();$('wa').href='https://wa.me/?text='+encodeURIComponent('Ik heb een vuurpijl voor je. Steek hem aan, houd de hond weg en kijk hoeveel punten je haalt: '+url());};
+const d=['',IDEAS[0],BASE.from];
 $('to').value=d[0];$('msg').value=d[1];$('from').value=d[2];
 $('f').addEventListener('input',()=>{$('note').textContent='';sync()});
 [...$('ideas').children].forEach((b,i)=>b.onclick=()=>{$('msg').value=IDEAS[i];sync()});
 $('make').onclick=()=>{sync();$('dlg').showModal();$('dlg').scrollTop=0};$('close').onclick=()=>$('dlg').close();
-$('copy').onclick=async()=>{sync();try{await navigator.clipboard.writeText(url());keep();$('note').textContent='Link gekopieerd. Plak hem in een bericht.'}catch{keep();$('lw').hidden=false;$('link').focus();$('link').select();$('note').textContent='Houd de link ingedrukt om hem te kopiëren.'}};
-$('f').addEventListener('submit',e=>{e.preventDefault();card=val();card.proef=1;$('dlg').close();restart()});
+$('copy').onclick=async()=>{sync();try{await navigator.clipboard.writeText(url());$('note').textContent='Link gekopieerd. Plak hem in een bericht.'}catch{$('lw').hidden=false;$('link').focus();$('link').select();$('note').textContent='Houd de link ingedrukt om hem te kopiëren.'}};
+$('f').addEventListener('submit',e=>{e.preventDefault();card={...val(),eigen:1};$('dlg').close();restart()});
 addEventListener('hashchange',()=>{card=dec(location.hash)||BASE;restart()});
 addEventListener('resize',()=>{size();if(st==='idle'){Object.assign(match,home());match.tx=match.x;match.ty=match.y}});
 
@@ -647,8 +672,7 @@ if('serviceWorker'in navigator&&location.protocol==='https:'&&self===top)navigat
 /* ---------- uitleg voorlezen, zoals in BB ---------- */
 const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>Voorlezen',STOP='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>Stoppen';
 const FEM=/female|vrouw|ellen|colette|fenna|hanna|claire|lotte|laura|google nederlands/i,MAL=/\bmale\b|\bman\b|maarten|frank|xander|arnaud/i;
-let rOn=false,rN=0,rTok=0,rG='f';try{rG=localStorage.getItem('pijlStem')||'f'}catch{}
-if(!live)document.querySelectorAll('.pv').forEach(e=>e.remove());
+let rOn=false,rN=0,rTok=0,rG='f';
 const rParts=[...$('help').querySelectorAll('p,h3,li')],rClear=()=>rParts.forEach(x=>x.classList.remove('reading'));
 function rUI(){$('rplay').className=rOn?'on':'';$('rplay').innerHTML=rOn?STOP:PLAY;$('rv').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===rG))}
 function rStop(){rOn=false;rTok++;try{speechSynthesis.cancel()}catch{}rClear();rUI()}
@@ -658,12 +682,27 @@ function rStep(){if(!rOn)return;rClear();if(rN>=rParts.length)return rStop();con
 function rFrom(n){if(!('speechSynthesis'in window)){$('rplay').textContent='Kan niet voorlezen';return}rN=cl(n,0,rParts.length-1);rOn=true;rUI();const my=++rTok;speechSynthesis.cancel();setTimeout(()=>{if(my===rTok)rStep()},80)}
 function rChap(d){const h=[0,...rParts.map((p,i)=>p.tagName==='H3'?i:-1).filter(i=>i>0)],c=rOn?Math.max(0,rN-1):0,i=h.filter(x=>x<=c).length-1;rFrom(d>0?h[Math.min(i+1,h.length-1)]:h[Math.max(i-(rOn&&c-h[i]<2?1:0),0)])}
 $('rplay').onclick=()=>rOn?rStop():rFrom(0);$('rprev').onclick=()=>rChap(-1);$('rnext').onclick=()=>rChap(1);
-$('rv').onclick=e=>{const b=e.target.closest('button');if(!b)return;rG=b.dataset.g;try{localStorage.setItem('pijlStem',rG)}catch{}rUI();if(rOn)rFrom(rN-1)};
+$('rv').onclick=e=>{const b=e.target.closest('button');if(!b)return;rG=b.dataset.g;rUI();if(rOn)rFrom(rN-1)};
 $('help').onclick=e=>{const el=e.target.closest('p,h3,li');if(rOn&&el)rFrom(rParts.indexOf(el))};
 $('info').onclick=()=>{rUI();$('uit').showModal();$('uit').scrollTop=0};$('uit').addEventListener('close',rStop);
 document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 
-size();reset();requestAnimationFrame(frame);
+/* ---------- antwoord met score, terug naar de afzender; alles zit in de link ---------- */
+const check=a=>{let n=2027;for(const x of JSON.stringify(a))n=(n*31+x.codePointAt(0))%1679616;return n.toString(36)};
+const base=()=>{let fr=true;try{fr=self!==top}catch{}return fr&&HOSTED.startsWith('http')?HOSTED:location.href.split('#')[0]};
+const aurl=()=>{const a=[$('an').value.trim()||'Iemand',$('at').value.trim().replace(/\s+/g,' '),card.from,Math.round(pts.lont),pts.hond,total()];return base()+'#'+pack('a',[...a,check(a)])};
+const aSync=()=>{const u=aurl(),n=total();$('alink').value=u;$('awa').href='https://wa.me/?text='+encodeURIComponent(`${$('at').value.trim()}\n\nIk haalde ${n} van de 1000 punten met jouw vuurpijl (${rank(n)}). Hier is het bewijs: ${u}`)};
+$('ans').onclick=()=>{$('ah').textContent='Antwoord aan '+(card.from||'de afzender');$('as').textContent=total()+' punten';if(!$('an').value&&card.to!=='jou')$('an').value=card.to;if(!$('at').value)$('at').value='Dank je wel! Jij ook een knallend '+YEAR+'!';$('anote').textContent='';aSync();$('adlg').showModal();$('adlg').scrollTop=0};
+$('af').addEventListener('input',()=>{$('anote').textContent='';aSync()});$('af').addEventListener('submit',e=>e.preventDefault());$('ax').onclick=()=>$('adlg').close();
+$('acopy').onclick=async()=>{aSync();try{await navigator.clipboard.writeText(aurl());$('anote').textContent='Link gekopieerd. Plak hem in een bericht aan de afzender.'}catch{$('alw').hidden=false;$('alink').focus();$('alink').select();$('anote').textContent='Houd de link ingedrukt om hem te kopiëren.'}};
+function showCert(){let a;try{a=unpack('a',location.hash)}catch{}
+  if(!Array.isArray(a)||a.length!==7||check(a.slice(0,6))!==a[6]||![a[3],a[4],a[5]].every(Number.isInteger)){$('cert').close();return}
+  const n=cl(a[5],0,1000);$('cn').textContent=String(a[0]).slice(0,24);$('cs').textContent=n;$('cr').textContent=rank(n);$('cb').textContent=`Lont ${a[3]}, hond ${a[4]}, vlucht ${n-a[3]-a[4]}`;$('cq').textContent=String(a[1]).slice(0,130);$('cq').hidden=!a[1];$('cg').textContent=a[2]?'Met de vuurpijl van '+String(a[2]).slice(0,28):'';if(!$('cert').open)$('cert').showModal()}
+$('cplay').onclick=()=>$('cert').close();
+$('cmake').onclick=()=>{$('to').value=$('cn').textContent;$('cert').close();$('make').click()};
+addEventListener('hashchange',showCert);
+
+size();reset();requestAnimationFrame(frame);showCert();
 try{document.fonts.load('800 40px Outfit')}catch{}
 }
 </script>
