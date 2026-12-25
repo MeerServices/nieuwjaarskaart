@@ -9,7 +9,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="Vuurpijl">
+<meta name="apple-mobile-web-app-title" content="2027">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <script>
 // Op de iPhone bewaart het beginscherm het huidige adres, dus met de persoonlijke boodschap, zolang er geen manifest is.
@@ -119,7 +119,7 @@ form .alt{background:#0f5560;color:#fff}
 #help .reading{background:#ffe08a;border-radius:6px;box-shadow:0 0 0 4px #ffe08a}
 #ins ol{padding:0 18px 6px 40px}#ins li{margin:12px 0}#ins p{margin:0;padding:0 18px 20px}#ins svg{width:24px;height:24px;vertical-align:-6px;fill:none;stroke:#0a62d0;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 </style>
-<dialog id="uit" class="sheet" aria-labelledby="uh"><div class="hd"><span id="uh">Uitleg <small>versie 2.9</small></span><button type="button" data-x>Sluiten</button></div>
+<dialog id="uit" class="sheet" aria-labelledby="uh"><div class="hd"><span id="uh">Uitleg <small>versie 3.0</small></span><button type="button" data-x>Sluiten</button></div>
 <div id="read"><button type="button" id="rplay"></button><button type="button" id="rprev" aria-label="Vorige hoofdstuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5l-9 7 9 7z"/></svg></button><button type="button" id="rnext" aria-label="Volgende hoofdstuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l9 7-9 7z"/></svg></button>
 <span id="rv" role="group" aria-label="Stem"><button type="button" data-g="f" aria-label="Vrouwenstem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></svg></button><button type="button" data-g="m" aria-label="Mannenstem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="14" r="5"/><path d="M14 10l6-6M15 4h5v5"/></svg></button></span></div>
 <div id="help">
@@ -136,7 +136,7 @@ form .alt{background:#0f5560;color:#fff}
 </div></dialog>
 <dialog id="ins" class="sheet" aria-labelledby="ih"><div class="hd"><span id="ih">Nog drie tikken</span><button type="button" data-x>Sluiten</button></div>
 <div id="insI"><p style="padding-bottom:4px">Een iPhone laat een site zichzelf niet installeren. Zo zet je hem er zelf op:</p><ol><li>Tik op de deelknop <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>, onderin Safari of rechtsboven in Chrome. Zie je hem niet? Tik dan eerst op de drie puntjes.</li><li>Scrol omlaag en kies <b>Zet op beginscherm</b> <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>.</li><li>Tik rechtsboven op <b>Voeg toe</b>.</li></ol>
-<p>Pas daarna staat <b>Vuurpijl</b> op je beginscherm.</p></div><div id="insA" hidden><p style="padding-bottom:12px">De app heet <b>Vuurpijl</b> en heeft een rode vuurpijl als icoon. Het kan een minuutje duren voor hij er staat.</p><ol><li>Kijk op je startscherm, ook op de laatste pagina.</li><li>Staat hij daar niet? Veeg omhoog voor al je apps en zoek op <b>Vuurpijl</b>.</li><li>Houd het icoon ingedrukt en kies <b>Toevoegen aan startscherm</b>.</li></ol></div></dialog>
+<p>Pas daarna staat <b>2027</b> op je beginscherm.</p></div><div id="insA" hidden><p style="padding-bottom:12px">De app heet <b>2027</b> en heeft een rode vuurpijl als icoon. Het kan een minuutje duren voor hij er staat.</p><ol><li>Kijk op je startscherm, ook op de laatste pagina.</li><li>Staat hij daar niet? Veeg omhoog voor al je apps en zoek op <b>2027</b>.</li><li>Houd het icoon ingedrukt en kies <b>Toevoegen aan startscherm</b>.</li></ol></div></dialog>
 
 <style>
 #cert{background:#0b2f39;color:var(--paper);text-align:center;border:3px solid #ffd36b}
@@ -779,7 +779,7 @@ addEventListener('resize',()=>{size();if(st==='idle'){Object.assign(match,home()
 const UA=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(UA)||/Macintosh/.test(UA)&&navigator.maxTouchPoints>1,alone=navigator.standalone||matchMedia('(display-mode: standalone)').matches;let askInst=null;
 function instUI(){$('inst').hidden=alone||st!=='idle'||!(ios||askInst)}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();askInst=e;instUI()});addEventListener('appinstalled',()=>{askInst=null;$('inst').hidden=true;insShow(1)});
-function insShow(a){$('insI').hidden=!!a;$('insA').hidden=!a;$('ih').textContent=a?'Vuurpijl is geïnstalleerd':'Nog drie tikken';if(!$('ins').open)$('ins').showModal()}
+function insShow(a){$('insI').hidden=!!a;$('insA').hidden=!a;$('ih').textContent=a?'2027 is geïnstalleerd':'Nog drie tikken';if(!$('ins').open)$('ins').showModal()}
 $('inst').onclick=async()=>{if(!askInst)return insShow(0);const q=askInst;askInst=null;$('inst').hidden=true;q.prompt();const k=await q.userChoice;if(k.outcome==='accepted')insShow(1)};
 if('serviceWorker'in navigator&&location.protocol==='https:'&&self===top)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
