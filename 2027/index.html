@@ -134,7 +134,7 @@ form .alt{background:#0f5560;color:#fff}
 #dkm{width:100%;gap:10px}#dkm svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#dank .kl{font-size:14px}.cr{padding:16px 18px 20px;text-align:center;font-size:14px}
 #ins ol{padding:0 18px 6px 40px}#ins li{margin:12px 0}#ins p{margin:0;padding:0 18px 20px}#ins svg{width:24px;height:24px;vertical-align:-6px;fill:none;stroke:#0a62d0;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 </style>
-<dialog id="uit" class="sheet" aria-labelledby="uh"><div class="hd"><span id="uh">Uitleg <small>versie 5.5</small></span><button type="button" data-x>Sluiten</button></div>
+<dialog id="uit" class="sheet" aria-labelledby="uh"><div class="hd"><span id="uh">Uitleg <small>versie 5.6</small></span><button type="button" data-x>Sluiten</button></div>
 <div id="read"><button type="button" id="rplay"></button><button type="button" id="rprev" aria-label="Vorige hoofdstuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5l-9 7 9 7z"/></svg></button><button type="button" id="rnext" aria-label="Volgende hoofdstuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l9 7-9 7z"/></svg></button>
 <span id="rv" role="group" aria-label="Stem"><button type="button" data-g="f" aria-label="Vrouwenstem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></svg></button><button type="button" data-g="m" aria-label="Mannenstem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="14" r="5"/><path d="M14 10l6-6M15 4h5v5"/></svg></button></span></div>
 <div id="help">
@@ -812,7 +812,7 @@ function frame(ms){
   if(st==='show')eindMaan();
   ground(alt*4*S-lift);
   // lucifer
-  if(st==='idle'){g.save();g.translate(match.x,match.y);{const h=match.greep=(match.greep||0)+((match.drag?1:0)-(match.greep||0))*.18,z=S*(1+(Math.max(1,(match.vast||0)/(82*S))*1.12-1)*h);g.scale(z,z);g.rotate(-.55+.39*h)}g.fillStyle=lin(g,-3,0,3,0,'#f3d6a3','#a97b45');g.fillRect(-3,2,6,80);if(match.used||burn){g.fillStyle='#1b1512';g.fillRect(-3,2,6,12)}ball(0,1,6,match.used?'#4a4340':'#ff7a5e',match.used?'#120f0d':'#8c1f1a');g.restore();if(match.lit)flame(match.x,match.y-1*S,1+match.flare*1.1);else if(match.p>.05&&!match.used)light(()=>glow('#ff9a3c',match.x,match.y,34*S,match.p*.8));
+  if(st==='idle'){g.save();g.translate(match.x,match.y);{const h=match.greep=(match.greep||0)+((match.drag?1:0)-(match.greep||0))*.18,z=S*(1+.08*h);g.scale(z,z);g.rotate(-.55+.3*h)}g.fillStyle=lin(g,-3,0,3,0,'#f3d6a3','#a97b45');g.fillRect(-3,2,6,80);if(match.used||burn){g.fillStyle='#1b1512';g.fillRect(-3,2,6,12)}ball(0,1,6,match.used?'#4a4340':'#ff7a5e',match.used?'#120f0d':'#8c1f1a');g.restore();if(match.lit)flame(match.x,match.y-1*S,1+match.flare*1.1);else if(match.p>.05&&!match.used)light(()=>glow('#ff9a3c',match.x,match.y,34*S,match.p*.8));
     if(!busy&&!match.lit&&!match.drag){const B=box(),k=(T%1.7)/1.7,q=k<.5?k*2:2-k*2,X=B.x+(-34+68*q)*S,Y=B.y-34*S;g.strokeStyle=g.fillStyle='#ffd36b';g.lineWidth=3*S;g.lineCap=g.lineJoin='round';g.globalAlpha=.9;g.beginPath();g.moveTo(B.x-34*S,Y);g.lineTo(B.x+34*S,Y);for(const d of[-1,1]){g.moveTo(B.x+d*27*S,Y-6*S);g.lineTo(B.x+d*34*S,Y);g.lineTo(B.x+d*27*S,Y+6*S)}g.stroke();g.beginPath();g.arc(X,Y,6*S,0,TAU);g.fill();g.globalAlpha=1}
     if(!busy&&match.lit){const t=tip(),k=(T%1.5)/1.5,e=1-(1-k)**3;g.strokeStyle='#ffd36b';g.lineWidth=2.5*S;g.globalAlpha=1-e;g.beginPath();g.arc(t.x,t.y,(6+e*30)*S,0,TAU);g.stroke();g.globalAlpha=1}
     if(dog.m==='walk'||dog.m==='near'){const k=(T%.9)/.9;g.strokeStyle='#fff6e6';g.lineWidth=3*S;g.globalAlpha=1-k;g.beginPath();g.arc(dog.x,GY-24*S,(34+k*18)*S,0,TAU);g.stroke();g.globalAlpha=1}}
@@ -854,23 +854,29 @@ if(/Android/.test(navigator.userAgent)&&window.DeviceOrientationEvent)addEventLi
 const keys={l:0,r:0};let px=0,py=0,nag=0;
 function steer(dx,dy){const m=Math.min(W/2-26*S,340*S);rk.tx=cl(rk.tx+dx,cx-m,cx+m);rk.ty=cl(rk.ty+dy,H*.42,H-110*S)}
 const at=e=>{const x=e.clientX,y=e.clientY,mx=x-px,my=y-py;px=x;py=y;
-  // je houdt de lucifer onderaan het houtje vast, zodat de kop boven je duim uitsteekt
-  if(st==='idle'&&match.drag&&!busy){const t=tip(),B=box(),vinger=e.pointerType!=='mouse',oy=vinger?Math.max(66,82*S):34*S,ox=vinger?13*S:0,hx=x-ox,hy=y-oy;match.vast=oy;
+  // je houdt de lucifer bij het houtje vast, zodat de kop net boven je duim uitsteekt
+  if(st==='idle'&&match.drag&&!busy){const t=tip(),B=box(),vinger=e.pointerType!=='mouse',oy=vinger?Math.max(46,54*S):34*S,ox=vinger?10*S:0,hx=x-ox,hy=y-oy;
     const near=Math.hypot(hx-t.x,hy-t.y)<48*S||Math.hypot(x-t.x,y-t.y)<(vinger?36:62)*S,raakt=(a,b,on)=>Math.abs(a-B.x)<70*S&&b>B.y-52*S&&b<B.y+on*S,kop=raakt(hx,hy,34);
     if(!match.lit&&(kop||raakt(x,y,66))){match.tx=cl(kop?hx:x,B.x-44*S,B.x+44*S);match.ty=kop?cl(hy,B.y-22*S,B.y-8*S):cl(y-46*S,B.y-40*S,B.y-8*S);strike(Math.hypot(mx,my))}
     else{match.tx=near&&match.lit?t.x:hx;match.ty=near&&match.lit?t.y:hy;if(near&&!match.lit&&T-nag>3){nag=T;say('Eerst aanstrijken. Hij gaat niet vanzelf aan.',2)}}}
   if(st==='fly'){if(e.pointerType==='mouse'){steer(x-rk.tx,0);steer(0,my)}else steer(mx*1.25,my*1.1)}};
-c.addEventListener('pointerdown',e=>{e.preventDefault();audio();px=e.clientX;py=e.clientY;if(st==='idle')tapFx(px,py);
+// de lucifer gaat alleen mee als je hem zelf vastpakt, op het doosje begint, of met een brandende lucifer op de lont tikt
+let pid=null;
+const pakt=(x,y)=>{const t=tip(),B=box(),bx=42*S,by=68*S,k=cl(((x-match.x)*bx+(y-match.y)*by)/(bx*bx+by*by),0,1);
+  return Math.hypot(x-match.x-k*bx,y-match.y-k*by)<Math.max(34,36*S)||Math.abs(x-B.x)<66*S&&y>B.y-46*S&&y<B.y+44*S||!!match.lit&&Math.hypot(x-t.x,y-t.y)<44*S};
+c.addEventListener('pointerdown',e=>{e.preventDefault();audio();if(st==='idle')tapFx(e.clientX,e.clientY);
   if(onDog(e.clientX,e.clientY)){shoo();return}
   if(onTree(e.clientX,e.clientY)){tapTree();return}
-  down=true;try{c.setPointerCapture(e.pointerId)}catch{}
-  if(st==='idle'&&!busy)match.drag=true;
+  if(match.drag&&pid!==null&&e.pointerId!==pid)return; // tweede vinger: de lucifer blijft bij de eerste
+  if(st==='idle'&&(busy||!pakt(e.clientX,e.clientY)))return;
+  pid=e.pointerId;px=e.clientX;py=e.clientY;down=true;try{c.setPointerCapture(e.pointerId)}catch{}
+  if(st==='idle')match.drag=true;
   if(st==='show'&&!wishing){burst(e.clientX,e.clientY,80,.9);boom(.35);buzz(20)}at(e)});
-c.addEventListener('pointermove',e=>{if(down||e.pointerType==='mouse')at(e)});
-const goHome=()=>{down=false;audio();if(match.drag){match.drag=false;if(!busy)Object.assign(match,{tx:home().x,ty:home().y})}};
+c.addEventListener('pointermove',e=>{if(down?e.pointerId===pid:e.pointerType==='mouse'&&st!=='idle')at(e)});
+const goHome=()=>{down=false;pid=null;audio();if(match.drag){match.drag=false;if(!busy)Object.assign(match,{tx:home().x,ty:home().y})}};
 // een korte tik op de lont is genoeg: laat de lucifer dan uitvliegen
-c.addEventListener('pointerup',()=>{const t=tip();if(st==='idle'&&!busy&&match.drag&&match.tx===t.x&&match.ty===t.y){match.drag=false;down=false;audio();return}goHome()});
-c.addEventListener('pointercancel',goHome);
+c.addEventListener('pointerup',e=>{if(e.pointerId!==pid){audio();return}const t=tip();if(st==='idle'&&!busy&&match.drag&&match.tx===t.x&&match.ty===t.y){match.drag=false;down=false;pid=null;audio();return}goHome()});
+c.addEventListener('pointercancel',e=>{if(e.pointerId===pid)goHome()});
 for(const n of['touchstart','touchmove','touchend'])c.addEventListener(n,e=>{e.preventDefault();if(n==='touchend')audio()},{passive:false}); // geen scroll of zoom, en geluid vrijgeven op iPhone
 document.addEventListener('gesturestart',e=>e.preventDefault());
 c.addEventListener('contextmenu',e=>e.preventDefault());
