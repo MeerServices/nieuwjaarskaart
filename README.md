@@ -24,5 +24,6 @@ Voorbeeld: https://meerservices.github.io/nieuwjaarskaart/2027/bedrijf/meerservi
 ## Geluid
 
 - Hondenblaf: bewerkt uit "dogbark.wav" van ipears1, [freesound 118072](https://freesound.org/people/ipears1/sounds/118072/), CC0 (via ESC-50).
+- Achtergrondmuziek: zelf gemaakt met `bronnen/muziek.py`. De melodieën zijn rechtenvrij: Jingle Bells (J.L. Pierpont, 1857), We wish you a merry Christmas en Auld Lang Syne (traditioneel).
 - Voorleesstemmen: gemaakt met [Piper](https://github.com/rhasspy/piper). Vrouw: nl-mls_5809, op basis van [Multilingual LibriSpeech](https://www.openslr.org/94/), CC BY 4.0. Man: nl-rdh, CC0.
 - De uitleg staat per alinea in `2027/stem/`. Verandert de tekst van de uitleg, dan moeten de opnames opnieuw worden gemaakt.

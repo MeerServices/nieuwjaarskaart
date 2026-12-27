@@ -134,7 +134,7 @@ form .alt{background:#0f5560;color:#fff}
 #dkm{width:100%;gap:10px}#dkm svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#dank .kl{font-size:14px}.cr{padding:16px 18px 20px;text-align:center;font-size:14px}
 #ins ol{padding:0 18px 6px 40px}#ins li{margin:12px 0}#ins p{margin:0;padding:0 18px 20px}#ins svg{width:24px;height:24px;vertical-align:-6px;fill:none;stroke:#0a62d0;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 </style>
-<dialog id="uit" class="sheet" aria-labelledby="uh"><div class="hd"><span id="uh">Uitleg <small>versie 5.6</small></span><button type="button" data-x>Sluiten</button></div>
+<dialog id="uit" class="sheet" aria-labelledby="uh"><div class="hd"><span id="uh">Uitleg <small>versie 5.7</small></span><button type="button" data-x>Sluiten</button></div>
 <div id="read"><button type="button" id="rplay"></button><button type="button" id="rprev" aria-label="Vorige hoofdstuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5l-9 7 9 7z"/></svg></button><button type="button" id="rnext" aria-label="Volgende hoofdstuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l9 7-9 7z"/></svg></button>
 <span id="rv" role="group" aria-label="Stem"><button type="button" data-g="f" aria-label="Vrouwenstem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></svg></button><button type="button" data-g="m" aria-label="Mannenstem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="14" r="5"/><path d="M14 10l6-6M15 4h5v5"/></svg></button></span></div>
 <div id="help">
@@ -265,7 +265,16 @@ const thuis=()=>{const u=location.href.split(/[?#]/)[0];return BZ?new URL('bedri
 let ac,master,noise,hiss,on=true;
 const audio=()=>{try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=on?.7:0;const lim=ac.createDynamicsCompressor();lim.threshold.value=-9;lim.ratio.value=8;master.connect(lim).connect(ac.destination);
   noise=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
-  if(ac.state!=='running')ac.resume();loadBark()}catch{}};
+  if(ac.state!=='running')ac.resume();loadBark();loadMuz()}catch{}};
+/* achtergrondmuziek: zelf ingespeeld, rechtenvrije melodieen (zie README). Kerst tijdens het spel, nieuwjaar als de maan opkomt */
+const MUZ={kerst:41.4182,nieuwjaar:45.7143},muz={};let sirT=0;
+const loadMuz=()=>{for(const n in MUZ)if(!muz[n]){const m=muz[n]={v:ac.createGain(),b:null,s:null,uit:0};m.v.gain.value=0;m.v.connect(master);fetch('muziek/'+n+'.mp3').then(a=>{if(!a.ok)throw 0;return a.arrayBuffer()}).then(b=>ac.decodeAudioData(b,x=>m.b=x,()=>{})).catch(()=>{setTimeout(()=>{delete muz[n]},5000)})}};
+// elke beeldstap: welk stuk, en hoe hard. Stil bij opnemen, inspreken en voorlezen; zacht onder een gesproken wens
+function muziek(){if(!ac)return;const wil=st==='show'?(T-mT>1.6?'nieuwjaar':''):st==='dud'?'':'kerst',stil=rOn||!!sr||rec?.state==='recording'||$('rgo').disabled,dicht=!!document.querySelector('dialog[open]');
+  const sterk=stil?0:(dicht?.35:1)*(st==='fly'?.3:st==='idle'&&(burn||performance.now()<sirT)?.2:wil==='nieuwjaar'?.72:.5);
+  for(const n in muz){const m=muz[n],aan=n===wil&&sterk>0;if(n===wil&&m.b&&!m.s){const q=m.s=ac.createBufferSource();q.buffer=m.b;q.loop=true;q.loopStart=.25;q.loopEnd=.25+MUZ[n];q.connect(m.v);q.start(0,.25)}
+    const g_=aan?sterk:0;if(m.g!==g_){m.g=g_;m.v.gain.setTargetAtTime(g_,ac.currentTime,stil?.03:n===wil?.5:.25)}
+    if(n!==wil&&m.s){if(!m.uit)m.uit=ac.currentTime+1.6;else if(ac.currentTime>m.uit){try{m.s.stop()}catch{}m.s=null;m.uit=0}}else m.uit=0}}
 const nz=(type,f0,f1,vol,dur,delay=0)=>{if(!ac)return;const t=ac.currentTime+delay,s=ac.createBufferSource(),f=ac.createBiquadFilter(),v=ac.createGain();s.buffer=noise;s.loop=true;f.type=type;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+dur);v.gain.setValueAtTime(vol,t);v.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(f).connect(v).connect(master);s.start(t,Math.random());s.stop(t+dur)};
 const tone=(type,a,b,vol,dur,delay=0)=>{if(!ac)return;const t=ac.currentTime+delay,o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+dur);v.gain.setValueAtTime(vol,t);v.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(v).connect(master);o.start(t);o.stop(t+dur)};
 const hissOn=(f,vol)=>{hissOff();if(!ac)return;const s=ac.createBufferSource(),q=ac.createBiquadFilter(),v=ac.createGain();s.buffer=noise;s.loop=true;q.type='highpass';q.frequency.value=f;v.gain.value=vol;s.connect(q).connect(v).connect(master);s.start();hiss=s};
@@ -273,7 +282,7 @@ const hissOff=()=>{try{hiss?.stop()}catch{}hiss=null};
 const boom=v=>{nz('lowpass',900,60,v,1.1);tone('sine',120,34,v,.7);for(let i=0;i<10;i++)nz('highpass',3000,5000,v*.16,.06,.35+Math.random()*.9)};
 // Nederlandse tweetonige hoorn: de tonen b en e om en om, aangehouden als een echte hoorn. nader: de auto komt aanrijden (doffer, zachter en iets hoger van toon)
 let hoorn=null;const hoornUit=()=>{try{hoorn?.forEach(o=>o.stop())}catch{}hoorn=null};
-const siren=(n=6,nader=true)=>{if(!ac)return;hoornUit();const t=ac.currentTime+.02,L=.5,eind=t+n*L,v=ac.createGain(),q=ac.createBiquadFilter(),k=ac.createBiquadFilter(),e=ac.createDelay(.5),ev=ac.createGain();
+const siren=(n=6,nader=true)=>{if(!ac)return;hoornUit();sirT=performance.now()+n*500+200;const t=ac.currentTime+.02,L=.5,eind=t+n*L,v=ac.createGain(),q=ac.createBiquadFilter(),k=ac.createBiquadFilter(),e=ac.createDelay(.5),ev=ac.createGain();
   q.type='lowpass';q.Q.value=.6;q.frequency.setValueAtTime(nader?700:2600,t);if(nader)q.frequency.exponentialRampToValueAtTime(3000,t+1.6);k.type='peaking';k.frequency.value=1250;k.gain.value=7;k.Q.value=1;
   v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(nader?.035:.15,t+.04);if(nader)v.gain.exponentialRampToValueAtTime(.17,t+1.6);v.gain.setValueAtTime(nader?.17:.15,eind-.05);v.gain.exponentialRampToValueAtTime(.0001,eind+.12);
   e.delayTime.value=.17;ev.gain.value=.2;q.connect(k).connect(v).connect(master);v.connect(e).connect(ev).connect(master);
@@ -772,6 +781,7 @@ function frame(ms){
   const dt=document.querySelector('dialog[open]')?0:Math.min(.05,(ms-last)/1000||0);
   // hapert de telefoon, dan tekent de kaart iets grover en met minder vlokken
   if(dt&&ms-last<200){traag+=(ms-last-traag)*.02;if(!zuinig&&T>3&&traag>25&&(st==='idle'||st==='fly')){zuinig=true;FLAKES.length=150;size()}}last=ms;T+=dt;
+  muziek();
   const due=timers.filter(t=>t[0]<=T);if(due.length){timers=timers.filter(t=>t[0]>T);due.forEach(t=>t[1]())}
   wind=Math.max(0,wind-dt*.7);cut=Math.max(0,cut-dt*.4);flash=Math.max(0,flash-dt*1.8);shake=Math.max(0,shake-dt*(8+shake));sky=Math.max(0,sky-dt*.9);glitch=Math.max(0,glitch-dt*2);rk.spin=Math.max(0,rk.spin-dt*1.5);rk.safe=Math.max(0,rk.safe-dt);match.flare=Math.max(0,(match.flare||0)-dt*2.5);
   if(carV){const o=car;car+=(0-car)*Math.min(1,dt*2.6);if(car>-.002)car=0;carVel=(car-o)/(dt||1)}
