@@ -172,7 +172,7 @@ const st={name:'',msg:'Vertel eens meer',mar:'25',code:'',k:0,th:0,md:0,hv:0,hvc
 try{Object.assign(st,JSON.parse(localStorage.getItem('cupido3')||'{}'))}catch{}
 const hashLink=location.hash.match(/^#([A-Z0-9]{4}-[A-Z0-9]{4})(?:-(\d)(t?)(m?))?$/i),alone=!!navigator.standalone||matchMedia('(display-mode: standalone)').matches;
 let fromLink=hashLink;if(alone&&st.code&&st.used===location.hash)fromLink=null;
-if(!fromLink&&st.code&&!st.mine)st.mine=st.code; // groep van voor de thema's
+if(!fromLink&&st.code&&!st.mine&&!st.hvc)st.mine=st.code; // groep van voor de thema's
 if(fromLink){st.code=nice(fromLink[1]);st.used=location.hash;if(alone&&fromLink[4])st.mine=st.code}
 if(!st.code)st.code=st.mine=nice(rnd(8));
 const host=()=>framed||st.code===st.mine;
