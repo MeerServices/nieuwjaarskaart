@@ -1,8 +1,15 @@
 <!DOCTYPE html>
 <html lang="nl"><head><meta charset="utf-8">
 <title>Cupido liefdespijl</title>
-<meta name="claude:search" content="Speelse discussie-app voor een groep met telefoons: richt je toestel op iemand, trek het elastiek naar beneden en schiet een mening op diens scherm, met andere teksten per thema. Speel vrij of als Truth or Dare. Kies een thema: cupidopijlen, boogschutter, modder, sneeuwballen, taart of waterballonnen. Een radar toont wie er online is en waar ze staan. Met oefenstand; ook wel katapult of partyspel.">
+<meta name="claude:search" content="Speelse discussie-app voor een groep met telefoons: richt je toestel op iemand, trek het elastiek naar beneden en schiet een mening op diens scherm, met andere teksten per thema. Speel vrij of als Truth or Dare. Kies een thema: cupidopijlen, boogschutter, modder, sneeuwballen, taart of waterballonnen. Een radar toont wie er online is en waar ze staan. Met oefenstand, voorgelezen uitleg en installatieknop; ook wel katapult of partyspel.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ff8fa8">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Cupido">
+<link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" href="icons/icon-192.png">
+<script>
+// Op de iPhone bewaart het beginscherm het huidige adres, met de groepscode, zolang er geen manifest is.
+if(!/iPhone|iPad|iPod/.test(navigator.userAgent)&&!(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1)){const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.append(l)}
+</script>
 <meta property="og:title" content="Cupido wacht op jou"><meta property="og:description" content="Doe mee met de groep: richt je telefoon op iemand en schiet je mening.">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&family=Titan+One&display=swap" rel="stylesheet">
 <style>
@@ -67,7 +74,7 @@ button.soft{background:#fff;color:var(--ink)}
 <div id="kinds" role="group" aria-label="Kies je pijl"></div>
 <div id="bar"><button id="menu"><span id="who1"></span><b>Groep</b></button></div>
 <dialog id="grp" aria-labelledby="gt"><h2 id="gt"></h2><ul id="people"></ul><label class="f gm">Spel<select id="gmode"></select></label><label class="f" id="gthl">Thema<small id="gthx"></small><select id="gthema"></select></label><button type="button" class="pale claim" id="gclaim">Ik ben de maker, laat mij kiezen</button><label class="f gm">Je eigen tekst, vraag of opdracht<input id="gmsg" maxlength="80" autocomplete="off"></label><h3>Laatste treffers</h3><ul id="log"></ul>
-<div class="go"><button id="gback">Verder schieten</button><button class="pale" id="gring">Richting opnieuw instellen</button><button class="pale" id="gshare">Nog iemand uitnodigen</button><button class="pale" id="gstop">Stoppen</button></div></dialog>
+<div class="go"><button id="gback">Verder schieten</button><button class="pale" id="gring">Richting opnieuw instellen</button><button class="pale" id="gshare">Nog iemand uitnodigen</button><button class="pale" id="ginfo">Uitleg</button><button class="pale" id="gstop">Stoppen</button></div></dialog>
 
 <style>
 #start{position:fixed;inset:0;overflow:auto;background:linear-gradient(var(--s1),var(--s2) 75%);padding:20px 16px;display:grid}
@@ -82,6 +89,7 @@ button.pale{background:color-mix(in srgb,var(--red) 17%,#fff);color:var(--ink)}
 </style>
 <section id="start"><form id="form">
 <h1>Cupido</h1><p id="intro">Iedereen opent de uitnodiging op de eigen telefoon. Richt op iemand, trek het elastiek en schiet je mening.</p>
+<div class="two"><button type="button" class="pale" id="info">Uitleg</button><button type="button" class="pale" id="inst" hidden>Installeer als app</button></div>
 <label class="f">Jouw naam<input id="name" maxlength="20" autocomplete="off"></label>
 <label class="f">Je eigen tekst, vraag of opdracht<small>Per thema bewaard, naast de vaste teksten</small><input id="msg" maxlength="80" autocomplete="off"></label>
 <label class="f">Spel<select id="mode"></select></label>
@@ -109,6 +117,33 @@ button.pale{background:color-mix(in srgb,var(--red) 17%,#fff);color:var(--ink)}
 #card{position:relative;background:#fff;color:var(--ink);border-radius:18px;padding:16px 20px;font-size:20px;font-weight:800;max-width:min(92%,420px);text-wrap:balance;overflow-wrap:anywhere}#hit.tod .big{width:min(74vw,36vh,400px)}#hit.tod{gap:14px}#card{position:relative;background:#fff;color:var(--ink);border-radius:18px;padding:16px 20px;font-size:20px;font-weight:800;max-width:min(92%,420px);text-wrap:balance;overflow-wrap:anywhere}#hit.tod .big{width:min(74vw,36vh,400px)}#hit.tod{gap:14px}#card{position:relative;background:#fff;color:var(--ink);border-radius:18px;padding:16px 20px;font-size:20px;font-weight:800;max-width:min(92%,420px);text-wrap:balance;overflow-wrap:anywhere}#hit.tod .big{width:min(74vw,36vh,400px)}#hit.tod{gap:14px}#card{position:relative;background:#fff;color:var(--ink);border-radius:18px;padding:16px 20px;font-size:20px;font-weight:800;max-width:min(92%,420px);text-wrap:balance;overflow-wrap:anywhere}#hit.tod .big{width:min(74vw,36vh,400px)}#hit.tod{gap:14px}#hit h2{background:var(--paper);color:var(--ink);border-radius:16px;padding:8px 18px}.big .in{color:var(--tx,#fff)}.big.mid .in{top:22%;height:52%}#hit h2,.acts{position:relative}#hit{overflow:hidden}
 .drip{transform-box:fill-box;transform-origin:top;animation:drip 1.6s ease-out both}@keyframes drip{from{transform:scaleY(.1)}}
 #card{position:relative;background:#fff;color:var(--ink);border-radius:18px;padding:16px 20px;font-size:20px;font-weight:800;max-width:min(92%,420px);text-wrap:balance;overflow-wrap:anywhere}#hit.tod .big{width:min(74vw,36vh,400px)}#hit.tod{gap:14px}#card{position:relative;background:#fff;color:var(--ink);border-radius:18px;padding:16px 20px;font-size:20px;font-weight:800;max-width:min(92%,420px);text-wrap:balance;overflow-wrap:anywhere}#hit.tod .big{width:min(74vw,36vh,400px)}#hit.tod{gap:14px}#card{position:relative;background:#fff;color:var(--ink);border-radius:18px;padding:16px 20px;font-size:20px;font-weight:800;max-width:min(92%,420px);text-wrap:balance;overflow-wrap:anywhere}#hit.tod .big{width:min(74vw,36vh,400px)}#hit.tod{gap:14px}#card{position:relative;background:#fff;color:var(--ink);border-radius:18px;padding:16px 20px;font-size:20px;font-weight:800;max-width:min(92%,420px);text-wrap:balance;overflow-wrap:anywhere}#hit.tod .big{width:min(74vw,36vh,400px)}#hit.tod{gap:14px}#hit h2{background:var(--paper);color:var(--ink);border-radius:16px;padding:8px 18px}</style>
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin-bottom:16px}.two button{padding-inline:10px;font-size:16px}
+.sheet{border:0;border-radius:26px;padding:0;width:min(94vw,480px);max-height:90%;overflow:auto;background:#fff5f2;color:var(--ink);overscroll-behavior:contain}.sheet::backdrop{background:#0009}
+.sheet .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 8px}.sheet .hd h2{font-size:26px}.sheet .hd button{min-height:44px;padding:8px 16px;font-size:15px}
+#read{position:sticky;top:0;z-index:1;display:flex;gap:5px;padding:8px 12px;background:#fff5f2;border-bottom:1px solid color-mix(in srgb,var(--red) 22%,#fff)}
+#read button{min-height:46px;min-width:42px;padding:0 6px;font-size:16px;background:color-mix(in srgb,var(--red) 17%,#fff);color:var(--ink);gap:7px}#read #rplay{padding-inline:12px;white-space:nowrap;background:var(--red);color:#fff}
+#read svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#rv{display:flex;margin-left:auto;gap:5px}#read #rv button[aria-pressed=true]{background:var(--ink);color:#fff}
+#help{padding:6px 20px 22px}#help h3{font-size:19px;margin:20px 0 4px}#help p,#help li{margin:7px 0}#help p,#help li,#help h3{scroll-margin:84px 0 24px}#help ul,#ins ol{margin:0;padding-left:20px}#help .reading{background:#ffe08a;color:#2b1a00;border-radius:6px;box-shadow:0 0 0 4px #ffe08a}
+#ins>div:not(.hd){padding:0 20px 20px}#ins p{margin:6px 0 10px}#ins li{margin:12px 0}#ins svg{width:24px;height:24px;vertical-align:-6px;fill:none;stroke:#0a62d0;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<dialog id="uit" class="sheet" aria-labelledby="uh"><div class="hd"><h2 id="uh">Uitleg</h2><button type="button" class="pale" data-x>Sluiten</button></div>
+<div id="read"><button type="button" id="rplay"></button><button type="button" id="rprev" aria-label="Vorige hoofdstuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5l-9 7 9 7z"/></svg></button><button type="button" id="rnext" aria-label="Volgende hoofdstuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l9 7-9 7z"/></svg></button>
+<span id="rv" role="group" aria-label="Stem"><button type="button" data-g="f" aria-label="Vrouwenstem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></svg></button><button type="button" data-g="m" aria-label="Mannenstem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="14" r="5"/><path d="M14 10l6-6M15 4h5v5"/></svg></button></span></div>
+<div id="help">
+<p>Met Cupido schiet je een boodschap naar iemands telefoon. Je richt met je eigen telefoon, trekt het elastiek naar beneden en laat los.</p>
+<h3>Meedoen</h3><ul><li>Vul je naam in en tik op Nodig de groep uit. Stuur de link naar de anderen, bijvoorbeeld via WhatsApp.</li><li>Iedereen opent de link op de eigen telefoon en tikt op Start. Geef toestemming voor beweging en locatie, anders kan Cupido niet richten.</li><li>Onderin zie je hoeveel mensen er online zijn. Tik op Groep om te zien wie dat zijn.</li></ul>
+<h3>Richting instellen</h3><ul><li>Zijn jullie met z'n tweeën? Wijs met de telefoons naar elkaar en houd ze even stil, tot er staat: Richting ingesteld.</li><li>Zijn jullie met meer? Ga in een kring staan. Richt allemaal op het midden en tik op de gele knop.</li><li>Gaat iemand ergens anders staan? Tik dan op Groep, en op Richting opnieuw instellen.</li><li>Klopt de richting niet? Beweeg je telefoon een paar keer in een acht. Een hoesje met een magneet stoort het kompas.</li></ul>
+<h3>Schieten</h3><ul><li>De cirkel laat zien waar iedereen staat. Draai je telefoon tot de juiste naam in beeld komt.</li><li>Kies onderin wat je wilt zeggen. Trek het elastiek naar beneden en laat los.</li><li>Trek je schuin, dan schiet je ook schuin. Zo raak je iemand die er net naast staat.</li></ul>
+<h3>Thema's</h3><ul><li>Wie de groep maakt, kiest het thema. Je kunt schieten met cupidopijlen of echte pijlen, of gooien met modder, sneeuwballen, taart of waterballonnen.</li><li>Elk thema heeft eigen teksten. Bij elk thema kun je ook zelf een tekst bedenken.</li></ul>
+<h3>Truth or Dare</h3><ul><li>Kies bij Spel voor Truth or Dare. Wie geraakt wordt, kiest: een eerlijk antwoord geven, of een opdracht doen.</li><li>Tik daarna op Gedaan, of op Ik pas. Dan ben jij aan de beurt om te schieten.</li></ul>
+<h3>Als app op je telefoon</h3><ul><li>Tik op het eerste scherm op Installeer als app. Op Android gaat het bijna vanzelf. Op de iPhone laten we zien hoe het moet.</li></ul>
+<h3>Je gegevens</h3><ul><li>Je naam, je boodschap en je plek gaan versleuteld naar alleen de groep. Je plek is afgerond op ongeveer honderd meter.</li><li>Wij bewaren niets. Deel de groepscode dus alleen met mensen die je vertrouwt.</li></ul>
+</div></dialog>
+<dialog id="ins" class="sheet" aria-labelledby="ih"><div class="hd"><h2 id="ih"></h2><button type="button" class="pale" data-x>Sluiten</button></div>
+<div id="insI"><p>Een iPhone laat een site zichzelf niet installeren. Zo zet je Cupido er zelf op:</p><ol><li>Tik op de deelknop <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>, onderin Safari of rechtsboven in Chrome. Zie je hem niet? Tik dan eerst op de drie puntjes.</li><li>Scrol omlaag en kies <b>Zet op beginscherm</b> <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>.</li><li>Tik rechtsboven op <b>Voeg toe</b>.</li></ol><p>De groepscode gaat mee. Je naam vul je in de app nog een keer in.</p></div>
+<div id="insM"><p>Je browser biedt de installatie niet vanzelf aan. Zo doe je het zelf:</p><ol><li>Open deze pagina in <b>Chrome</b> of <b>Samsung Internet</b>.</li><li>Tik op het menu: drie puntjes in Chrome, drie streepjes in Samsung Internet.</li><li>Kies <b>App installeren</b>, <b>Toevoegen aan startscherm</b> of <b>Pagina toevoegen aan</b>.</li></ol></div>
+<div id="insA"><p>De app heet <b>Cupido</b> en heeft een rood hart met een pijl als icoon. Het kan een minuutje duren voor hij er staat.</p><ol><li>Kijk op je startscherm, ook op de laatste pagina.</li><li>Staat hij daar niet? Veeg omhoog voor al je apps en zoek op <b>Cupido</b>.</li><li>Houd het icoon ingedrukt en kies <b>Toevoegen aan startscherm</b>.</li></ol></div></dialog>
 <section id="hit" hidden aria-live="polite">
 <div class="big" id="big"><svg viewBox="-14 0 228 180" aria-hidden="true">
 <g stroke-linecap="round"><path d="M-6 150 206 34" stroke="#b87400" stroke-width="7"/><path d="M-6 148 206 32" stroke="#ffbf3c" stroke-width="4"/></g>
@@ -133,15 +168,16 @@ const nice=s=>{s=s.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);return s.le
 const wrap=a=>((a+540)%360+360)%360-180, rad=Math.PI/180;
 
 /* ---------- instellingen ---------- */
-const st={name:'',msg:'Vertel eens meer',mar:'25',code:'',k:0,th:0,md:0,hv:0,hvc:'',mine:''};
+const st={name:'',msg:'Vertel eens meer',mar:'25',code:'',k:0,th:0,md:0,hv:0,hvc:'',mine:'',used:''};
 try{Object.assign(st,JSON.parse(localStorage.getItem('cupido3')||'{}'))}catch{}
-const fromLink=location.hash.match(/^#([A-Z0-9]{4}-[A-Z0-9]{4})(?:-(\d)(t?))?$/i);
+const hashLink=location.hash.match(/^#([A-Z0-9]{4}-[A-Z0-9]{4})(?:-(\d)(t?)(m?))?$/i),alone=!!navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+let fromLink=hashLink;if(alone&&st.code&&st.used===location.hash)fromLink=null;
 if(!fromLink&&st.code&&!st.mine)st.mine=st.code; // groep van voor de thema's
-if(fromLink)st.code=nice(fromLink[1]);
+if(fromLink){st.code=nice(fromLink[1]);st.used=location.hash;if(alone&&fromLink[4])st.mine=st.code}
 if(!st.code)st.code=st.mine=nice(rnd(8));
 const host=()=>framed||st.code===st.mine;
 if(st.hvc!==st.code){st.hvc=st.code;st.hv=host()?1:0}
-if(fromLink?.[2]&&!st.hv){st.th=+fromLink[2];st.md=fromLink[3]?1:0}
+if(fromLink?.[2]&&st.hv<2){st.th=+fromLink[2];st.md=fromLink[3]?1:0}
 if(!st.own)st.own={[st.th]:st.msg};
 const F=['name','msg','mar','code'];
 const keep=()=>{F.forEach(k=>st[k]=$(k).value.trim());st.own[st.th]=st.msg;try{localStorage.setItem('cupido3',JSON.stringify(st))}catch{}};
@@ -274,6 +310,38 @@ function orient(e){
   heading((Math.atan2(E,N)/rad+360)%360);
 }
 theme(st.th);
+
+/* ---------- installeren, zoals bij de nieuwjaarskaart ---------- */
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1,android=/Android/.test(navigator.userAgent);let askInst=null;
+const instUI=()=>{$('inst').hidden=framed||alone||!(ios||android||askInst)};instUI();
+function insShow(w,h){for(const i of['insI','insM','insA'])$(i).hidden=i!==w;$('ih').textContent=h;if(!$('ins').open)$('ins').showModal()}
+const insDone=()=>insShow('insA','Cupido is geïnstalleerd');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();askInst=e;instUI()});
+addEventListener('appinstalled',()=>{askInst=null;$('inst').hidden=true;insDone()});
+$('inst').onclick=async()=>{keep();
+  if(ios){try{if(st.code.length===9)history.replaceState(null,'','#'+st.code+'-'+st.th+(st.md?'t':'')+(host()?'m':''))}catch{}return insShow('insI','Nog drie tikken')}
+  if(!askInst)return insShow('insM','Zet Cupido op je scherm');
+  const q=askInst;askInst=null;q.prompt();const k=await q.userChoice;if(k.outcome==='accepted'){$('inst').hidden=true;insDone()}};
+if('serviceWorker'in navigator&&location.protocol==='https:'&&!framed)navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+/* ---------- uitleg voorlezen, zoals bij de nieuwjaarskaart: elke alinea is een opname in stem/ ---------- */
+const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>Voorlezen',STOP='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>Stoppen';
+let rOn=false,rN=0,rTok=0,rG='f';const rParts=[...$('help').querySelectorAll('p,h3,li')],rClear=()=>rParts.forEach(x=>x.classList.remove('reading'));
+const rA=new Audio();rA.preload='auto';const rSrc=n=>'stem/'+rG+'-'+String(n).padStart(2,'0')+'.mp3?v=1';
+function rUI(){$('rplay').innerHTML=rOn?STOP:PLAY;$('rv').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===rG))}
+function rStop(){rOn=false;rTok++;rA.pause();rClear();rUI()}
+function rStep(){if(!rOn)return;rClear();if(rN>=rParts.length)return rStop();const n=rN++,el=rParts[n],my=++rTok;el.classList.add('reading');el.scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'});
+  rA.onended=()=>{if(rOn&&my===rTok)setTimeout(()=>{if(rOn&&my===rTok)rStep()},rParts[rN]?.tagName==='H3'?650:300)};
+  const fout=()=>{if(my!==rTok)return;rStop();$('rplay').textContent='Lukt nu niet'};rA.onerror=fout;rA.src=rSrc(n);rA.play().catch(fout);if(rN<rParts.length)fetch(rSrc(rN)).catch(()=>{})}
+function rFrom(n){rN=Math.max(0,Math.min(rParts.length-1,n));rOn=true;rTok++;rUI();rStep()}
+function rChap(d){const h=[0,...rParts.map((p,i)=>p.tagName==='H3'?i:-1).filter(i=>i>0)],c=rOn?Math.max(0,rN-1):0,i=h.filter(x=>x<=c).length-1;rFrom(d>0?h[Math.min(i+1,h.length-1)]:h[Math.max(i-(rOn&&c-h[i]<2?1:0),0)])}
+$('rplay').onclick=()=>rOn?rStop():rFrom(0);$('rprev').onclick=()=>rChap(-1);$('rnext').onclick=()=>rChap(1);
+$('rv').onclick=e=>{const b=e.target.closest('button');if(!b)return;rG=b.dataset.g;rUI();if(rOn)rFrom(rN-1)};
+$('help').onclick=e=>{const el=e.target.closest('p,h3,li');if(rOn&&el)rFrom(rParts.indexOf(el))};
+$('info').onclick=()=>{rUI();$('uit').showModal();$('uit').scrollTop=0};$('ginfo').onclick=()=>{$('grp').close();$('info').onclick()};
+$('uit').addEventListener('close',rStop);document.addEventListener('visibilitychange',()=>{if(document.hidden&&rOn)rStop()});
+document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+
 addEventListener('deviceorientationabsolute',orient);addEventListener('deviceorientation',orient);
 function km(a,b){const p=(b[0]-a[0])*rad,l=(b[1]-a[1])*rad,s=Math.sin(p/2)**2+Math.cos(a[0]*rad)*Math.cos(b[0]*rad)*Math.sin(l/2)**2;return 12742*Math.asin(Math.sqrt(s))}
 function bearing(a,b){const l=(b[1]-a[1])*rad,x=a[0]*rad,y=b[0]*rad;return Math.atan2(Math.sin(l)*Math.cos(y),Math.cos(x)*Math.sin(y)-Math.sin(x)*Math.cos(y)*Math.cos(l))/rad}
@@ -375,7 +443,7 @@ function sound(kind,p=1){try{
   if(kind==='splat'){const n=ac.sampleRate*.45|0,bf=ac.createBuffer(1,n,ac.sampleRate),d=bf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/n*7);const o=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();f.type='lowpass';f.frequency.setValueAtTime(st.th===5?3200:1100,ac.currentTime);f.frequency.exponentialRampToValueAtTime(180,ac.currentTime+.4);g.gain.value=.9;o.buffer=bf;o.connect(f).connect(g).connect(ac.destination);o.start();tone('sine',190,50,.5,0,.2)}
   if(kind==='thunk'){tone('square',150,55,.3,0,.12);tone('triangle',95,80,.3,.03,.35)}
   if(kind==='swoosh')tone('sawtooth',900,140,.09,0,.45);
-  if(kind==='beat'){tone('sine',85,45,.6*p,0,.14);tone('sine',70,40,.45*p,.17,.16)}
+  if(kind==='beat'&&!rOn){tone('sine',85,45,.6*p,0,.14);tone('sine',70,40,.45*p,.17,.16)}
 }catch{}}
 const buzz=x=>{try{navigator.vibrate?.(x)}catch{}};
 

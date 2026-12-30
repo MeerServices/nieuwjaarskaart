@@ -33,3 +33,5 @@ Voorbeeld: https://meerservices.github.io/nieuwjaarskaart/2027/bedrijf/meerservi
 Los groepsspel in `cupido/`: richt je telefoon op iemand en schiet een pijl met een mening, of speel Truth or Dare. De maker van de groep kiest spel en thema. Adres: https://meerservices.github.io/nieuwjaarskaart/cupido/
 
 De telefoons praten met elkaar via openbare MQTT-testservers (EMQX, HiveMQ, shiftr.io en Eclipse). Naam, boodschap en afgeronde plek zijn versleuteld met de groepscode; er wordt niets bewaard.
+
+De uitleg wordt voorgelezen met opnames in `cupido/stem/` (gemaakt met Piper via `bronnen/cupido-stem.py`). Vrouwenstem: mls_5809, op basis van Multilingual LibriSpeech, CC BY 4.0 (openslr.org/94). Mannenstem: rdh, CC0. Verandert de uitleg, maak de opnames dan opnieuw en verhoog `?v=` in `cupido/index.html`.
