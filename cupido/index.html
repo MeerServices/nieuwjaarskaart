@@ -44,12 +44,12 @@ button.soft{background:#fff;color:var(--ink)}
 #kinds button{flex:none;font-size:15px;min-height:46px;padding:8px 16px;background:var(--k);border:3px solid transparent;opacity:.82}
 #kinds button[aria-pressed=true]{border-color:#fff;opacity:1;box-shadow:0 0 0 2px var(--ink)}
 #ring{position:fixed;left:50%;bottom:138px;transform:translateX(-50%);width:min(92vw,440px);background:var(--gold);color:var(--ink);font-size:16px}
-#tick{position:fixed;left:50%;transform:translateX(-50%);top:var(--ty,50%);width:max-content;max-width:88vw;background:var(--ink);color:#fff;border-radius:14px;padding:6px 14px;font-size:15px;pointer-events:none;overflow-wrap:anywhere;text-align:center}
+#tick{position:fixed;left:50%;transform:translateX(-50%);top:var(--ty,50%);width:max-content;max-width:88vw;background:var(--ink);color:#fff;border-radius:14px;padding:6px 14px;font-size:15px;pointer-events:none;overflow-wrap:break-word;text-align:center}
 
 #grp{border:0;border-radius:26px;padding:22px;width:min(92vw,440px);max-height:88%;overflow:auto;background:#fff5f2;color:var(--ink)}
 #grp::backdrop{background:#5a0a2499}#grp h2{font-size:28px;margin-bottom:8px}#grp h3{font-size:16px;margin:16px 0 4px}
 .gm{margin:14px 0 0!important}#gthl{margin:14px 0 0}.claim{width:100%;margin:0 0 14px;font-size:16px}#gthl+.claim{margin:9px 0 0}select:disabled{opacity:.75}
-#grp ul{list-style:none;margin:0;padding:0}#grp li{padding:7px 0;border-bottom:1px solid color-mix(in srgb,var(--red) 22%,#fff);overflow-wrap:anywhere;font-size:15px}#grp .go{margin-top:18px}
+#grp ul{list-style:none;margin:0;padding:0}#grp li{padding:7px 0;border-bottom:1px solid color-mix(in srgb,var(--red) 22%,#fff);overflow-wrap:break-word;font-size:15px}#grp .go{margin-top:18px}
 </style>
 <svg class="sky" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <g fill="#ffb3c0"><ellipse cx="70" cy="330" rx="80" ry="20"/><ellipse cx="50" cy="314" rx="38" ry="24"/><ellipse cx="350" cy="450" rx="90" ry="22"/><ellipse cx="365" cy="430" rx="42" ry="28"/></g>
@@ -107,16 +107,16 @@ button.pale{background:color-mix(in srgb,var(--red) 17%,#fff);color:var(--ink)}
 .big svg{display:block;width:100%;overflow:visible}
 @keyframes pop{from{transform:scale(0) rotate(-14deg)}}
 .big .in{position:absolute;left:15%;right:15%;top:16%;height:46%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
-.msg{overflow-wrap:anywhere;white-space:pre-line}
+.msg{max-width:100%;white-space:pre-line}
 #who{font-size:17px;margin-top:6px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 #hit p.note{margin:0;font-size:15px;max-width:34ch}
 #wa{background:#0b7a43}
 .msg{text-wrap:balance}.big .in{color:var(--tx,#fff)}.big.mid .in{top:22%;height:52%}#hit h2,.acts{position:relative}#hit{overflow:hidden}
 .drip{transform-box:fill-box;transform-origin:top;animation:drip 1.6s ease-out both}@keyframes drip{from{transform:scaleY(.1)}}
-#card{position:relative;background:#fff;color:var(--ink);border-radius:18px;padding:16px 20px;font-size:20px;font-weight:800;max-width:min(92%,420px);text-wrap:balance;overflow-wrap:anywhere}#hit.tod .big{width:min(74vw,36vh,400px)}#hit.tod{gap:14px}#card{position:relative;background:#fff;color:var(--ink);border-radius:18px;padding:16px 20px;font-size:20px;font-weight:800;max-width:min(92%,420px);text-wrap:balance;overflow-wrap:anywhere}#hit.tod .big{width:min(74vw,36vh,400px)}#hit.tod{gap:14px}#card{position:relative;background:#fff;color:var(--ink);border-radius:18px;padding:16px 20px;font-size:20px;font-weight:800;max-width:min(92%,420px);text-wrap:balance;overflow-wrap:anywhere}#hit.tod .big{width:min(74vw,36vh,400px)}#hit.tod{gap:14px}#card{position:relative;background:#fff;color:var(--ink);border-radius:18px;padding:16px 20px;font-size:20px;font-weight:800;max-width:min(92%,420px);text-wrap:balance;overflow-wrap:anywhere}#hit.tod .big{width:min(74vw,36vh,400px)}#hit.tod{gap:14px}#hit h2{background:var(--paper);color:var(--ink);border-radius:16px;padding:8px 18px}.big .in{color:var(--tx,#fff)}.big.mid .in{top:22%;height:52%}#hit h2,.acts{position:relative}#hit{overflow:hidden}
+#card{position:relative;background:#fff;color:var(--ink);border-radius:18px;padding:16px 20px;font-size:20px;font-weight:800;max-width:min(92%,420px);text-wrap:balance;overflow-wrap:break-word}#hit.tod .big{width:min(74vw,36vh,400px)}#hit.tod{gap:14px}#card{position:relative;background:#fff;color:var(--ink);border-radius:18px;padding:16px 20px;font-size:20px;font-weight:800;max-width:min(92%,420px);text-wrap:balance;overflow-wrap:break-word}#hit.tod .big{width:min(74vw,36vh,400px)}#hit.tod{gap:14px}#card{position:relative;background:#fff;color:var(--ink);border-radius:18px;padding:16px 20px;font-size:20px;font-weight:800;max-width:min(92%,420px);text-wrap:balance;overflow-wrap:break-word}#hit.tod .big{width:min(74vw,36vh,400px)}#hit.tod{gap:14px}#card{position:relative;background:#fff;color:var(--ink);border-radius:18px;padding:16px 20px;font-size:20px;font-weight:800;max-width:min(92%,420px);text-wrap:balance;overflow-wrap:break-word}#hit.tod .big{width:min(74vw,36vh,400px)}#hit.tod{gap:14px}#hit h2{background:var(--paper);color:var(--ink);border-radius:16px;padding:8px 18px}.big .in{color:var(--tx,#fff)}.big.mid .in{top:22%;height:52%}#hit h2,.acts{position:relative}#hit{overflow:hidden}
 .drip{transform-box:fill-box;transform-origin:top;animation:drip 1.6s ease-out both}@keyframes drip{from{transform:scaleY(.1)}}
-#card{position:relative;background:#fff;color:var(--ink);border-radius:18px;padding:16px 20px;font-size:20px;font-weight:800;max-width:min(92%,420px);text-wrap:balance;overflow-wrap:anywhere}#hit.tod .big{width:min(74vw,36vh,400px)}#hit.tod{gap:14px}#card{position:relative;background:#fff;color:var(--ink);border-radius:18px;padding:16px 20px;font-size:20px;font-weight:800;max-width:min(92%,420px);text-wrap:balance;overflow-wrap:anywhere}#hit.tod .big{width:min(74vw,36vh,400px)}#hit.tod{gap:14px}#card{position:relative;background:#fff;color:var(--ink);border-radius:18px;padding:16px 20px;font-size:20px;font-weight:800;max-width:min(92%,420px);text-wrap:balance;overflow-wrap:anywhere}#hit.tod .big{width:min(74vw,36vh,400px)}#hit.tod{gap:14px}#card{position:relative;background:#fff;color:var(--ink);border-radius:18px;padding:16px 20px;font-size:20px;font-weight:800;max-width:min(92%,420px);text-wrap:balance;overflow-wrap:anywhere}#hit.tod .big{width:min(74vw,36vh,400px)}#hit.tod{gap:14px}#hit h2{background:var(--paper);color:var(--ink);border-radius:16px;padding:8px 18px}</style>
+#card{position:relative;background:#fff;color:var(--ink);border-radius:18px;padding:16px 20px;font-size:20px;font-weight:800;max-width:min(92%,420px);text-wrap:balance;overflow-wrap:break-word}#hit.tod .big{width:min(74vw,36vh,400px)}#hit.tod{gap:14px}#card{position:relative;background:#fff;color:var(--ink);border-radius:18px;padding:16px 20px;font-size:20px;font-weight:800;max-width:min(92%,420px);text-wrap:balance;overflow-wrap:break-word}#hit.tod .big{width:min(74vw,36vh,400px)}#hit.tod{gap:14px}#card{position:relative;background:#fff;color:var(--ink);border-radius:18px;padding:16px 20px;font-size:20px;font-weight:800;max-width:min(92%,420px);text-wrap:balance;overflow-wrap:break-word}#hit.tod .big{width:min(74vw,36vh,400px)}#hit.tod{gap:14px}#card{position:relative;background:#fff;color:var(--ink);border-radius:18px;padding:16px 20px;font-size:20px;font-weight:800;max-width:min(92%,420px);text-wrap:balance;overflow-wrap:break-word}#hit.tod .big{width:min(74vw,36vh,400px)}#hit.tod{gap:14px}#hit h2{background:var(--paper);color:var(--ink);border-radius:16px;padding:8px 18px}</style>
 <style>
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin-bottom:16px}.two button{padding-inline:10px;font-size:16px}
 .sheet{border:0;border-radius:26px;padding:0;width:min(94vw,480px);max-height:90%;overflow:auto;background:#fff5f2;color:var(--ink);overscroll-behavior:contain}.sheet::backdrop{background:#0009}
@@ -135,6 +135,7 @@ button.pale{background:color-mix(in srgb,var(--red) 17%,#fff);color:var(--ink)}
 <h3>Meedoen</h3><ul><li>Vul je naam in en tik op Nodig de groep uit. Stuur de link naar de anderen, bijvoorbeeld via WhatsApp.</li><li>Iedereen opent de link op de eigen telefoon en tikt op Start. Geef toestemming voor beweging en locatie, anders kan Cupido niet richten.</li><li>Onderin zie je hoeveel mensen er online zijn. Tik op Groep om te zien wie dat zijn.</li></ul>
 <h3>Richting instellen</h3><ul><li>Zijn jullie met z'n tweeën? Wijs met de telefoons naar elkaar en houd ze even stil, tot er staat: Richting ingesteld.</li><li>Zijn jullie met meer? Ga in een kring staan. Richt allemaal op het midden en tik op de gele knop.</li><li>Gaat iemand ergens anders staan? Tik dan op Groep, en op Richting opnieuw instellen.</li><li>Klopt de richting niet? Beweeg je telefoon een paar keer in een acht. Een hoesje met een magneet stoort het kompas.</li></ul>
 <h3>Schieten</h3><ul><li>De cirkel laat zien waar iedereen staat. Draai je telefoon tot de juiste naam in beeld komt.</li><li>Kies onderin wat je wilt zeggen. Trek het elastiek naar beneden en laat los.</li><li>Trek je schuin, dan schiet je ook schuin. Zo raak je iemand die er net naast staat.</li></ul>
+<h3>In een andere stad</h3><ul><li>Zie je elkaar niet, dan hoef je niet te gokken. Als jullie allebei je locatie aanzetten, weet Cupido waar de ander is, tot honderd kilometer ver.</li><li>Er staat welke kant je op moet draaien en hoe ver de ander weg is. Draai tot er staat: Schiet op, met de naam erbij.</li></ul>
 <h3>Thema's</h3><ul><li>Wie de groep maakt, kiest het thema. Je kunt schieten met cupidopijlen of echte pijlen, of gooien met modder, sneeuwballen, taart of waterballonnen.</li><li>Elk thema heeft eigen teksten. Bij elk thema kun je ook zelf een tekst bedenken.</li></ul>
 <h3>Truth or Dare</h3><ul><li>Kies bij Spel voor Truth or Dare. Wie geraakt wordt, kiest: een eerlijk antwoord geven, of een opdracht doen.</li><li>Tik daarna op Gedaan, of op Ik pas. Dan ben jij aan de beurt om te schieten.</li></ul>
 <h3>Als app op je telefoon</h3><ul><li>Tik op het eerste scherm op Installeer als app. Op Android gaat het bijna vanzelf. Op de iPhone laten we zien hoe het moet.</li></ul>
@@ -327,7 +328,7 @@ if('serviceWorker'in navigator&&location.protocol==='https:'&&!framed)navigator.
 /* ---------- uitleg voorlezen, zoals bij de nieuwjaarskaart: elke alinea is een opname in stem/ ---------- */
 const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>Voorlezen',STOP='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>Stoppen';
 let rOn=false,rN=0,rTok=0,rG='f';const rParts=[...$('help').querySelectorAll('p,h3,li')],rClear=()=>rParts.forEach(x=>x.classList.remove('reading'));
-const rA=new Audio();rA.preload='auto';const rSrc=n=>'stem/'+rG+'-'+String(n).padStart(2,'0')+'.mp3?v=1';
+const rA=new Audio();rA.preload='auto';const rSrc=n=>'stem/'+rG+'-'+String(n).padStart(2,'0')+'.mp3?v=2';
 function rUI(){$('rplay').innerHTML=rOn?STOP:PLAY;$('rv').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===rG))}
 function rStop(){rOn=false;rTok++;rA.pause();rClear();rUI()}
 function rStep(){if(!rOn)return;rClear();if(rN>=rParts.length)return rStop();const n=rN++,el=rParts[n],my=++rTok;el.classList.add('reading');el.scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'});
@@ -483,6 +484,13 @@ function blob(){
   if(st.th===4)o+='<circle cx="154" cy="34" r="13" fill="#d81e3f"/><circle cx="150" cy="30" r="3.500" fill="#ff9aa8"/>';
   $('alt').innerHTML=o;
 }
+// Een grootte voor de hele tekst, zo groot dat het langste woord heel op een regel past
+function fit(){
+  const e=$('m2'),box=e.parentNode,n=e.textContent.length;let q=$('big').clientWidth*(n<18?.125:n<36?.098:.075);e.style.overflowWrap='normal';e.style.fontSize=q+'px';
+  while(q>11&&(e.scrollWidth>box.clientWidth+1||e.offsetHeight+$('who').offsetHeight>$('big').clientHeight*.5))e.style.fontSize=(q*=.94)+'px';
+  if(e.scrollWidth>box.clientWidth+1)e.style.overflowWrap='anywhere';
+}
+document.fonts?.ready.then(()=>{if(!$('hit').hidden)fit()});addEventListener('resize',()=>{if(!$('hit').hidden)fit()});
 let queue=[];
 function incoming(m,f,k,p,own){
   if(!$('hit').hidden||inc){if(queue.length<20)queue.push([m,f,k,p,own]);more();return}
@@ -490,9 +498,8 @@ function incoming(m,f,k,p,own){
   const a=p?.on===undefined?0:p.on*rad,cy=Y.cy||H*.44; // komt binnen uit de richting van de schutter
   inc={r:H*.75,a,cy,k,done:()=>{const K=kind(k);
     $('hp').setAttribute('fill',K[1]);$('hp').nextElementSibling.setAttribute('fill',K[2]);$('crack').style.display=K[3]?'':'none';
-    $('m2').textContent=m;$('who').textContent=f?'van '+f:'';$('t2').textContent=T.hit;blob();const td=!!st.md;$('hit').classList.toggle('tod',td);$('norm').hidden=td;$('todo').hidden=$('card').hidden=!td;byWho=f||'de ander';if(td){if(own)$('m2').textContent=T.hit;choose(own)}$('hit').hidden=false;more();
-    let s=$('big').clientWidth*(m.length<18?.125:m.length<36?.098:.075);$('m2').style.fontSize=s+'px';
-    while(s>13&&$('m2').offsetHeight+$('who').offsetHeight>$('big').clientHeight*.5)$('m2').style.fontSize=(s*=.92)+'px';
+    $('m2').textContent=m;$('who').textContent=f?'van '+f:'';$('t2').textContent=T.hit;blob();const td=!!st.md;$('hit').classList.toggle('tod',td);$('norm').hidden=td;$('todo').hidden=$('card').hidden=!td;byWho=f||'de ander';if(td){if(own)$('m2').textContent=T.hit;choose(own);fit()}$('hit').hidden=false;more();
+    fit();
     sound(T.sp?'splat':st.th?'thunk':'hit');buzz([60,50,60,50,200])}};
   sound('swoosh');if(calm){const d=inc.done;inc=null;d()}
 }
@@ -532,6 +539,7 @@ function band(){const w=11-5*power();
   for(const x of[0,W]){c.fillStyle=T.ink;c.beginPath();c.arc(x,0,30,0,7);c.fill();c.fillStyle='#ffbf3c';c.beginPath();c.arc(x,0,19,0,7);c.fill()}}
 const trail=(x,y,d)=>{if(!calm)for(let i=0;i<3;i++)bits.push({x,y,vx:(Math.random()-.5)*160,vy:d*Math.random()*120,l:1,s:12+Math.random()*20,r:Math.random()-.5,c:T.tr[i]})};
 const put=(i,t)=>{if($(i).textContent!==t)$(i).textContent=t};
+const km1=d=>Math.round(d)+' km',WIND=['noorden','noordoosten','oosten','zuidoosten','zuiden','zuidwesten','westen','noordwesten'],wind=p=>'naar het '+WIND[Math.round(((p.w.b%360)+360)%360/45)%8];
 function words(t){
   const by=[...peers.values()].filter(p=>p.tg===me),hide=!demo||!!(st.md&&holder()?.bz);if($('turn').hidden!==hide)$('turn').hidden=hide;
   put('who1',peers.size+1+' online'+(demo||peers.size?'':' · code '+st.code));
@@ -540,20 +548,20 @@ function words(t){
   if(!peers.size)return links.length&&t-t0>8000&&!links.some(l=>l.up)?['Geen verbinding','Controleer je internet']:['Wachten op de groep','Nodig ze uit via de knop Groep'];
   if(head===null)return t-t0>4000?['Geen kompas gevonden','Gebruik Safari op iPhone of Chrome op Android']:['Kompas zoeken','Beweeg je telefoon even in een acht'];
   if(st.md&&!turn){const h=holder();if(h)return h.bz?[h.n+(h.bz.q?': '+(h.bz.w||'eigen kaart'):' kiest'),h.bz.q||'Truth of dare?']:[h.n+' is aan de beurt',h.tg===me?'Pas op, die richt op jou':'Wie wordt de volgende?']}
-  if(target)return[T.go+' '+target.n,target.tg===me?'Pas op, '+target.n+' richt ook op jou':by.length?by[0].n+' richt op jou':target.w.dist>=NEARKM?Math.round(target.w.dist)+' km verderop':'Trek het elastiek naar beneden'];
-  if(two&&lost.length)return['Kijk elkaar aan','Wijs met de telefoons naar elkaar'];
+  if(target)return[T.go+' '+target.n,target.tg===me?'Pas op, '+target.n+' richt ook op jou':by.length?by[0].n+' richt op jou':target.w.dist>=NEARKM?km1(target.w.dist)+' '+wind(target):'Trek het elastiek naar beneden'];
+  if(two&&lost.length)return['Kijk elkaar aan',geo&&nr[0].g?'Wijs met de telefoons naar elkaar':'Ver uit elkaar? Zet allebei je locatie aan'];
   if(lost.length&&ring===null)return['Ga in een kring staan','Richt op het midden en tik op de gele knop'];
   if(!near&&lost.length)return['Wachten op '+lost[0].n,'Die moet nog op het midden richten'];
   if(!near)return[...peers.values()].every(p=>p.far)?['Te ver weg','Cupido schiet tot '+MAXKM+' km']:['Nog geen richting','Wacht tot de ander een kompas heeft'];
-  return['Draai naar '+(near.p.rel>0?'rechts':'links'),near.p.n+' · nog '+Math.round(Math.abs(near.p.rel))+' graden'];
+  return['Draai naar '+(near.p.rel>0?'rechts':'links'),near.p.n+(near.p.w.dist>=NEARKM?', '+km1(near.p.w.dist)+' '+wind(near.p):'')+' · nog '+Math.round(Math.abs(near.p.rel))+' graden'];
 }
 // Radar: boven is de kant die je telefoon op wijst
 // Indeling volgens de echte schermhoogte: tekst altijd boven de knoppen, radar in wat overblijft
 const Y={cy:0,R:0,k:''},hintEl=document.querySelector('.hint');
 function layout(){
   const h=hintEl.offsetHeight||70,stack=134+(!$('ring').hidden?62:0)+(!$('turn').hidden?$('turn').offsetHeight+8:0),low=H-stack-h-6;
-  Y.R=Math.max(48,Math.min(W*.34,H*.17,(low-rest.y-62)/2));Y.cy=Math.min(H*.44,low-Y.R-26);
-  const hy=Math.round(peers.size?Math.min(low,Y.cy+Y.R+26):Math.min(low,(rest.y+H-stack)/2-h/2)),k=[hy,Math.round(Y.cy+Y.R-40),hy+h>H-126-cher.clientHeight].join();
+  Y.R=Math.max(46,Math.min(W*.33,H*.165,(low-rest.y-80)/2));Y.cy=Math.min(Math.max(H*.44,rest.y+Y.R+34),low-Y.R-36);
+  const hy=Math.round(peers.size?Math.min(low,Y.cy+Y.R+38):Math.min(low,(rest.y+H-stack)/2-h/2)),k=[hy,Math.round(Y.cy+Y.R-40),hy+h>H-126-cher.clientHeight].join();
   if(k!==Y.k){Y.k=k;const b=document.body;b.style.setProperty('--hy',hy+'px');b.style.setProperty('--ty',Math.round(Y.cy+Y.R-40)+'px');cher.style.visibility=k.endsWith('true')?'hidden':''}
 }
 function radar(t){
@@ -564,10 +572,17 @@ function radar(t){
   const q=(t-beatAt)/per,pulse=calm||!peers.size?0:Math.exp(-q*7)*.3+(q>.27?Math.exp(-(q-.27)*8)*.2:0);
   c.save();c.translate(x,y);thing(R*(hot?.62:.42)*(1+pulse),st.th?kind(st.k):['',by&&!target?'#5b3a6b':'#e3173e']);c.restore();
   c.textAlign='center';c.textBaseline='middle';
-  for(const p of peers.values()){if(p.on===undefined||!p.w)continue;const b=p.on*rad-Math.PI/2,px=x+R*Math.cos(b),py=y+R*Math.sin(b),big=p===target?23:17;
-    c.globalAlpha=p.far?.35:1;c.fillStyle=p===target?T.ink:'#fff';c.beginPath();c.arc(px,py,big,0,7);c.fill();
-    c.lineWidth=p.tg===me?4:2;c.strokeStyle=p.tg===me?T.red:T.ink;c.stroke();
-    c.fillStyle=p===target?'#fff':T.ink;c.font='800 '+(p===target?17:14)+'px Nunito,system-ui,sans-serif';c.fillText([...p.n].slice(0,2).join(''),px,py+1);c.globalAlpha=1}
+  for(const p of [...peers.values()].sort((a,b)=>(a===target)-(b===target))){if(p.on===undefined||!p.w)continue;const b=p.on*rad-Math.PI/2;c.globalAlpha=p.far?.4:1;badge(x+R*Math.cos(b),y+R*Math.sin(b),p);c.globalAlpha=1}
+}
+// Rondje met de volledige naam in een cirkel eromheen, de voorletter in het midden
+function badge(px,py,p){
+  const on=p===target,fs=on?16:13,ch=[...p.n],font=q=>'800 '+q+'px Nunito,system-ui,sans-serif';
+  c.font=font(fs);const w=ch.map(q=>c.measureText(q).width+.8),sum=w.reduce((a,b)=>a+b,0),tr=Math.max(on?21:17,sum/(Math.PI*1.75)),rr=tr+fs*.5+4;
+  c.fillStyle=on?T.ink:'#fff';c.beginPath();c.arc(px,py,rr,0,7);c.fill();c.lineWidth=p.tg===me?4:2;c.strokeStyle=p.tg===me?T.red:T.ink;c.stroke();
+  c.fillStyle=on?'#fff':T.ink;let a=-sum/2/tr;
+  ch.forEach((q,i)=>{a+=w[i]/2/tr;c.save();c.translate(px+Math.sin(a)*tr,py-Math.cos(a)*tr);c.rotate(a);c.fillText(q,0,1);c.restore();a+=w[i]/2/tr});
+  c.fillStyle=on?T.b[2]:T.red;c.font=font(tr*.95);c.fillText(ch[0].toUpperCase(),px,py+2);
+  if(p.w.dist>=NEARKM){const t=km1(p.w.dist);c.font=font(13);const q=c.measureText(t).width+12;c.fillStyle=T.ink;c.beginPath();c.roundRect?.(px-q/2,py+rr-6,q,19,9);c.fill();c.fillStyle='#fff';c.fillText(t,px,py+rr+4)}
 }
 function frame(t){
   const dt=Math.min(.032,(t-last)/1000||0);last=t;

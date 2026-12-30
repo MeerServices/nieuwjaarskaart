@@ -7,7 +7,7 @@ with sync_playwright() as p:
     b=p.chromium.launch();g=b.new_page()
     for n in(180,192,512):
         g.set_viewport_size({'width':n,'height':n});g.set_content('<body style="margin:0">'+SVG);g.screenshot(path=f'icons/icon-{n}.png')
-    g.route('**/*google*/**',lambda r:r.abort());g.goto('file:///home/claude/uitleg/index.html');T=g.evaluate("[...document.querySelectorAll('#help p,#help h3,#help li')].map(e=>e.textContent.replace(/\\s+/g,' ').trim())");b.close()
+    g.route('**/*google*/**',lambda r:r.abort());g.goto('file:///home/claude/v9/index.html');T=g.evaluate("[...document.querySelectorAll('#help p,#help h3,#help li')].map(e=>e.textContent.replace(/\\s+/g,' ').trim())");b.close()
 SAY=[('WhatsApp','Wotsep'),('iPhone','aaifoon'),('Android','Endroid'),('Truth or Dare','Troef or Dèr'),('Installeer','In-stal-leer'),('app ','ep '),('app.','ep.')]
 for k,v,ls in[('f','mls_5809-low',1.0),('m','rdh-medium',1.08)]:
     m=glob.glob(f'/home/claude/tts/voice-nl-{v}/*.onnx')[0];tot=0
