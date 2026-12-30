@@ -27,3 +27,9 @@ Voorbeeld: https://meerservices.github.io/nieuwjaarskaart/2027/bedrijf/meerservi
 - Achtergrondmuziek: zelf gemaakt met `bronnen/muziek.py`. De melodieën zijn rechtenvrij: Jingle Bells (J.L. Pierpont, 1857), We wish you a merry Christmas en Auld Lang Syne (traditioneel).
 - Voorleesstemmen: gemaakt met [Piper](https://github.com/rhasspy/piper). Vrouw: nl-mls_5809, op basis van [Multilingual LibriSpeech](https://www.openslr.org/94/), CC BY 4.0. Man: nl-rdh, CC0.
 - De uitleg staat per alinea in `2027/stem/`. Verandert de tekst van de uitleg, dan moeten de opnames opnieuw worden gemaakt.
+
+## Cupido
+
+Los groepsspel in `cupido/`: richt je telefoon op iemand en schiet een pijl met een mening. Adres: https://meerservices.github.io/nieuwjaarskaart/cupido/
+
+De telefoons praten met elkaar via openbare MQTT-testservers (EMQX en HiveMQ). Naam, boodschap en afgeronde plek zijn versleuteld met de groepscode; er wordt niets bewaard.
