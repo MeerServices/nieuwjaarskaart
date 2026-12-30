@@ -35,3 +35,5 @@ Los groepsspel in `cupido/`: richt je telefoon op iemand en schiet een pijl met 
 De telefoons praten met elkaar via openbare MQTT-testservers (EMQX, HiveMQ, shiftr.io en Eclipse). Naam, pasfoto, boodschap en afgeronde plek zijn versleuteld met de groepscode; er wordt niets bewaard.
 
 De uitleg wordt voorgelezen met opnames in `cupido/stem/` (gemaakt met Piper via `bronnen/cupido-stem.py`). Vrouwenstem: mls_5809, op basis van Multilingual LibriSpeech, CC BY 4.0 (openslr.org/94). Mannenstem: rdh, CC0. Verandert de uitleg, maak de opnames dan opnieuw en verhoog `?v=` in `cupido/index.html`.
+
+Pasfoto's worden op het toestel zelf bewerkt. De achtergrond verwijderen gaat met `cupido/model/u2netp.onnx` (U²-Net, Apache 2.0, via het project rembg) en ONNX Runtime Web (MIT, geladen via jsDelivr). Controleren zonder eigen foto kan met `cupido/?proef`.

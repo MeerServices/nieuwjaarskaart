@@ -88,10 +88,10 @@ button.pale{background:color-mix(in srgb,var(--red) 17%,#fff);color:var(--ink)}
 .priv{font-size:14px;margin:14px 0 0!important}
 </style>
 <section id="start"><form id="form">
-<h1>Cupido <small class="ver">versie 1.1</small></h1><p id="intro">Iedereen opent de uitnodiging op de eigen telefoon. Richt op iemand, trek het elastiek en schiet je mening.</p>
+<h1>Cupido <small class="ver">versie 1.2</small></h1><p id="intro">Iedereen opent de uitnodiging op de eigen telefoon. Richt op iemand, trek het elastiek en schiet je mening.</p>
 <div class="two"><button type="button" class="pale" id="info">Uitleg</button><button type="button" class="pale" id="inst" hidden>Installeer als app</button></div>
 <div id="who0"><button type="button" id="pic" aria-label="Pasfoto kiezen"></button><label class="f">Jouw naam<input id="name" maxlength="20" autocomplete="off"></label></div>
-<div id="pics"><button type="button" class="link" id="pick">Pasfoto kiezen</button><button type="button" class="link" id="nopic" hidden>Verwijderen</button></div><input type="file" id="file" accept="image/*" hidden>
+<div id="pics"><button type="button" class="link" id="pick">Pasfoto kiezen</button><button type="button" class="link" id="edpic" hidden>Bewerken</button><button type="button" class="link" id="nopic" hidden>Verwijderen</button></div><input type="file" id="file" accept="image/*" hidden>
 <label class="f">Je eigen tekst, vraag of opdracht<small>Per thema bewaard, naast de vaste teksten</small><input id="msg" maxlength="80" autocomplete="off"></label>
 <label class="f">Spel<select id="mode"></select></label>
 <label class="f">Thema<small id="thx"></small><select id="thema"></select></label><button type="button" class="pale claim" id="claim">Ik ben de maker, laat mij kiezen</button>
@@ -134,12 +134,12 @@ img.face,.face{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:no
 #help{padding:6px 20px 22px}#help h3{font-size:19px;margin:20px 0 4px}#help p,#help li{margin:7px 0}#help p,#help li,#help h3{scroll-margin:84px 0 24px}#help ul,#ins ol{margin:0;padding-left:20px}#help .reading{background:#ffe08a;color:#2b1a00;border-radius:6px;box-shadow:0 0 0 4px #ffe08a}
 #ins>div:not(.hd){padding:0 20px 20px}#ins p{margin:6px 0 10px}#ins li{margin:12px 0}#ins svg{width:24px;height:24px;vertical-align:-6px;fill:none;stroke:#0a62d0;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 </style>
-<dialog id="uit" class="sheet" aria-labelledby="uh"><div class="hd"><h2 id="uh">Uitleg <small class="ver">versie 1.1</small></h2><button type="button" class="pale" data-x>Sluiten</button></div>
+<dialog id="uit" class="sheet" aria-labelledby="uh"><div class="hd"><h2 id="uh">Uitleg <small class="ver">versie 1.2</small></h2><button type="button" class="pale" data-x>Sluiten</button></div>
 <div id="read"><button type="button" id="rplay"></button><button type="button" id="rprev" aria-label="Vorige hoofdstuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5l-9 7 9 7z"/></svg></button><button type="button" id="rnext" aria-label="Volgende hoofdstuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l9 7-9 7z"/></svg></button>
 <span id="rv" role="group" aria-label="Stem"><button type="button" data-g="f" aria-label="Vrouwenstem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></svg></button><button type="button" data-g="m" aria-label="Mannenstem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="14" r="5"/><path d="M14 10l6-6M15 4h5v5"/></svg></button></span></div>
 <div id="help">
 <p>Met Cupido schiet je een boodschap naar iemands telefoon. Je richt met je eigen telefoon, trekt het elastiek naar beneden en laat los.</p>
-<h3>Meedoen</h3><ul><li>Vul je naam in en tik op Nodig de groep uit. Stuur de link naar de anderen, bijvoorbeeld via WhatsApp.</li><li>Tik op het rondje naast je naam om een pasfoto te kiezen. De anderen zien je gezicht dan in jouw rondje.</li><li>Iedereen opent de link op de eigen telefoon en tikt op Start. Geef toestemming voor beweging en locatie, anders kan Cupido niet richten.</li><li>Onderin zie je hoeveel mensen er online zijn. Tik op Groep om te zien wie dat zijn.</li></ul>
+<h3>Meedoen</h3><ul><li>Vul je naam in en tik op Nodig de groep uit. Stuur de link naar de anderen, bijvoorbeeld via WhatsApp.</li><li>Tik op het rondje naast je naam om een pasfoto te kiezen. De anderen zien je gezicht dan in jouw rondje.</li><li>Je kunt de foto schuiven, vergroten en draaien, en het licht aanpassen. Met een tik haal je de achtergrond weg.</li><li>Iedereen opent de link op de eigen telefoon en tikt op Start. Geef toestemming voor beweging en locatie, anders kan Cupido niet richten.</li><li>Onderin zie je hoeveel mensen er online zijn. Tik op Groep om te zien wie dat zijn.</li></ul>
 <h3>Richting instellen</h3><ul><li>Zijn jullie met z'n tweeën? Wijs met de telefoons naar elkaar en houd ze even stil, tot er staat: Richting ingesteld.</li><li>Zijn jullie met meer? Ga in een kring staan. Richt allemaal op het midden en tik op de gele knop.</li><li>Gaat iemand ergens anders staan? Tik dan op Groep, en op Richting opnieuw instellen.</li><li>Klopt de richting niet? Beweeg je telefoon een paar keer in een acht. Een hoesje met een magneet stoort het kompas.</li></ul>
 <h3>Schieten</h3><ul><li>De cirkel laat zien waar iedereen staat. Draai je telefoon tot de juiste naam in beeld komt.</li><li>Kies onderin wat je wilt zeggen. Trek het elastiek naar beneden en laat los.</li><li>Trek je schuin, dan schiet je ook schuin. Zo raak je iemand die er net naast staat.</li></ul>
 <h3>In een andere stad</h3><ul><li>Zie je elkaar niet, dan hoef je niet te gokken. Als jullie allebei je locatie aanzetten, weet Cupido waar de ander is. Dat werkt door het hele land, en ook in het buitenland.</li><li>Er staat welke kant je op moet draaien en hoe ver de ander weg is. Draai tot er staat: Schiet op, met de naam erbij.</li></ul>
@@ -149,6 +149,24 @@ img.face,.face{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:no
 <h3>Je gegevens</h3><ul><li>Je naam, je foto, je boodschap en je plek gaan versleuteld naar alleen de groep. Je plek is afgerond op ongeveer honderd meter.</li><li>Wij bewaren niets. Deel de groepscode dus alleen met mensen die je vertrouwt.</li></ul>
 </div></dialog>
 <dialog id="sc" class="sheet" aria-labelledby="sch"><div class="hd"><h2 id="sch">Scorelijst</h2><button type="button" class="pale" data-x>Sluiten</button></div><div><table><thead><tr><th></th><th>Naam</th><th>Truth</th><th>Dare</th><th>Gepast</th><th>Punten</th></tr></thead><tbody id="rows"></tbody></table><p>Truth is 1 punt, een dare 2 en een eigen kaart 1. Passen levert niets op.</p><div class="go"><button type="button" class="pale" id="round">Nieuwe ronde, alles op nul</button></div></div></dialog>
+<style>
+#ed{width:min(96vw,460px);max-height:96%}#ed .hd{padding:12px 16px 4px}#ed .hd h2{font-size:23px}#ed .hd div{display:flex;gap:7px}
+#stage{display:block;width:min(78vw,40vh,320px);aspect-ratio:1;margin:4px auto 8px;border-radius:14px;touch-action:none;cursor:grab;background:#ddd}
+#tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 14px}#ed button{font-size:15px;min-height:46px;padding:6px 10px;gap:7px}#ed svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#tabs button,.seg button{background:color-mix(in srgb,var(--red) 14%,#fff);color:var(--ink)}#tabs button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.pane{padding:10px 16px 2px;min-height:158px}.pane label{display:grid;grid-template-columns:74px minmax(0,1fr);align-items:center;gap:10px;font-weight:800;font-size:15px}.pane input[type=range]{width:100%;height:40px;margin:0;accent-color:var(--red)}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:7px;margin:4px 0 8px}#cut{width:100%;margin-bottom:8px}
+#cols{display:flex;gap:9px;align-items:center;margin:0 -16px;padding:4px 16px 8px;overflow-x:auto;scrollbar-width:none}#cols>*{flex:none}#cols[hidden]{display:none}#cols button,#cols input{width:44px;height:44px;min-height:0;padding:0;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #0004;background:var(--c)}#cols button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}#cols input::-webkit-color-swatch-wrapper{padding:0}#cols input::-webkit-color-swatch{border:0;border-radius:50%}
+#ednote{margin:0 0 6px;padding:0 16px;font-size:14px;min-height:21px;font-weight:700;text-align:center}#ed button:disabled{opacity:.5}#edgo{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 1.4fr;gap:8px;padding:10px 14px 14px;background:#fff5f2}
+</style>
+<dialog id="ed" class="sheet" aria-labelledby="edh"><div class="hd"><h2 id="edh">Pasfoto</h2><div><button type="button" class="pale" id="undo" disabled>Ongedaan</button><button type="button" class="pale" id="reset">Opnieuw</button></div></div>
+<canvas id="stage" width="640" height="640" role="img" aria-label="Voorbeeld van je pasfoto. Sleep om te verschuiven, knijp om te zoomen"></canvas>
+<p id="ednote" role="status"></p>
+<div id="tabs"><button type="button" data-p="p1">Plaatsen</button><button type="button" data-p="p2">Achtergrond</button><button type="button" data-p="p3">Kleur</button></div>
+<div class="pane" id="p1"><label>Zoom<input type="range" id="ez" min="-100" max="100"></label><label>Kantelen<input type="range" id="er" min="-45" max="45" step=".5"></label><div class="row"><button type="button" class="pale" id="rl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9a8 8 0 1 1-1 5M4 4v5h5"/></svg>Draai</button><button type="button" class="pale" id="fl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M9 7l-6 10h6zM15 7l6 10h-6z"/></svg>Spiegel</button><button type="button" class="pale" id="ct"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg>Midden</button></div></div>
+<div class="pane" id="p2" hidden><button type="button" id="cut">Achtergrond verwijderen</button><div class="row seg" id="tool"><button type="button" data-t="">Schuiven</button><button type="button" data-t="weg">Wissen</button><button type="button" data-t="terug">Terughalen</button></div><label id="bsl" hidden>Kwast<input type="range" id="bs" min="8" max="90" value="34"></label><div id="cols" role="group" aria-label="Kleur van de achtergrond"></div></div>
+<div class="pane" id="p3" hidden><label>Licht<input type="range" id="el" min="-100" max="100"></label><label>Contrast<input type="range" id="ec" min="-100" max="100"></label><label>Kleur<input type="range" id="es" min="-100" max="100"></label></div>
+<div id="edgo"><button type="button" class="pale" id="edx">Annuleren</button><button type="button" id="edok">Klaar</button></div></dialog>
 <dialog id="ins" class="sheet" aria-labelledby="ih"><div class="hd"><h2 id="ih"></h2><button type="button" class="pale" data-x>Sluiten</button></div>
 <div id="insI"><p>Een iPhone laat een site zichzelf niet installeren. Zo zet je Cupido er zelf op:</p><ol><li>Tik op de deelknop <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>, onderin Safari of rechtsboven in Chrome. Zie je hem niet? Tik dan eerst op de drie puntjes.</li><li>Scrol omlaag en kies <b>Zet op beginscherm</b> <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>.</li><li>Tik rechtsboven op <b>Voeg toe</b>.</li></ol><p>De groepscode gaat mee. Je naam en foto kies je in de app nog een keer.</p></div>
 <div id="insM"><p>Je browser biedt de installatie niet vanzelf aan. Zo doe je het zelf:</p><ol><li>Open deze pagina in <b>Chrome</b> of <b>Samsung Internet</b>.</li><li>Tik op het menu: drie puntjes in Chrome, drie streepjes in Samsung Internet.</li><li>Kies <b>App installeren</b>, <b>Toevoegen aan startscherm</b> of <b>Pagina toevoegen aan</b>.</li></ol></div>
@@ -265,13 +283,87 @@ let sure=0;$('round').onclick=()=>{if(Date.now()-sure>4000){sure=Date.now();$('r
 /* ---------- pasfoto: klein vierkantje, gaat versleuteld naar de groep en alleen op verzoek ---------- */
 const photos=new Map,asked=new Map,OKFOTO=/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]{100,16000}$/;let sentFoto=0;
 const tag=u=>{let h=5381;for(let i=0;i<u.length;i++)h=(h*33^u.charCodeAt(i))>>>0;return u?h.toString(36)+u.length.toString(36):''};
-function picUI(){$('pic').style.backgroundImage=st.foto?`url(${st.foto})`:'';$('pic').innerHTML=st.foto?'':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg>';$('pick').textContent=st.foto?'Andere foto':'Pasfoto kiezen';$('nopic').hidden=!st.foto}
-$('pic').onclick=$('pick').onclick=()=>$('file').click();
-$('nopic').onclick=()=>{st.foto='';store();picUI();sentAt=0};
-$('file').onchange=async()=>{const f=$('file').files[0];$('file').value='';if(!f)return;const u=URL.createObjectURL(f);
-  try{const im=new Image;im.src=u;await im.decode();const w=im.naturalWidth,h=im.naturalHeight,q=Math.min(w,h),k=document.createElement('canvas');k.width=k.height=128;const x=k.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,128,128);x.imageSmoothingQuality='high';x.drawImage(im,(w-q)/2,(h-q)*.35,q,q,0,0,128,128);
-    let d;for(const g of[.75,.6,.45,.3]){d=k.toDataURL('image/jpeg',g);if(OKFOTO.test(d)&&d.length<9000)break}
-    if(!OKFOTO.test(d))throw 0;st.foto=d;store();picUI();sentAt=0;$('err').hidden=true}catch{$('err').textContent='Deze foto kan ik niet openen. Kies een andere.';$('err').hidden=false}finally{URL.revokeObjectURL(u)}};
+function picUI(){$('pic').style.backgroundImage=st.foto?`url(${st.foto})`:'';$('pic').innerHTML=st.foto?'':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg>';$('pick').textContent=st.foto?'Andere foto':'Pasfoto kiezen';$('pic').setAttribute('aria-label',st.foto?'Pasfoto bewerken':'Pasfoto kiezen');$('edpic').hidden=!st.foto;$('nopic').hidden=!st.foto}
+$('pick').onclick=()=>$('file').click();$('edpic').onclick=()=>openSaved();$('pic').onclick=()=>st.foto&&openSaved()||$('file').click();
+$('nopic').onclick=()=>{st.foto='';store();try{localStorage.removeItem('cupidofoto')}catch{}E.src=null;picUI();sentAt=0};
+$('file').onchange=async()=>{const f=$('file').files[0];$('file').value='';if(!f)return;const u=URL.createObjectURL(f);$('err').hidden=true;
+  try{const im=new Image;im.src=u;await im.decode();load(im);edOpen()}catch{$('err').textContent='Deze foto kan ik niet openen. Kies een andere.';$('err').hidden=false;$('err').scrollIntoView?.({block:'center'})}finally{URL.revokeObjectURL(u)}};
+
+/* ---------- foto bewerken: alles gebeurt op het toestel zelf ---------- */
+const E={src:null,mask:null,cut:null,v:null,undo:[],tool:'',fromSaved:false},V0=()=>({x:0,y:0,z:1,q:0,r:0,f:1,l:0,c:0,s:0,b:'#ffffff'});
+const mk=(w,h)=>{const k=document.createElement('canvas');k.width=w;k.height=h;return k};
+const BG=['#ffffff','#ffcf3f','#ff8fa8','#e3173e','#8fc7e8','#1f6fae','#7cc27e','#2b2430'];
+function load(im,view,mask){
+  const w=im.naturalWidth||im.width,h=im.naturalHeight||im.height,k=Math.min(1,800/Math.max(w,h));
+  E.src=mk(Math.max(1,Math.round(w*k)),Math.max(1,Math.round(h*k)));const x=E.src.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,0,0,E.src.width,E.src.height);
+  E.mask=mk(E.src.width,E.src.height);const m=E.mask.getContext('2d');if(mask)m.drawImage(mask,0,0,E.src.width,E.src.height);else m.fillRect(0,0,E.src.width,E.src.height);
+  E.cut=mk(E.src.width,E.src.height);E.v=view||{...V0(),y:h>w?.12*(h/w-1):0};E.undo=[];E.tool='';recut()}
+function recut(){const x=E.cut.getContext('2d');x.globalCompositeOperation='copy';x.drawImage(E.src,0,0);x.globalCompositeOperation='destination-in';x.drawImage(E.mask,0,0);x.globalCompositeOperation='source-over'}
+// Beeld -> vierkant met zijde n. Zoom 1 vult het vierkant precies
+function mat(n){const v=E.v,w=E.src.width,h=E.src.height,k=n/Math.min(w,h)*v.z;return new DOMMatrix().translate(n/2+v.x*n,n/2+v.y*n).rotate(v.q*90+v.r).scale(k*v.f,k).translate(-w/2,-h/2)}
+function paint(k,n){ // tekent het eindresultaat
+  const v=E.v,t=mk(n,n),a=t.getContext('2d',{willReadFrequently:true});a.imageSmoothingQuality='high';a.setTransform(mat(n));a.drawImage(E.cut,0,0);
+  if(v.l||v.c||v.s){const d=a.getImageData(0,0,n,n),p=d.data,l=v.l*.9,c=1+v.c/(v.c>0?80:140),s=1+v.s/(v.s>0?70:100);
+    for(let i=0;i<p.length;i+=4){if(!p[i+3])continue;const g=p[i]*.3+p[i+1]*.59+p[i+2]*.11;for(let j=0;j<3;j++)p[i+j]=((g+(p[i+j]-g)*s)-128)*c+128+l}a.putImageData(d,0,0)}
+  const x=k.getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle=v.b;x.fillRect(0,0,n,n);x.drawImage(t,0,0)}
+let due=0;function edDraw(){if(due)return;due=requestAnimationFrame(()=>{due=0;if(!E.src)return;const k=$('stage'),n=k.width,x=k.getContext('2d');paint(k,n);
+  x.fillStyle='rgba(20,8,14,.55)';x.beginPath();x.rect(0,0,n,n);x.arc(n/2,n/2,n/2-6,0,Math.PI*2);x.fill('evenodd');x.strokeStyle='#fff';x.lineWidth=5;x.beginPath();x.arc(n/2,n/2,n/2-6,0,7);x.stroke();
+  if(E.at&&E.tool){x.lineWidth=3;x.strokeStyle='#fff';x.beginPath();x.arc(E.at.x,E.at.y,+$('bs').value*n/640,0,7);x.stroke();x.strokeStyle='#000';x.setLineDash([6,6]);x.stroke();x.setLineDash([])}})}
+const zl=z=>z>=1?Math.log(z)/Math.log(6)*100:Math.log(z)/-Math.log(.3)*100,lz=q=>q>=0?6**(q/100):.3**(-q/100);
+function edUI(){const v=E.v;$('ez').value=zl(v.z);$('er').value=v.r;$('el').value=v.l;$('ec').value=v.c;$('es').value=v.s;$('undo').disabled=!E.undo.length;
+  document.querySelectorAll('#tool button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===E.tool));$('bsl').hidden=!E.tool;$('cols').hidden=!!E.tool;
+  $('cols').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===v.b));$('stage').style.cursor=E.tool?'crosshair':'grab';edDraw()}
+function snap(m){const o={v:{...E.v}};if(m){o.m=mk(E.mask.width,E.mask.height);o.m.getContext('2d').drawImage(E.mask,0,0)}E.undo.push(o);if(E.undo.length>25)E.undo.shift();$('undo').disabled=false}
+function putMask(m){const x=E.mask.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='copy';x.drawImage(m,0,0);x.globalCompositeOperation='source-over';recut()}
+$('undo').onclick=()=>{const o=E.undo.pop();if(!o)return;E.v=o.v;if(o.m)putMask(o.m);edNote('');edUI()};
+$('reset').onclick=()=>{snap(1);const h=E.src.height,w=E.src.width;E.v={...V0(),y:h>w?.12*(h/w-1):0};E.mask.getContext('2d').fillRect(0,0,w,h);recut();E.tool='';edNote('');edUI()};
+const edNote=t=>{$('ednote').textContent=t},tab=p=>{for(const b of $('tabs').children){const o=b.dataset.p===p;b.setAttribute('aria-pressed',o);$(b.dataset.p).hidden=!o}if(p!=='p2'&&E.tool){E.tool='';edUI()}};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)tab(b.dataset.p)};
+function edOpen(){tab('p1');edNote('Sleep om te schuiven, knijp om te zoomen');edUI();if(!$('ed').open)$('ed').showModal();$('ed').scrollTop=0}
+for(const[i,f]of[['ez',q=>zoomAt(lz(q)/E.v.z,.5,.5)],['er',q=>E.v.r=q],['el',q=>E.v.l=q],['ec',q=>E.v.c=q],['es',q=>E.v.s=q]]){let busyS=false;$(i).oninput=()=>{if(!busyS){snap();busyS=true}f(+$(i).value);edDraw()};$(i).onchange=()=>{busyS=false}}
+function zoomAt(k,cx,cy){const v=E.v,z=Math.max(.3,Math.min(8,v.z*k));k=z/v.z;v.x=(v.x+.5-cx)*k+cx-.5;v.y=(v.y+.5-cy)*k+cy-.5;v.z=z}
+function turn2(a,cx,cy){const v=E.v,c=Math.cos(a*rad),n=Math.sin(a*rad),x=v.x+.5-cx,y=v.y+.5-cy;v.x=x*c-y*n+cx-.5;v.y=x*n+y*c+cy-.5;let q=v.q*90+v.r+a;v.q=Math.round(q/90);v.r=q-v.q*90}
+$('rl').onclick=()=>{snap();const v=E.v,x=v.x;v.x=v.y;v.y=-x;v.q=(v.q+3)%4;edUI()};
+$('fl').onclick=()=>{snap();const v=E.v;v.f*=-1;v.x*=-1;v.r*=-1;v.q=(4-v.q%4)%4;edUI()};
+$('ct').onclick=()=>{snap();E.v.x=E.v.y=0;edUI()};
+$('tool').onclick=e=>{const b=e.target.closest('button');if(!b)return;E.tool=b.dataset.t;edNote(E.tool==='weg'?'Veeg weg wat je niet wilt zien':E.tool?'Veeg terug wat ten onrechte weg is':'');edUI()};
+$('cols').innerHTML=BG.map(c=>`<button type="button" data-c="${c}" style="--c:${c}" aria-label="Achtergrondkleur ${c}"></button>`).join('')+'<input type="color" id="cc" value="#c2266a" aria-label="Eigen achtergrondkleur">';
+$('cols').onclick=e=>{const b=e.target.closest('button');if(b){snap();E.v.b=b.dataset.c;edUI()}};$('cc').oninput=()=>{E.v.b=$('cc').value;edUI()};
+// vingers: een = schuiven of vegen, twee = zoomen en draaien
+{const sg=$('stage'),P=new Map;let prev=null,did=false;
+const pos=e=>{const b=sg.getBoundingClientRect();return{x:(e.clientX-b.left)/b.width,y:(e.clientY-b.top)/b.height}};
+const two=()=>{const[a,b]=[...P.values()];return{x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)||.01,a:Math.atan2(b.y-a.y,b.x-a.x)/rad}};
+function brush(a,b){const n=sg.width,x=E.mask.getContext('2d'),i=mat(n).inverse();x.save();x.setTransform(i);x.globalCompositeOperation=E.tool==='weg'?'destination-out':'source-over';x.strokeStyle='#000';x.lineCap=x.lineJoin='round';x.lineWidth=+$('bs').value*2*n/640;x.beginPath();x.moveTo(a.x*n,a.y*n);x.lineTo(b.x*n+.01,b.y*n);x.stroke();x.restore();recut();E.at={x:b.x*n,y:b.y*n}}
+sg.onpointerdown=e=>{e.preventDefault();try{sg.setPointerCapture(e.pointerId)}catch{}const p=pos(e);P.set(e.pointerId,p);if(P.size===1){did=false;prev=p;snap(!!E.tool);if(E.tool){did=true;brush(p,p);edDraw()}}else if(P.size===2){if(E.tool&&E.undo.at(-1)?.m)putMask(E.undo.at(-1).m);prev=two();E.at=null}};
+sg.onpointermove=e=>{if(!P.has(e.pointerId))return;const p=pos(e);P.set(e.pointerId,p);
+  if(P.size===1){if(!prev||prev.d)return;if(E.tool)brush(prev,p);else{E.v.x+=p.x-prev.x;E.v.y+=p.y-prev.y}prev=p;did=true}
+  else if(P.size===2){const t=two();E.v.x+=t.x-prev.x;E.v.y+=t.y-prev.y;zoomAt(t.d/prev.d,t.x,t.y);turn2(wrap(t.a-prev.a),t.x,t.y);prev=t;did=true}edDraw()};
+sg.onpointerup=sg.onpointercancel=e=>{if(!P.delete(e.pointerId))return;E.at=null;if(P.size===1)prev={d:1};if(!P.size){prev=null;if(!did)E.undo.pop();edUI()}};
+sg.addEventListener('wheel',e=>{e.preventDefault();const p=pos(e);snap();zoomAt(Math.exp(-e.deltaY/400),p.x,p.y);edUI()},{passive:false})}
+// Achtergrond verwijderen: model u2netp draait in de browser, de foto verlaat het toestel niet
+let ortS=null;const ORT='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.23.2/dist/';
+async function model(){if(ortS)return ortS;
+  if(!self.ort)await new Promise((ok,no)=>{const e=document.createElement('script');e.src=ORT+'ort.wasm.min.js';e.crossOrigin='anonymous';e.onload=ok;e.onerror=()=>{e.remove();no(Error('ort'))};document.head.append(e)});
+  ort.env.wasm.numThreads=1;ort.env.wasm.wasmPaths=ORT;
+  const a=await fetch('model/u2netp.onnx');if(!a.ok)throw Error(a.status);const all=4574861,rd=a.body.getReader(),b=new Uint8Array(all);let n=0;for(;;){const{done,value}=await rd.read();if(done)break;b.set(value,n);n+=value.length;edNote('Eenmalig ophalen, '+Math.round(n/all*100)+' procent')}
+  edNote('Bijna klaar…');return ortS=await ort.InferenceSession.create(b,{executionProviders:['wasm']})}
+$('cut').onclick=async()=>{const B=$('cut');if(B.disabled)return;B.disabled=true;edNote('Eenmalig ophalen…');const src=E.src;
+  try{const S=await model();if(E.src!==src)return;edNote('Bezig met losknippen…');await new Promise(q=>setTimeout(q,60));
+    const N=320,k=mk(N,N),x=k.getContext('2d',{willReadFrequently:true});x.fillStyle='#fff';x.fillRect(0,0,N,N);x.imageSmoothingQuality='high';x.drawImage(src,0,0,N,N);const p=x.getImageData(0,0,N,N).data,f=new Float32Array(3*N*N);let mx=1;for(let i=0;i<p.length;i++)if(i%4<3&&p[i]>mx)mx=p[i];
+    for(let i=0;i<N*N;i++)for(let j=0;j<3;j++)f[j*N*N+i]=(p[i*4+j]/mx-[.485,.456,.406][j])/[.229,.224,.225][j];
+    const out=await S.run({[S.inputNames[0]]:new ort.Tensor('float32',f,[1,3,N,N])}),m=out[S.outputNames[0]].data;if(E.src!==src)return;let lo=1e9,hi=-1e9;for(let i=0;i<N*N;i++){if(m[i]<lo)lo=m[i];if(m[i]>hi)hi=m[i]}
+    const d=x.createImageData(N,N);for(let i=0;i<N*N;i++)d.data[i*4+3]=Math.max(0,Math.min(1,((m[i]-lo)/(hi-lo||1)-.3)/.45))*255;x.putImageData(d,0,0);
+    snap(1);const t=mk(src.width,src.height),y=t.getContext('2d');y.imageSmoothingQuality='high';y.drawImage(k,0,0,t.width,t.height);putMask(t);if(E.v.b==='#ffffff')E.v.b='#ffcf3f';edNote('Klaar. Restjes haal je weg met Wissen');edUI()
+  }catch(e){console.warn('achtergrond',e);edNote('Dat lukt nu niet. Haal de achtergrond weg met Wissen')}finally{B.disabled=false}};
+$('edx').onclick=()=>$('ed').close();$('ed').addEventListener('close',()=>{E.src=null});
+$('edok').onclick=()=>{const big=mk(384,384),k=mk(128,128);paint(big,384);const x=k.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(big,0,0,128,128);let d;for(const g of[.8,.65,.5,.35,.25]){d=k.toDataURL('image/jpeg',g);if(OKFOTO.test(d)&&d.length<9000)break}
+  if(!OKFOTO.test(d))return edNote('Opslaan lukt niet');st.foto=d;store();
+  try{const q=Math.min(1,560/Math.max(E.src.width,E.src.height)),w=Math.round(E.src.width*q),h=Math.round(E.src.height*q),a=mk(w,h),b=mk(w,h);a.getContext('2d').drawImage(E.src,0,0,w,h);b.getContext('2d').drawImage(E.mask,0,0,w,h);localStorage.setItem('cupidofoto',JSON.stringify({v:E.v,i:a.toDataURL('image/jpeg',.82),m:b.toDataURL('image/png')}))}catch{try{localStorage.removeItem('cupidofoto')}catch{}}
+  picUI();sentAt=0;$('ed').close()};
+// Tik op je foto: verder bewerken waar je was
+function openSaved(){let o=null;try{o=JSON.parse(localStorage.getItem('cupidofoto'))}catch{}
+  const im=new Image,m=new Image;im.src=o?.i||st.foto;m.src=o?.m||'data:,';Promise.all([im.decode(),o?.m?m.decode():0]).then(()=>{load(im,o?.v||V0(),o?.m?m:null);edOpen()}).catch(()=>$('file').click());return true}
+if(location.search==='?proef'){const im=new Image;im.src='icons/icon-512.png';im.decode().then(()=>{load(im);edOpen()})} // om de editor te controleren zonder eigen foto
 picUI();
 function wantFoto(p){if(!p.fo||photos.has(p.fo))return;const t=performance.now();if(t-(asked.get(p.fo)||-1e4)<4000)return;asked.set(p.fo,t);send({t:'foto?',to:p.id})}
 
@@ -366,7 +458,7 @@ if('serviceWorker'in navigator&&location.protocol==='https:'&&!framed)navigator.
 /* ---------- uitleg voorlezen, zoals bij de nieuwjaarskaart: elke alinea is een opname in stem/ ---------- */
 const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>Voorlezen',STOP='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>Stoppen';
 let rOn=false,rN=0,rTok=0,rG='f';const rParts=[...$('help').querySelectorAll('p,h3,li')],rClear=()=>rParts.forEach(x=>x.classList.remove('reading'));
-const rA=new Audio();rA.preload='auto';const rSrc=n=>'stem/'+rG+'-'+String(n).padStart(2,'0')+'.mp3?v=4';
+const rA=new Audio();rA.preload='auto';const rSrc=n=>'stem/'+rG+'-'+String(n).padStart(2,'0')+'.mp3?v=5';
 function rUI(){$('rplay').innerHTML=rOn?STOP:PLAY;$('rv').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===rG))}
 function rStop(){rOn=false;rTok++;rA.pause();rClear();rUI()}
 function rStep(){if(!rOn)return;rClear();if(rN>=rParts.length)return rStop();const n=rN++,el=rParts[n],my=++rTok;el.classList.add('reading');el.scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'});
