@@ -32,4 +32,4 @@ Voorbeeld: https://meerservices.github.io/nieuwjaarskaart/2027/bedrijf/meerservi
 
 Los groepsspel in `cupido/`: richt je telefoon op iemand en schiet een pijl met een mening. Adres: https://meerservices.github.io/nieuwjaarskaart/cupido/
 
-De telefoons praten met elkaar via openbare MQTT-testservers (EMQX en HiveMQ). Naam, boodschap en afgeronde plek zijn versleuteld met de groepscode; er wordt niets bewaard.
+De telefoons praten met elkaar via openbare MQTT-testservers (EMQX, HiveMQ, shiftr.io en Eclipse). Naam, boodschap en afgeronde plek zijn versleuteld met de groepscode; er wordt niets bewaard.
