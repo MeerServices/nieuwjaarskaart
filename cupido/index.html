@@ -41,7 +41,7 @@ button.soft{background:#fff;color:var(--ink)}
 
 #grp{border:0;border-radius:26px;padding:22px;width:min(92vw,440px);max-height:88%;overflow:auto;background:#fff5f2;color:var(--ink)}
 #grp::backdrop{background:#5a0a2499}#grp h2{font-size:28px;margin-bottom:8px}#grp h3{font-size:16px;margin:16px 0 4px}
-#gthl{margin:14px 0 0}#thema:disabled,#gthema:disabled{opacity:.75}
+#gthl{margin:14px 0 0}.claim{width:100%;margin:0 0 14px;font-size:16px}#gthl+.claim{margin:9px 0 0}#thema:disabled,#gthema:disabled{opacity:.75}
 #grp ul{list-style:none;margin:0;padding:0}#grp li{padding:7px 0;border-bottom:1px solid color-mix(in srgb,var(--red) 22%,#fff);overflow-wrap:anywhere;font-size:15px}#grp .go{margin-top:18px}
 </style>
 <svg class="sky" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -66,7 +66,7 @@ button.soft{background:#fff;color:var(--ink)}
 <button id="ring" hidden>In een kring? Richt op het midden en tik</button>
 <div id="kinds" role="group" aria-label="Kies je pijl"></div>
 <div id="bar"><button id="menu"><span id="who1"></span><b>Groep</b></button></div>
-<dialog id="grp" aria-labelledby="gt"><h2 id="gt"></h2><ul id="people"></ul><label class="f" id="gthl">Thema<small id="gthx"></small><select id="gthema"></select></label><h3>Laatste treffers</h3><ul id="log"></ul>
+<dialog id="grp" aria-labelledby="gt"><h2 id="gt"></h2><ul id="people"></ul><label class="f" id="gthl">Thema<small id="gthx"></small><select id="gthema"></select></label><button type="button" class="pale claim" id="gclaim">Ik ben de maker, laat mij kiezen</button><h3>Laatste treffers</h3><ul id="log"></ul>
 <div class="go"><button id="gback">Verder schieten</button><button class="pale" id="gring">Kring opnieuw instellen</button><button class="pale" id="gshare">Nog iemand uitnodigen</button><button class="pale" id="gstop">Stoppen</button></div></dialog>
 
 <style>
@@ -84,7 +84,7 @@ button.pale{background:color-mix(in srgb,var(--red) 17%,#fff);color:var(--ink)}
 <h1>Cupido</h1><p id="intro">Iedereen opent de uitnodiging op de eigen telefoon. Richt op iemand, trek het elastiek en schiet je mening.</p>
 <label class="f">Jouw naam<input id="name" maxlength="20" autocomplete="off"></label>
 <label class="f">Je eigen tekst voor een pijl<input id="msg" maxlength="80" autocomplete="off"></label>
-<label class="f">Thema<small id="thx"></small><select id="thema"></select></label>
+<label class="f">Thema<small id="thx"></small><select id="thema"></select></label><button type="button" class="pale claim" id="claim">Ik ben de maker, laat mij kiezen</button>
 <label class="f">Hoe precies moet je mikken?<select id="mar"><option value="25">Makkelijk, 25 graden</option><option value="15">Normaal, 15 graden</option><option value="5">Scherpschutter, 5 graden</option></select></label>
 <div id="pair"><label class="f">Groepscode<small>Iedereen gebruikt dezelfde. Hij wordt onthouden.</small><input id="code" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false"></label></div>
 <p id="err" role="alert" hidden></p>
@@ -172,8 +172,9 @@ const MASCOT=['',
  '<path d="M22 132q18 6 34-6h88q36-2 40-30 12 78-62 84H92q-62 0-70-48Z" fill="#ffd23f"/><path d="M96 180h26q74-6 62-84-4 60-88 84Z" fill="#eeb41f"/><circle cx="76" cy="82" r="42" fill="#ffd23f"/><path d="M40 84q-30-4-32 8 10 14 36 8Z" fill="#ff7a3c"/><circle cx="66" cy="72" r="6" fill="#0b3a4a"/><circle cx="68" cy="70" r="2" fill="#fff"/><path d="M100 142q30 20 56-10-8 40-36 34-18-4-20-24Z" fill="#f7c22f"/>'];
 const cher=document.querySelector('.cherub');MASCOT[0]=cher.innerHTML;
 let T=TH[0];
-function role(){const h=host();for(const i of['thema','gthema']){$(i).disabled=!h;$(i).value=st.th}
-  $('thx').textContent=h?'Jij hebt deze groep gemaakt, dus jij kiest voor iedereen.':'De maker van de groep kiest het thema.';$('gthx').textContent=$('thx').textContent}
+for(const i of['claim','gclaim'])$(i).onclick=()=>{st.mine=st.code;st.hvc=st.code;theme(st.th);sentAt=0;$(i==='claim'?'thema':'gthema').focus()};
+function role(){const h=host(),boss=on&&[...peers.values()].find(p=>p.ho);$('claim').hidden=h;$('gclaim').hidden=h||!!boss;for(const i of['thema','gthema']){$(i).disabled=!h;$(i).value=st.th}
+  $('thx').textContent=h?'Jij hebt deze groep gemaakt, dus jij kiest voor iedereen.':boss?boss.n+' heeft de groep gemaakt en kiest het thema.':'De maker van de groep kiest het thema.';$('gthx').textContent=$('thx').textContent}
 function theme(i){
   if(!TH[i])i=0;st.th=i;T=TH[i];const b=document.body.style;
   b.setProperty('--ink',T.ink);b.setProperty('--red',T.red);b.setProperty('--s1',T.s[0]);b.setProperty('--s2',T.s[1]);b.setProperty('--tx',T.tx||'#fff');
@@ -263,7 +264,7 @@ function handle(o){
   if(typeof o.id!=='string')return;
   if(o.t==='s'){const g=Array.isArray(o.g)&&o.g.length===2&&o.g.every(Number.isFinite)?o.g:null;
     if(!peers.has(o.id)&&peers.size>=24)return;
-    const nw=!peers.has(o.id);peers.set(o.id,Object.assign(peers.get(o.id)||{id:o.id},{t:performance.now(),n:clean(o.n,20)||'Naamloos',h:num(o.h),c:num(o.c),tg:o.tg,g}));
+    const nw=!peers.has(o.id);peers.set(o.id,Object.assign(peers.get(o.id)||{id:o.id},{t:performance.now(),n:clean(o.n,20)||'Naamloos',h:num(o.h),c:num(o.c),tg:o.tg,ho:!!o.ho,g}));
     if(TH[o.th]&&o.hv>st.hv&&o.hv<Date.now()+864e5){const ch=o.th!==st.th;st.hv=o.hv;theme(o.th);if(ch)say('Nieuw thema',T.n,2200)}
     if(nw){sentAt=0;if($('grp').open)group()}}
   else if(o.t==='shot'){
@@ -275,7 +276,7 @@ function handle(o){
 }
 function hitOk(n){say('Raak!',n+' is geraakt',2200);sound('hit');buzz([30,60,80])}
 const say=(a,b,ms)=>{note={a,b,till:performance.now()+ms}};
-function group(){
+function group(){role();
   $('gt').textContent=peers.size+1+' online';
   const li=t=>{const e=document.createElement('li');e.textContent=t;return e};
   $('people').replaceChildren(li((st.name||'Jij')+' (jij)'),...[...peers.values()].map(p=>li(p.n+(p.far?' · te ver weg':p.w?.dist>=NEARKM?' · '+Math.round(p.w.dist)+' km':p.c!==null&&p.c!==undefined?' · staat in de kring':' · dichtbij'))));
@@ -286,7 +287,7 @@ setInterval(()=>{ // eigen stand doorgeven, zuinig
   const t=performance.now();if(!on)return;if(t>tickT)$('tick').hidden=true;
   for(const p of peers.values())if(t-p.t>6000){peers.delete(p.id);if($('grp').open)group()}
   if(demo)return;const tg=target?.id||null;
-  if(t-sentAt>1500||(head!==null&&(sentH===null||Math.abs(wrap(head-sentH))>2))||tg!==sentTg){sentAt=t;sentH=head;sentTg=tg;send({t:'s',n:st.name,h:head===null?null:Math.round(head),c:ring,g:geo,tg,th:st.th,hv:st.hv})}
+  if(t-sentAt>1500||(head!==null&&(sentH===null||Math.abs(wrap(head-sentH))>2))||tg!==sentTg){sentAt=t;sentH=head;sentTg=tg;send({t:'s',n:st.name,h:head===null?null:Math.round(head),c:ring,g:geo,tg,th:st.th,hv:st.hv,ho:host()?1:0})}
 },300);
 addEventListener('pagehide',()=>{if(on)send({t:'bye'})});
 
