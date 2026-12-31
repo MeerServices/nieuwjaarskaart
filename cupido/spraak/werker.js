@@ -19,6 +19,7 @@ async function klanken(z){if(!self.createPiperPhonemize)importScripts('klanken.j
 onmessage=({data:q})=>{if(q.stop){nu=0;return}
   if(q.laad){laad(q.laad).catch(()=>{});return}
   const my=nu=q.id;rij=rij.then(async()=>{if(nu!==my)return;try{const[s,k]=await Promise.all([laad(q.g),klanken(q.z)]);
+    for(const o in S)if(o!==q.g){S[o].release?.();delete S[o];delete P[o]} // een stem tegelijk in het geheugen
     for(let i=0;i<k.length;i++){if(nu!==my)return;const r=await s.run({input:new ort.Tensor('int64',BigInt64Array.from(k[i],BigInt),[1,k[i].length]),input_lengths:new ort.Tensor('int64',BigInt64Array.of(BigInt(k[i].length)),[1]),scales:new ort.Tensor('float32',Float32Array.of(.667,q.g==='m'?1.08:1,.8),[3])});
       const w=Float32Array.from(r[s.outputNames[0]].data);post({id:my,i,n:k.length,w,sr:q.g==='m'?22050:16000},[w.buffer])}
   }catch(e){console.warn('stem',e);post({id:my,fout:String(e?.message||e)})}})};
