@@ -88,7 +88,7 @@ button.pale{background:color-mix(in srgb,var(--red) 17%,#fff);color:var(--ink)}
 .priv{font-size:14px;margin:14px 0 0!important}
 </style>
 <section id="start"><form id="form">
-<h1>Cupido <small class="ver">versie 1.7</small></h1><p id="intro">Iedereen opent de uitnodiging op de eigen telefoon. Richt op iemand, trek het elastiek en schiet je mening.</p>
+<h1>Cupido <small class="ver">versie 1.8</small></h1><p id="intro">Iedereen opent de uitnodiging op de eigen telefoon. Richt op iemand, trek het elastiek en schiet je mening.</p>
 <div class="two"><button type="button" class="pale" id="info">Uitleg</button><button type="button" class="pale" id="inst" hidden>Installeer als app</button></div>
 <div id="who0"><button type="button" id="pic" aria-label="Pasfoto kiezen"></button><label class="f">Jouw naam<input id="name" maxlength="20" autocomplete="off"></label></div>
 <div id="pics"><button type="button" class="link" id="pick">Pasfoto kiezen</button><button type="button" class="link" id="edpic" hidden>Bewerken</button><button type="button" class="link" id="nopic" hidden>Verwijderen</button></div><input type="file" id="file" accept="image/*" hidden>
@@ -135,7 +135,7 @@ img.face,.face{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:no
 #help{padding:6px 20px 22px}#help h3{font-size:19px;margin:20px 0 4px}#help p,#help li{margin:7px 0}#help p,#help li,#help h3{scroll-margin:84px 0 24px}#help ul,#ins ol{margin:0;padding-left:20px}#help .reading{background:#ffe08a;color:#2b1a00;border-radius:6px;box-shadow:0 0 0 4px #ffe08a}
 #ins>div:not(.hd){padding:0 20px 20px}#ins p{margin:6px 0 10px}#ins li{margin:12px 0}#ins svg{width:24px;height:24px;vertical-align:-6px;fill:none;stroke:#0a62d0;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 </style>
-<dialog id="uit" class="sheet" aria-labelledby="uh"><div class="hd"><h2 id="uh">Uitleg <small class="ver">versie 1.7</small></h2><button type="button" class="pale" data-x>Sluiten</button></div>
+<dialog id="uit" class="sheet" aria-labelledby="uh"><div class="hd"><h2 id="uh">Uitleg <small class="ver">versie 1.8</small></h2><button type="button" class="pale" data-x>Sluiten</button></div>
 <div id="read"><button type="button" id="rplay"></button><button type="button" id="rprev" aria-label="Vorige hoofdstuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5l-9 7 9 7z"/></svg></button><button type="button" id="rnext" aria-label="Volgende hoofdstuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l9 7-9 7z"/></svg></button>
 <span id="rv" role="group" aria-label="Stem"><button type="button" data-g="f" aria-label="Vrouwenstem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></svg></button><button type="button" data-g="m" aria-label="Mannenstem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="14" r="5"/><path d="M14 10l6-6M15 4h5v5"/></svg></button></span></div>
 <div id="help">
@@ -809,7 +809,9 @@ const laid=new Map,PF=q=>'800 '+q+'px Nunito,system-ui,sans-serif';
 document.fonts?.ready.then(()=>laid.clear());
 function wrapT(t,w){const l=[];let q='';for(const p of t.split(' ')){const n=q?q+' '+p:p;if(q&&c.measureText(n).width>w){l.push(q);q=p}else q=n}l.push(q);return l}
 function lay(t,kd,d){const id=kd+d+t;if(laid.has(id))return laid.get(id);let out=null;c.save();
-  const ok=(l,f)=>kd==='bal'?l.every((x,i)=>{const y=Math.abs((i-(l.length-1)/2)*f*1.08)+f*.45,q=d/2;return y<q&&c.measureText(x).width<=2*Math.sqrt(q*q-y*y)*.95}):l.length<=3&&l.every(x=>c.measureText(x).width<=d);
+  const ok=(l,f)=>kd==='bal'?l.every((x,i)=>{const y=Math.abs((i-(l.length-1)/2)*f*1.08)+f*.45,q=d/2;return y<q&&c.measureText(x).width<=2*Math.sqrt(q*q-y*y)*.95}):l.length<=2&&l.every(x=>c.measureText(x).width<=d);
+  if(kd==='pijl'){const w=t.split(' '),W2=q=>c.measureText(q).width;for(let f=15;f>=12&&!out;f-=.5){c.font=PF(f);if(W2(t)<=d)out={l:[t],f}}
+    for(let f=15;f>=9&&!out;f-=.5){c.font=PF(f);let b=1e9;for(let i=1;i<w.length;i++){const l=[w.slice(0,i).join(' '),w.slice(i).join(' ')],m=Math.max(W2(l[0]),W2(l[1]));if(m<=d&&m<b){b=m;out={l,f}}}}}
   for(let f=kd==='bal'?19:15;f>=9&&!out;f-=.5){c.font=PF(f);for(const w of kd==='bal'?[1,.88,.75,.62]:[1]){const l=wrapT(t,d*w);if(ok(l,f)){out={l,f};break}}}
   c.restore();if(!out){const k=t.replace(/\s*\S*…?$/,'');out=k&&k!==t?lay(k+(k.endsWith('…')?'':'…'),kd,d):{l:[],f:9}}
   if(laid.size>60)laid.clear();laid.set(id,out);return out}
@@ -818,7 +820,7 @@ function roundText(t,z){ // langs de binnenrand van de ballon, begin en eind net
   if(!o)return false;c.font=PF(o.f);c.textAlign='center';c.textBaseline='middle';c.fillStyle=T.tx;let a=-o.sum/2/o.q;[...t].forEach((h,i)=>{a+=o.w[i]/2/o.q;c.save();c.rotate(a);c.fillText(h,0,-o.q);c.restore();a+=o.w[i]/2/o.q});return true}
 function ballText(t,d){const{l,f}=lay(t,'bal',d);c.font=PF(f);c.textAlign='center';c.textBaseline='middle';c.fillStyle=T.tx;l.forEach((q,i)=>c.fillText(q,0,(i-(l.length-1)/2)*f*1.08+.5))}
 function shaftText(t,a,L){ // labeltje langs de schacht, nooit ondersteboven
-  const len=L-42,{l,f}=lay(t,'pijl',len-12);if(!l.length)return;c.font=PF(f);const w=Math.max(...l.map(q=>c.measureText(q).width))+14,h=l.length*f*1.1+7,flip=Math.cos(a)<-.01||Math.sin(a)>.5?1:-1;
+  const len=L-30,{l,f}=lay(t,'pijl',len-12);if(!l.length)return;c.font=PF(f);const w=Math.max(...l.map(q=>c.measureText(q).width))+14,h=l.length*f*1.1+7,flip=Math.cos(a)<-.01||Math.sin(a)>.5?1:-1;
   c.save();c.translate(18+h/2,-8-len/2);c.rotate(flip*Math.PI/2);c.fillStyle='#fff';c.strokeStyle=T.ink;c.lineWidth=1.5;c.beginPath();c.roundRect?c.roundRect(-w/2,-h/2,w,h,8):c.rect(-w/2,-h/2,w,h);c.fill();c.stroke();c.fillStyle=T.ink;c.textAlign='center';c.textBaseline='middle';l.forEach((q,i)=>c.fillText(q,0,(i-(l.length-1)/2)*f*1.1+.5));c.restore()}
 function drawArrow(x,y,a,K=kind(st.k),txt='',held=false){const L=LEN();
   if(T.ball){c.save();c.translate(x,y);c.rotate(a+Math.PI/2);if(held){c.fillStyle='#4a2c10';c.beginPath();c.ellipse(0,-6,26,13,0,0,7);c.fill()}c.translate(0,-42);const z=92;thing(z,K,true);if(txt){c.rotate(-a-Math.PI/2);if(st.th===5){c.translate(0,-.03*z)}if(st.th!==5||!roundText(txt,z))ballText(txt,z*(st.th===5?.72:.8))}c.restore();return}
