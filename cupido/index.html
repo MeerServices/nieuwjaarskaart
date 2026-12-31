@@ -27,7 +27,7 @@ button.soft{background:#fff;color:var(--ink)}
 </head><body>
 <style>
 .sky{position:fixed;inset:0;width:100%;height:100%}
-.cherub{position:fixed;left:50%;bottom:120px;width:min(24vw,11vh,120px);transform:translateX(-50%);overflow:visible}
+.cherub{position:fixed;left:50%;bottom:120px;width:min(24vw,11vh,120px);transform:translateX(-50%);bottom:129px;transition:width .3s;transform-origin:50% 96%;will-change:transform;overflow:visible}
 .wing{animation:flap 1.6s ease-in-out infinite alternate;transform-origin:100px 118px}.wing.r{animation-name:flapr}
 @keyframes flap{to{transform:rotate(9deg)}}@keyframes flapr{to{transform:rotate(-9deg)}}
 #game{position:fixed;inset:0;width:100%;height:100%;touch-action:none;outline-offset:-6px}
@@ -88,7 +88,7 @@ button.pale{background:color-mix(in srgb,var(--red) 17%,#fff);color:var(--ink)}
 .priv{font-size:14px;margin:14px 0 0!important}
 </style>
 <section id="start"><form id="form">
-<h1>Cupido <small class="ver">versie 2.0</small></h1><p id="intro">Iedereen opent de uitnodiging op de eigen telefoon. Richt op iemand, trek het elastiek en schiet je mening.</p>
+<h1>Cupido <small class="ver">versie 2.1</small></h1><p id="intro">Iedereen opent de uitnodiging op de eigen telefoon. Richt op iemand, trek het elastiek en schiet je mening.</p>
 <div class="two"><button type="button" class="pale" id="info">Uitleg</button><button type="button" class="pale" id="inst" hidden>Installeer als app</button></div>
 <div id="who0"><button type="button" id="pic" aria-label="Pasfoto kiezen"></button><label class="f">Jouw naam<input id="name" maxlength="20" autocomplete="off"></label></div>
 <div id="pics"><button type="button" class="link" id="pick">Pasfoto kiezen</button><button type="button" class="link" id="edpic" hidden>Bewerken</button><button type="button" class="link" id="nopic" hidden>Verwijderen</button></div><input type="file" id="file" accept="image/*" hidden>
@@ -135,7 +135,7 @@ img.face,.face{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:no
 #help{padding:6px 20px 22px}#help h3{font-size:19px;margin:20px 0 4px}#help p,#help li{margin:7px 0}#help p,#help li,#help h3{scroll-margin:84px 0 24px}#help ul,#ins ol{margin:0;padding-left:20px}#help .reading{background:#ffe08a;color:#2b1a00;border-radius:6px;box-shadow:0 0 0 4px #ffe08a}
 #ins>div:not(.hd){padding:0 20px 20px}#ins p{margin:6px 0 10px}#ins li{margin:12px 0}#ins svg{width:24px;height:24px;vertical-align:-6px;fill:none;stroke:#0a62d0;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 </style>
-<dialog id="uit" class="sheet" aria-labelledby="uh"><div class="hd"><h2 id="uh">Uitleg <small class="ver">versie 2.0</small></h2><button type="button" class="pale" data-x>Sluiten</button></div>
+<dialog id="uit" class="sheet" aria-labelledby="uh"><div class="hd"><h2 id="uh">Uitleg <small class="ver">versie 2.1</small></h2><button type="button" class="pale" data-x>Sluiten</button></div>
 <div id="read"><button type="button" id="rplay"></button><button type="button" id="rprev" aria-label="Vorige hoofdstuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5l-9 7 9 7z"/></svg></button><button type="button" id="rnext" aria-label="Volgende hoofdstuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l9 7-9 7z"/></svg></button>
 <span id="rv" role="group" aria-label="Stem"><button type="button" data-g="f" aria-label="Vrouwenstem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></svg></button><button type="button" data-g="m" aria-label="Mannenstem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="14" r="5"/><path d="M14 10l6-6M15 4h5v5"/></svg></button></span></div>
 <div id="help">
@@ -260,7 +260,7 @@ const MASCOT=['',
  '<circle cx="100" cy="148" r="46" fill="#fff"/><path d="M124 109a46 46 0 0 1-30 85c40-8 50-52 30-85Z" fill="#d5eaf8"/><circle cx="100" cy="80" r="34" fill="#fff"/><path d="M68 104q32 18 64 0v13q-32 17-64 0Z" fill="#d8342b"/><path d="M118 112l14 32-14 4-10-32Z" fill="#b3241d"/><rect x="74" y="16" width="52" height="34" rx="4" fill="#12304d"/><rect x="60" y="46" width="80" height="9" rx="4" fill="#12304d"/><g fill="#12304d"><circle cx="88" cy="74" r="4.500"/><circle cx="112" cy="74" r="4.500"/><circle cx="100" cy="140" r="4.500"/><circle cx="100" cy="160" r="4.500"/></g><path d="m99 80 32 8-32 7Z" fill="#ff8a2b"/>',
  '<path d="M40 130h120l-12 62H52Z" fill="#d98b3f"/><path d="M62 134l6 56M86 134l3 56M112 134l-3 56M138 134l-6 56" stroke="#b86d28" stroke-width="5"/><path d="M32 128q0-24 24-22 4-26 30-22 14-22 34-4 26-4 28 22 24 0 20 26-34 18-68 14t-68-14Z" fill="#fff8ea"/><path d="M96 74q10 6 24 6 26-4 28 22 24 0 20 26-20 10-42 12 20-34-30-66Z" fill="#ffd3e0"/><circle cx="102" cy="62" r="17" fill="#d81e3f"/><circle cx="96" cy="56" r="4" fill="#ff9aa8"/><path d="M104 46q4-20 20-24" fill="none" stroke="#3d7a35" stroke-width="4"/><g fill="#4a1530"><circle cx="82" cy="112" r="4.500"/><circle cx="118" cy="112" r="4.500"/></g><path d="M91 120q9 9 18 0" fill="none" stroke="#4a1530" stroke-width="3.500" stroke-linecap="round"/>',
  '<path d="M22 132q18 6 34-6h88q36-2 40-30 12 78-62 84H92q-62 0-70-48Z" fill="#ffd23f"/><path d="M96 180h26q74-6 62-84-4 60-88 84Z" fill="#eeb41f"/><circle cx="76" cy="82" r="42" fill="#ffd23f"/><path d="M40 84q-30-4-32 8 10 14 36 8Z" fill="#ff7a3c"/><circle cx="66" cy="72" r="6" fill="#0b3a4a"/><circle cx="68" cy="70" r="2" fill="#fff"/><path d="M100 142q30 20 56-10-8 40-36 34-18-4-20-24Z" fill="#f7c22f"/>'];
-const cher=document.querySelector('.cherub');MASCOT[0]=cher.innerHTML;
+let cherW=0;const cher=document.querySelector('.cherub');MASCOT[0]=cher.innerHTML;
 let T=TH[0];
 for(const i of['claim','gclaim'])$(i).onclick=()=>{st.mine=st.code;st.hvc=st.code;theme(st.th);sentAt=0;$(i==='claim'?'thema':'gthema').focus()};
 function role(){const h=host(),boss=on&&[...peers.values()].find(p=>p.ho);$('claim').hidden=h;$('gclaim').hidden=h||!!boss;for(const i of['thema','gthema']){$(i).disabled=!h;$(i).value=st.th}for(const i of['mode','gmode']){$(i).disabled=!h;$(i).value=st.md}for(const i of['ro','jo'])for(const q of['','g']){$(q+i).disabled=!h;$(q+i).value=st[i]}$('rnow').hidden=!h||!peers?.size;$('nr').textContent=st.nr?'Je kunt niet geroost worden. Tik om mee te doen':'Je doet mee met de roast. Tik om niet mee te doen';
@@ -884,8 +884,8 @@ function layout(){
   const pf=[...peers.values()].some(p=>photos.has(p.fo));
   const h=hintEl.offsetHeight||70,stack=134+(!$('ring').hidden?62:0)+(!$('turn').hidden?$('turn').offsetHeight+8:0),low=H-stack-h-6;
   Y.R=Math.max(46,Math.min(W*.33,H*.165,(low-rest.y-(pf?98:80))/2));Y.cy=Math.min(Math.max(H*.44,rest.y+Y.R+(pf?44:34)),low-Y.R-(pf?44:36));
-  const hy=Math.round(peers.size?Math.min(low,Y.cy+Y.R+(pf?48:38)):Math.min(low,(rest.y+H-stack)/2-h/2)),k=[hy,Math.round(Y.cy+Y.R-40),hy+h>H-126-cher.clientHeight].join();
-  if(k!==Y.k){Y.k=k;const b=document.body;b.style.setProperty('--hy',hy+'px');b.style.setProperty('--ty',Math.round(Y.cy+Y.R-40)+'px');cher.style.visibility=k.endsWith('true')?'hidden':''}
+  const hy=Math.round(peers.size?Math.min(low,Y.cy+Y.R+(pf?48:38)):Math.min(low,(rest.y+H-stack)/2-h/2)),k=[hy,Math.round(Y.cy+Y.R-40),Math.round(Math.max(0,Math.min(W*.24,H*.11,120,H-136-hy-h)))].join();
+  if(k!==Y.k){Y.k=k;const b=document.body;b.style.setProperty('--hy',hy+'px');b.style.setProperty('--ty',Math.round(Y.cy+Y.R-40)+'px');cherW=+k.split(',')[2];cher.style.width=cherW+'px';cher.style.visibility=cherW<34?'hidden':''}
 }
 function radar(t){
   const R=Y.R,x=W/2,y=Y.cy,by=[...peers.values()].some(p=>p.tg===me);
@@ -912,12 +912,26 @@ function badge(px,py,p,c=cG,on=p===target){
   else{c.fillStyle=on?T.b[2]:T.red;c.font=font(tr*.95);c.fillText(ch[0].toUpperCase(),px,py+2)}
   if(p.w?.dist>=NEARKM){const t=km1(p.w.dist);c.font=font(13);const q=c.measureText(t).width+12;c.fillStyle=T.ink;c.beginPath();c.roundRect?.(px-q/2,py+rr-6,q,19,9);c.fill();c.fillStyle='#fff';c.fillText(t,px,py+rr+4)}
 }
+// De themafiguur loopt onderaan heen en weer, elk thema op zijn eigen manier
+let wt=0,wf=1;
+function wander(dt){
+  if(calm||cherW<34)return;wt+=dt;
+  const w=cherW,A=Math.max(0,W/2-w/2-8),T=[13,11,15,13,14,16][st.th]||14,f=wt*6.2832/T,x=Math.sin(f)*A,go=Math.cos(f)>=0?1:-1,v=Math.min(1,Math.abs(Math.cos(f))*2.5),S=Math.sin,p=wt*6.2832;
+  let y=0,a=0,sx=1,sy=1,kant=0;
+  if(st.th===1){a=S(p*1.1)*7*v}                                            // roos wiebelt op zijn pootjes
+  else if(st.th===2){const h=Math.abs(S(p*1.15));y=-h*w*.08*v;a=S(p*1.15)*6*v;sy=1-(1-h)*.06*v;sx=2-sy;kant=go}  // varken huppelt
+  else if(st.th===3){a=go*v*7+S(p*.8)*2}                                   // sneeuwpop glijdt en leunt voorover
+  else if(st.th===4){sy=1+S(p*1.6)*.05;sx=2-sy;a=S(p*.8)*4*v}              // taartje trilt als pudding
+  else if(st.th===5){y=S(p*.55)*4;a=S(p*.55+1)*6;kant=-go}                 // badeend dobbert
+  else{y=S(p*.45)*6;a=go*v*5;kant=go}                                      // Cupido zweeft
+  if(kant){wf+=(kant-wf)*Math.min(1,dt*9)}else wf=1;
+  cher.style.transform=`translate(calc(-50% + ${x.toFixed(1)}px),${y.toFixed(1)}px) rotate(${a.toFixed(1)}deg) scale(${(sx*wf).toFixed(3)},${sy.toFixed(3)})`}
 function frame(t){
   const dt=Math.min(.032,(t-last)/1000||0);last=t;
   if(on){judge(t);const[a,b]=words(t);put('h1',a);put('h2',b)}
   if(on&&$('hit').hidden){
     c.setTransform(D,0,0,D,0,0);c.clearRect(0,0,W,H);
-    layout();if(head!==null&&peers.size)radar(t);
+    wander(dt);layout();if(head!==null&&peers.size)radar(t);
     if(mode!=='pull'){const k=mode==='fly'?1400:260,b=mode==='fly'?11:18,bob=mode==='idle'&&!calm?Math.sin(t/450)*5:0;
       for(let i=0;i<4;i++)for(const q of['x','y']){v[q]+=((rest[q]+(q==='y'?bob:0)-nock[q])*k-v[q]*b)*dt/4;nock[q]+=v[q]*dt/4}}
     for(const b of bits){b.x+=b.vx*dt;b.y+=b.vy*dt;b.l-=dt*1.3;if(b.l>0){c.globalAlpha=Math.min(1,b.l*1.5);if(st.th){c.fillStyle=b.c;c.beginPath();c.arc(b.x,b.y,b.s*.36,0,7);c.fill()}else drawHeart(b.x,b.y,b.s,b.r,b.c)}}
