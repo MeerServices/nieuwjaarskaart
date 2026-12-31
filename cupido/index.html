@@ -73,7 +73,7 @@ button.soft{background:#fff;color:var(--ink)}
 <button id="ring" hidden>In een kring? Richt op het midden en tik</button>
 <div id="kinds" role="group" aria-label="Kies je pijl"></div>
 <div id="bar"><button id="menu"><span id="who1"></span><b>Groep</b></button><button id="score" hidden>Scores</button></div>
-<dialog id="grp" aria-labelledby="gt"><h2 id="gt"></h2><ul id="people"></ul><label class="f gm">Spel<select id="gmode"></select></label><label class="f" id="gthl">Thema<small id="gthx"></small><select id="gthema"></select></label><div class="duo gm"><label class="f">Roast<select id="gro"><option value="0">Uit</option><option value="5">Na 5 min</option><option value="10">Na 10 min</option></select></label><label class="f">Jokers<select id="gjo"><option value="1">Aan</option><option value="0">Uit</option></select></label></div><button type="button" class="pale" id="rnow">Roast nu</button><button type="button" class="pale claim" id="gclaim">Ik ben de maker, laat mij kiezen</button><label class="f gm">Je eigen tekst, vraag of opdracht<input id="gmsg" maxlength="80" autocomplete="off"></label><h3>Laatste treffers</h3><ul id="log"></ul>
+<dialog id="grp" aria-labelledby="gt"><h2 id="gt"></h2><ul id="people"></ul><label class="f gm">Spel<select id="gmode"></select></label><label class="f" id="gthl">Thema<small id="gthx"></small><select id="gthema"></select></label><div class="duo gm"><label class="f">Roast<select id="gro"><option value="0">Uit</option><option value="5">Na 5 min</option><option value="10">Na 10 min</option><option value="15">Na 15 min</option></select></label><label class="f">Jokers<select id="gjo"><option value="1">Aan</option><option value="0">Uit</option></select></label></div><button type="button" class="pale" id="rnow">Roast nu</button><button type="button" class="pale claim" id="gclaim">Ik ben de maker, laat mij kiezen</button><label class="f gm">Je eigen tekst, vraag of opdracht<input id="gmsg" maxlength="80" autocomplete="off"></label><h3>Laatste treffers</h3><ul id="log"></ul>
 <div class="go"><button id="gback">Verder schieten</button><button class="pale" id="gring">Richting opnieuw instellen</button><button class="pale" id="gshare">Nog iemand uitnodigen</button><button class="pale" id="nr"></button><button class="pale" id="snd"></button><button class="pale" id="ginfo">Uitleg</button><button class="pale" id="gstop">Stoppen</button></div></dialog>
 
 <style>
@@ -88,14 +88,14 @@ button.pale{background:color-mix(in srgb,var(--red) 17%,#fff);color:var(--ink)}
 .priv{font-size:14px;margin:14px 0 0!important}
 </style>
 <section id="start"><form id="form">
-<h1>Cupido <small class="ver">versie 1.6</small></h1><p id="intro">Iedereen opent de uitnodiging op de eigen telefoon. Richt op iemand, trek het elastiek en schiet je mening.</p>
+<h1>Cupido <small class="ver">versie 1.7</small></h1><p id="intro">Iedereen opent de uitnodiging op de eigen telefoon. Richt op iemand, trek het elastiek en schiet je mening.</p>
 <div class="two"><button type="button" class="pale" id="info">Uitleg</button><button type="button" class="pale" id="inst" hidden>Installeer als app</button></div>
 <div id="who0"><button type="button" id="pic" aria-label="Pasfoto kiezen"></button><label class="f">Jouw naam<input id="name" maxlength="20" autocomplete="off"></label></div>
 <div id="pics"><button type="button" class="link" id="pick">Pasfoto kiezen</button><button type="button" class="link" id="edpic" hidden>Bewerken</button><button type="button" class="link" id="nopic" hidden>Verwijderen</button></div><input type="file" id="file" accept="image/*" hidden>
 <label class="f">Je eigen tekst, vraag of opdracht<small>Per thema bewaard, naast de vaste teksten</small><input id="msg" maxlength="80" autocomplete="off"></label>
 <label class="f">Spel<select id="mode"></select></label>
 <label class="f">Thema<small id="thx"></small><select id="thema"></select></label><button type="button" class="pale claim" id="claim">Ik ben de maker, laat mij kiezen</button>
-<div class="duo"><label class="f">Roast<select id="ro"><option value="0">Uit</option><option value="5">Na 5 min</option><option value="10">Na 10 min</option></select></label><label class="f">Jokers<select id="jo"><option value="1">Aan</option><option value="0">Uit</option></select></label></div>
+<div class="duo"><label class="f">Roast<select id="ro"><option value="0">Uit</option><option value="5">Na 5 min</option><option value="10">Na 10 min</option><option value="15">Na 15 min</option></select></label><label class="f">Jokers<select id="jo"><option value="1">Aan</option><option value="0">Uit</option></select></label></div>
 <label class="f">Hoe precies moet je mikken?<select id="mar"><option value="25">Makkelijk, 25 graden</option><option value="15">Normaal, 15 graden</option><option value="5">Scherpschutter, 5 graden</option></select></label>
 <div id="pair"><label class="f">Groepscode<small>Iedereen gebruikt dezelfde. Hij wordt onthouden.</small><input id="code" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false"></label></div>
 <p id="err" role="alert" hidden></p>
@@ -135,7 +135,7 @@ img.face,.face{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:no
 #help{padding:6px 20px 22px}#help h3{font-size:19px;margin:20px 0 4px}#help p,#help li{margin:7px 0}#help p,#help li,#help h3{scroll-margin:84px 0 24px}#help ul,#ins ol{margin:0;padding-left:20px}#help .reading{background:#ffe08a;color:#2b1a00;border-radius:6px;box-shadow:0 0 0 4px #ffe08a}
 #ins>div:not(.hd){padding:0 20px 20px}#ins p{margin:6px 0 10px}#ins li{margin:12px 0}#ins svg{width:24px;height:24px;vertical-align:-6px;fill:none;stroke:#0a62d0;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 </style>
-<dialog id="uit" class="sheet" aria-labelledby="uh"><div class="hd"><h2 id="uh">Uitleg <small class="ver">versie 1.6</small></h2><button type="button" class="pale" data-x>Sluiten</button></div>
+<dialog id="uit" class="sheet" aria-labelledby="uh"><div class="hd"><h2 id="uh">Uitleg <small class="ver">versie 1.7</small></h2><button type="button" class="pale" data-x>Sluiten</button></div>
 <div id="read"><button type="button" id="rplay"></button><button type="button" id="rprev" aria-label="Vorige hoofdstuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5l-9 7 9 7z"/></svg></button><button type="button" id="rnext" aria-label="Volgende hoofdstuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l9 7-9 7z"/></svg></button>
 <span id="rv" role="group" aria-label="Stem"><button type="button" data-g="f" aria-label="Vrouwenstem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></svg></button><button type="button" data-g="m" aria-label="Mannenstem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="14" r="5"/><path d="M14 10l6-6M15 4h5v5"/></svg></button></span></div>
 <div id="help">
@@ -146,7 +146,7 @@ img.face,.face{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:no
 <h3>In een andere stad</h3><ul><li>Zie je elkaar niet, dan hoef je niet te gokken. Als jullie allebei je locatie aanzetten, weet Cupido waar de ander is. Dat werkt door het hele land, en ook in het buitenland.</li><li>Er staat welke kant je op moet draaien en hoe ver de ander weg is. Draai tot er staat: Schiet op, met de naam erbij.</li></ul>
 <h3>Thema's</h3><ul><li>Wie de groep maakt, kiest het thema. Je kunt schieten met cupidopijlen of echte pijlen, of gooien met modder, sneeuwballen, taart of waterballonnen.</li><li>Elk thema heeft eigen teksten en eigen geluiden. Bij elk thema kun je ook zelf een tekst bedenken.</li></ul>
 <h3>Truth or Dare</h3><ul><li>Kies bij Spel voor Truth or Dare. Wie geraakt wordt, kiest: een eerlijk antwoord geven, of een opdracht doen.</li><li>Tik daarna op Gedaan, of op Ik pas. Dan ben jij aan de beurt om te schieten.</li><li>Tik onderin op Scores voor de scorelijst. Een truth is een punt waard, en een dare twee punten.</li></ul>
-<h3>Joker en roast</h3><ul><li>Af en toe verschijnt er een kaart op het scherm. Wie er het eerst op tikt, pakt hem. Is het een joker, dan raakt je volgende schot iedereen tegelijk.</li><li>Het kan ook een flop zijn. Dan vliegt je schot naar een willekeurig iemand, met een willekeurige tekst.</li><li>Om de vijf of tien minuten draait er een fles. Naar wie die wijst, wordt geroost: een grappig verhaaltje over alle pijlen die zijn verstuurd.</li><li>Liever niet geroost worden? Tik op Groep en zet het voor jezelf uit.</li></ul>
+<h3>Joker en roast</h3><ul><li>Een paar keer per ronde verschijnt er een kaart op het scherm. Wie er het eerst op tikt, pakt hem. Is het een joker, dan raakt je volgende schot iedereen tegelijk.</li><li>Het kan ook een flop zijn. Dan vliegt je schot naar een willekeurig iemand, met een willekeurige tekst.</li><li>Om de vijf, tien of vijftien minuten draait er een fles. Naar wie die wijst, wordt geroost: een grappig verhaaltje over alle pijlen die zijn verstuurd.</li><li>Liever niet geroost worden? Tik op Groep en zet het voor jezelf uit.</li></ul>
 <h3>Als app op je telefoon</h3><ul><li>Tik op het eerste scherm op Installeer als app. Op Android gaat het bijna vanzelf. Op de iPhone laten we zien hoe het moet.</li></ul>
 <h3>Je gegevens</h3><ul><li>Je naam, je foto, je boodschap en je plek gaan versleuteld naar alleen de groep. Je plek is afgerond op ongeveer honderd meter.</li><li>Alleen voor de roast gaan de namen en de teksten van de pijlen naar een AI, om het verhaaltje te schrijven. Wij bewaren niets. Deel de groepscode dus alleen met mensen die je vertrouwt.</li></ul>
 </div></dialog>
@@ -473,7 +473,7 @@ if('serviceWorker'in navigator&&location.protocol==='https:'&&!framed)navigator.
 /* ---------- uitleg voorlezen, zoals bij de nieuwjaarskaart: elke alinea is een opname in stem/ ---------- */
 const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>Voorlezen',STOP='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>Stoppen';
 let rOn=false,rN=0,rTok=0,rG='f';const rParts=[...$('help').querySelectorAll('p,h3,li')],rClear=()=>rParts.forEach(x=>x.classList.remove('reading'));
-const rA=new Audio();rA.preload='auto';const rSrc=n=>'stem/'+rG+'-'+String(n).padStart(2,'0')+'.mp3?v=7';
+const rA=new Audio();rA.preload='auto';const rSrc=n=>'stem/'+rG+'-'+String(n).padStart(2,'0')+'.mp3?v=8';
 function rUI(){$('rplay').innerHTML=rOn?STOP:PLAY;$('rv').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===rG))}
 function rStop(){rOn=false;rTok++;rA.pause();rClear();rUI()}
 function rStep(){if(!rOn)return;rClear();if(rN>=rParts.length)return rStop();const n=rN++,el=rParts[n],my=++rTok;el.classList.add('reading');el.scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'});
@@ -531,8 +531,9 @@ function handle(o){
     wantFoto(peers.get(o.id));
     const R=num(o.rd)||0;if(R>rd&&R<Date.now()+864e5)newRound(R);
     if(R===rd&&typeof o.pid==='string'&&o.pid.length<16&&o.pid!==st.pid&&(board.has(o.pid)||board.size<40)&&Array.isArray(o.sc)&&o.sc.length===4&&o.sc.every(q=>Number.isInteger(q)&&q>=0&&q<1e5)){const old=board.get(o.pid),q={n:clean(o.n,20)||'Naamloos',s:o.sc,f:peers.get(o.id).fo};board.set(o.pid,q);if($('sc').open&&JSON.stringify(old)!==JSON.stringify(q))scores()}
-    if(TH[o.th]&&o.hv>st.hv&&o.hv<Date.now()+864e5){const ch=o.th!==st.th,cm=(o.md?1:0)!==st.md;st.hv=o.hv;if(o.jv){st.ro=[0,5,10].includes(o.ro)?o.ro:5;st.jo=o.jo?1:0;dl=0}theme(o.th);if(cm)setMode(o.md?1:0);if(ch||cm)say(cm?MODES[st.md]:'Nieuw thema',cm?(st.md?'Wie geraakt wordt, moet kiezen':'Iedereen schiet wanneer hij wil'):T.n,2600)}
-    if(o.jv&&o.id<me&&![...peers.values()].some(p=>p.jv&&p.id<o.id)&&Number.isFinite(o.rl))dl=o.rl>0&&st.ro?performance.now()+Math.min(o.rl,6e5):0;
+    if(TH[o.th]&&o.hv>st.hv&&o.hv<Date.now()+864e5){const ch=o.th!==st.th,cm=(o.md?1:0)!==st.md;st.hv=o.hv;if(o.jv){st.ro=[0,5,10,15].includes(o.ro)?o.ro:5;st.jo=o.jo?1:0;dl=0}theme(o.th);if(cm)setMode(o.md?1:0);if(ch||cm)say(cm?MODES[st.md]:'Nieuw thema',cm?(st.md?'Wie geraakt wordt, moet kiezen':'Iedereen schiet wanneer hij wil'):T.n,2600)}
+    if(o.jv&&performance.now()-t0<9000&&Number.isInteger(o.jc)&&o.jc>cards&&o.jc<6)cards=o.jc;
+    if(o.jv&&o.id<me&&![...peers.values()].some(p=>p.jv&&p.id<o.id)&&Number.isFinite(o.rl))dl=o.rl>0&&st.ro?performance.now()+Math.min(o.rl,9e5):0;
     if(nw){sentAt=0;if($('grp').open)group()}}
   else if(o.t==='shot'){
     const mine=o.to===me||o.to==='*';if(mine)send({t:'ack',k:o.k,to:o.id});if(seen.has(o.k))return;seen.add(o.k);
@@ -564,7 +565,7 @@ setInterval(()=>{ // eigen stand doorgeven, zuinig
   for(const p of peers.values())if(t-p.t>6000){peers.delete(p.id);if($('grp').open)group()}
   fun(t);
   if(demo)return;const tg=target?.id||null;
-  if(t-sentAt>1500||(head!==null&&(sentH===null||Math.abs(wrap(head-sentH))>2))||tg!==sentTg){sentAt=t;sentH=head;sentTg=tg;send({t:'s',n:st.name,h:head===null?null:Math.round(head),c:ring,g:geo,tg,md:st.md,my:turn?1:0,bz:busy,jv:1,ro:st.ro,jo:st.jo,nr:st.nr,rl:dl?Math.round(dl-t):0,sc,rd,pid:st.pid,fo:tag(st.foto),th:st.th,hv:st.hv,ho:host()?1:0})}
+  if(t-sentAt>1500||(head!==null&&(sentH===null||Math.abs(wrap(head-sentH))>2))||tg!==sentTg){sentAt=t;sentH=head;sentTg=tg;send({t:'s',n:st.name,h:head===null?null:Math.round(head),c:ring,g:geo,tg,md:st.md,my:turn?1:0,bz:busy,jv:1,ro:st.ro,jo:st.jo,jc:cards,nr:st.nr,rl:dl?Math.round(dl-t):0,sc,rd,pid:st.pid,fo:tag(st.foto),th:st.th,hv:st.hv,ho:host()?1:0})}
 },300);
 addEventListener('pagehide',()=>{if(on)send({t:'bye'})});
 
@@ -574,7 +575,7 @@ let jok='',card=null,nextJ=0,dl=0,rs=null,shots=[],lastRoast='';
 const now=()=>performance.now(),chief=()=>![...peers.values()].some(p=>p.jv&&p.id<me),often=(o,n=3)=>{send(o);if(n>1)setTimeout(()=>{if(on)often(o,n-1)},350)};
 const rec=(a,b,m)=>{shots.push([a==='jij'?st.name||'Jij':a,b==='jij'?st.name||'Jij':b,m]);if(shots.length>80)shots.shift()};
 const once=k=>{if(seen.has(k))return false;seen.add(k);return true};
-function dealt(k){if(card||rs||st.md)return;card={k,t:now(),won:''};const b=$('jk');b.style.left=8+Math.random()*(W-128)+'px';b.style.top=Math.max(rest.y+10,H*.3)+Math.random()*Math.max(0,H*.62-Math.max(rest.y+10,H*.3)-150)+'px';b.hidden=false;sound('deal');buzz([30,40,30]);
+function dealt(k){if(card||rs||st.md)return;card={k,t:now(),won:''};cards++;nextJ=0;const b=$('jk');b.style.left=8+Math.random()*(W-128)+'px';b.style.top=Math.max(rest.y+10,H*.3)+Math.random()*Math.max(0,H*.62-Math.max(rest.y+10,H*.3)-150)+'px';b.hidden=false;sound('deal');buzz([30,40,30]);
   if(demo)setTimeout(()=>{if(card?.k===k&&!card.won)award(k,'Bram',false)},4200)}
 $('jk').onclick=()=>{if(!card)return;const k=card.k;$('jk').hidden=true;chief()?claim(k,me):often({t:'jkc',k},2)};
 function claim(k,id){if(card?.k!==k||card.won)return;card.won=id;const f=Math.random()<.35?1:0;often({t:'jkw',k,w:id,f});award(k,id,f)}
@@ -585,7 +586,10 @@ const face2=f=>'<svg viewBox="0 0 90 120" aria-hidden="true"><rect x="2" y="2" w
 
 /* ---------- roast: fles draait, daarna een verhaaltje over alle pijlen ---------- */
 const AI_URL='https://kaart-ai.meersamsung.workers.dev/',pickr=l=>l[Math.random()*l.length|0];
-const roNext=()=>{dl=st.ro?now()+st.ro*6e4:0};
+let cards=0,je=0; // kaarten in deze ronde; je = einde van de ronde als de roast uit staat
+const roNext=()=>{dl=st.ro?now()+st.ro*6e4:0;je=now()+6e5;cards=0;nextJ=0};
+const maxCards=()=>({5:3,10:4,15:5})[st.ro]||4;
+function planCard(t){const left=maxCards()-cards,T=(st.ro?dl:je)-t-15e3;if(left<=0||T<25e3){nextJ=Infinity;return}nextJ=t+Math.max(demo&&!cards?9e3:35e3,T/left*(.4+Math.random()*.55));if(demo&&!cards)nextJ=t+9e3}
 function startRoast(){
   const all=[[me,st.name||'Naamloos',st.nr],...[...peers.values()].filter(p=>p.jv||demo).map(p=>[p.id,p.n,p.nr])].sort((a,b)=>a[0]<b[0]?-1:1),ok=all.map((q,i)=>q[2]?-1:i).filter(i=>i>=0);
   if(!ok.length||all.length<2){roNext();return say('Geen roast','Er doet niemand mee',2200)}
@@ -630,10 +634,10 @@ for(const i of['ro','jo'])for(const q of['','g'])$(q+i).onchange=()=>{if(!host()
 const clock=()=>{if(!dl||rs)return'';const q=Math.max(0,Math.ceil((dl-now())/1000));return' · roast '+(q/60|0)+':'+String(q%60).padStart(2,'0')};
 function fun(t){
   if(card&&t-card.t>7500){card=null;$('jk').hidden=true}
-  if(!peers.size){dl=nextJ=0;return}
-  if(st.ro&&!dl&&!rs)roNext();if(!st.ro)dl=0;
+  if(!peers.size){dl=nextJ=je=cards=0;return}
+  if(st.ro&&!dl&&!rs)roNext();if(!st.ro){dl=0;if(!je||t>je)roNext()}
   if(!chief())return;
-  if(st.jo&&!st.md){if(!nextJ)nextJ=t+(demo?9e3:25e3+Math.random()*35e3);if(t>nextJ&&!card&&!rs){const k=rnd(8);nextJ=t+50e3+Math.random()*70e3;often({t:'jk',k},2);seen.add(k);dealt(k)}}else nextJ=0;
+  if(st.jo&&!st.md){if(!nextJ)planCard(t);if(t>nextJ&&!card&&!rs&&cards<maxCards()){const k=rnd(8);often({t:'jk',k},2);seen.add(k);dealt(k)}}else nextJ=0;
   if(dl&&t>dl&&!rs){if(shots.length)startRoast();else dl=t+6e4}
 }
 
@@ -648,7 +652,7 @@ $('form').onsubmit=async e=>{e.preventDefault();keep();if(framed)return begin(tr
   begin(false)};
 $('prac').onclick=()=>{keep();sound('mute');begin(true)};
 let t0=0;
-function begin(d){demo=d;on=true;peers.clear();fix.clear();target=ring=null;logs=[];queue=[];jok='';card=rs=null;nextJ=dl=0;shots=[];$('jk').hidden=$('jkc').hidden=$('roast').hidden=true;turn=false;busy=null;loadScore();$('score').hidden=!st.md;$('tick').hidden=true;head=null;note=null;t0=performance.now();sentH=null;reset();chips();
+function begin(d){demo=d;on=true;peers.clear();fix.clear();target=ring=null;logs=[];queue=[];jok='';card=rs=null;nextJ=dl=je=cards=0;shots=[];$('jk').hidden=$('jkc').hidden=$('roast').hidden=true;turn=false;busy=null;loadScore();$('score').hidden=!st.md;$('tick').hidden=true;head=null;note=null;t0=performance.now();sentH=null;reset();chips();
   $('start').hidden=true;$('turn').hidden=!d;document.body.classList.toggle('demo',d);wake();
   if(d){head=0;for(const[n,,,z]of[['Anna',0,0,[2,1,0,4]],['Bram',0,0,[1,0,1,1]],['Carla',0,0,[0,2,0,4]],['Oma',0,0,[1,1,0,3]]])if(st.md)board.set(n,{n,s:z,f:''});
     for(const[n,b,d]of[['Anna',-52],['Bram',8],['Carla',58],['Oma',170,34]])peers.set(n,{id:n,t:Infinity,n,b,d,h:0,c:0,g:null});$('rot').oninput()}
@@ -798,7 +802,7 @@ function thing(s,K,plain){
   if(st.th===2){for(const[x,y,q]of[[-.3,-.2,.2],[.28,-.25,.2],[.33,.2,.18],[-.25,.28,.2]])o(x,y,q,'#4a2c12');o(0,0,.43,'#5a3718');o(-.1,-.12,.24,'#74481f');o(-.18,-.2,.07,'#a8794a')}
   if(st.th===3){o(0,0,.46,'#b9d9ee');o(-.04,-.04,.42,'#fff');o(.14,.12,.06,'#d5eaf8');o(-.12,.16,.05,'#d5eaf8')}
   if(st.th===4){o(0,0,.5,'#c97a30');o(0,0,.43,'#fff8ea');for(let i=0;i<8;i++)o(Math.cos(i*.785)*.31,Math.sin(i*.785)*.31,.1,i%2?'#ffd3e0':'#fff');const q=plain?.31:0;o(q,-q,.12,'#d81e3f');o(q-.04,-q-.04,.035,'#ff9aa8')}
-  if(st.th===5){c.fillStyle=K[2];c.beginPath();c.moveTo(0,.38*s);c.lineTo(-.1*s,.54*s);c.lineTo(.1*s,.54*s);c.fill();o(0,-.03,.38,K[1],.46);o(plain?-.2:-.14,plain?-.29:-.2,plain?.05:.08,'rgba(255,255,255,.7)',plain?.08:.13)}
+  if(st.th===5){c.fillStyle=K[2];c.beginPath();c.moveTo(0,.38*s);c.lineTo(-.1*s,.54*s);c.lineTo(.1*s,.54*s);c.fill();o(0,-.03,.38,K[1],.46);o(plain?-.2:-.14,plain?-.29:-.2,plain?.05:.08,plain?'rgba(255,255,255,.25)':'rgba(255,255,255,.7)',plain?.08:.13)}
 }
 // Tekst op het projectiel: hele woorden, zo groot als past. Uitkomst wordt onthouden, want dit draait elk beeldje
 const laid=new Map,PF=q=>'800 '+q+'px Nunito,system-ui,sans-serif';
@@ -809,12 +813,15 @@ function lay(t,kd,d){const id=kd+d+t;if(laid.has(id))return laid.get(id);let out
   for(let f=kd==='bal'?19:15;f>=9&&!out;f-=.5){c.font=PF(f);for(const w of kd==='bal'?[1,.88,.75,.62]:[1]){const l=wrapT(t,d*w);if(ok(l,f)){out={l,f};break}}}
   c.restore();if(!out){const k=t.replace(/\s*\S*…?$/,'');out=k&&k!==t?lay(k+(k.endsWith('…')?'':'…'),kd,d):{l:[],f:9}}
   if(laid.size>60)laid.clear();laid.set(id,out);return out}
+function roundText(t,z){ // langs de binnenrand van de ballon, begin en eind netjes gelijk
+  const id='rond'+z+t;let o=laid.get(id);if(o===undefined){o=null;c.save();for(let f=16;f>=10&&!o;f-=.5){c.font=PF(f);const q=z*.38-f*.62-2.5,w=[...t].map(h=>c.measureText(h).width+.6),sum=w.reduce((a,b)=>a+b,0);if(sum<=q*Math.PI*1.72)o={f,q,w,sum}}c.restore();laid.set(id,o)}
+  if(!o)return false;c.font=PF(o.f);c.textAlign='center';c.textBaseline='middle';c.fillStyle=T.tx;let a=-o.sum/2/o.q;[...t].forEach((h,i)=>{a+=o.w[i]/2/o.q;c.save();c.rotate(a);c.fillText(h,0,-o.q);c.restore();a+=o.w[i]/2/o.q});return true}
 function ballText(t,d){const{l,f}=lay(t,'bal',d);c.font=PF(f);c.textAlign='center';c.textBaseline='middle';c.fillStyle=T.tx;l.forEach((q,i)=>c.fillText(q,0,(i-(l.length-1)/2)*f*1.08+.5))}
 function shaftText(t,a,L){ // labeltje langs de schacht, nooit ondersteboven
   const len=L-42,{l,f}=lay(t,'pijl',len-12);if(!l.length)return;c.font=PF(f);const w=Math.max(...l.map(q=>c.measureText(q).width))+14,h=l.length*f*1.1+7,flip=Math.cos(a)<-.01||Math.sin(a)>.5?1:-1;
   c.save();c.translate(18+h/2,-8-len/2);c.rotate(flip*Math.PI/2);c.fillStyle='#fff';c.strokeStyle=T.ink;c.lineWidth=1.5;c.beginPath();c.roundRect?c.roundRect(-w/2,-h/2,w,h,8):c.rect(-w/2,-h/2,w,h);c.fill();c.stroke();c.fillStyle=T.ink;c.textAlign='center';c.textBaseline='middle';l.forEach((q,i)=>c.fillText(q,0,(i-(l.length-1)/2)*f*1.1+.5));c.restore()}
 function drawArrow(x,y,a,K=kind(st.k),txt='',held=false){const L=LEN();
-  if(T.ball){c.save();c.translate(x,y);c.rotate(a+Math.PI/2);if(held){c.fillStyle='#4a2c10';c.beginPath();c.ellipse(0,-6,26,13,0,0,7);c.fill()}c.translate(0,-42);const z=92;thing(z,K,true);if(txt){c.rotate(-a-Math.PI/2);if(st.th===5){c.translate(0,-.03*z)}ballText(txt,z*(st.th===5?.72:.8))}c.restore();return}
+  if(T.ball){c.save();c.translate(x,y);c.rotate(a+Math.PI/2);if(held){c.fillStyle='#4a2c10';c.beginPath();c.ellipse(0,-6,26,13,0,0,7);c.fill()}c.translate(0,-42);const z=92;thing(z,K,true);if(txt){c.rotate(-a-Math.PI/2);if(st.th===5){c.translate(0,-.03*z)}if(st.th!==5||!roundText(txt,z))ballText(txt,z*(st.th===5?.72:.8))}c.restore();return}
   if(st.th===1){c.save();c.translate(x,y);c.rotate(a+Math.PI/2);c.lineCap='round';c.strokeStyle='#4a2c10';c.lineWidth=7;c.beginPath();c.moveTo(0,0);c.lineTo(0,-L+14);c.stroke();c.strokeStyle='#a8713a';c.lineWidth=3;c.beginPath();c.moveTo(-1,0);c.lineTo(-1,-L+14);c.stroke();
     for(const q of[-1,1]){c.fillStyle=K[q<0?1:2];c.beginPath();c.moveTo(0,-44);c.lineTo(q*13,-32);c.lineTo(q*13,2);c.lineTo(0,-8);c.fill()}
     c.fillStyle='#e8eef2';c.beginPath();c.moveTo(0,-L-16);c.lineTo(-13,-L+18);c.lineTo(0,-L+11);c.fill();c.fillStyle='#9fb0ba';c.beginPath();c.moveTo(0,-L-16);c.lineTo(13,-L+18);c.lineTo(0,-L+11);c.fill();if(txt)shaftText(txt,a,L);c.restore();return}
