@@ -88,7 +88,7 @@ button.pale{background:color-mix(in srgb,var(--red) 17%,#fff);color:var(--ink)}
 .priv{font-size:14px;margin:14px 0 0!important}
 </style>
 <section id="start"><form id="form">
-<h1>Cupido <small class="ver">versie 1.2</small></h1><p id="intro">Iedereen opent de uitnodiging op de eigen telefoon. Richt op iemand, trek het elastiek en schiet je mening.</p>
+<h1>Cupido <small class="ver">versie 1.3</small></h1><p id="intro">Iedereen opent de uitnodiging op de eigen telefoon. Richt op iemand, trek het elastiek en schiet je mening.</p>
 <div class="two"><button type="button" class="pale" id="info">Uitleg</button><button type="button" class="pale" id="inst" hidden>Installeer als app</button></div>
 <div id="who0"><button type="button" id="pic" aria-label="Pasfoto kiezen"></button><label class="f">Jouw naam<input id="name" maxlength="20" autocomplete="off"></label></div>
 <div id="pics"><button type="button" class="link" id="pick">Pasfoto kiezen</button><button type="button" class="link" id="edpic" hidden>Bewerken</button><button type="button" class="link" id="nopic" hidden>Verwijderen</button></div><input type="file" id="file" accept="image/*" hidden>
@@ -134,7 +134,7 @@ img.face,.face{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:no
 #help{padding:6px 20px 22px}#help h3{font-size:19px;margin:20px 0 4px}#help p,#help li{margin:7px 0}#help p,#help li,#help h3{scroll-margin:84px 0 24px}#help ul,#ins ol{margin:0;padding-left:20px}#help .reading{background:#ffe08a;color:#2b1a00;border-radius:6px;box-shadow:0 0 0 4px #ffe08a}
 #ins>div:not(.hd){padding:0 20px 20px}#ins p{margin:6px 0 10px}#ins li{margin:12px 0}#ins svg{width:24px;height:24px;vertical-align:-6px;fill:none;stroke:#0a62d0;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 </style>
-<dialog id="uit" class="sheet" aria-labelledby="uh"><div class="hd"><h2 id="uh">Uitleg <small class="ver">versie 1.2</small></h2><button type="button" class="pale" data-x>Sluiten</button></div>
+<dialog id="uit" class="sheet" aria-labelledby="uh"><div class="hd"><h2 id="uh">Uitleg <small class="ver">versie 1.3</small></h2><button type="button" class="pale" data-x>Sluiten</button></div>
 <div id="read"><button type="button" id="rplay"></button><button type="button" id="rprev" aria-label="Vorige hoofdstuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5l-9 7 9 7z"/></svg></button><button type="button" id="rnext" aria-label="Volgende hoofdstuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l9 7-9 7z"/></svg></button>
 <span id="rv" role="group" aria-label="Stem"><button type="button" data-g="f" aria-label="Vrouwenstem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></svg></button><button type="button" data-g="m" aria-label="Mannenstem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="14" r="5"/><path d="M14 10l6-6M15 4h5v5"/></svg></button></span></div>
 <div id="help">
@@ -143,7 +143,7 @@ img.face,.face{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:no
 <h3>Richting instellen</h3><ul><li>Zijn jullie met z'n tweeën? Wijs met de telefoons naar elkaar en houd ze even stil, tot er staat: Richting ingesteld.</li><li>Zijn jullie met meer? Ga in een kring staan. Richt allemaal op het midden en tik op de gele knop.</li><li>Gaat iemand ergens anders staan? Tik dan op Groep, en op Richting opnieuw instellen.</li><li>Klopt de richting niet? Beweeg je telefoon een paar keer in een acht. Een hoesje met een magneet stoort het kompas.</li></ul>
 <h3>Schieten</h3><ul><li>De cirkel laat zien waar iedereen staat. Draai je telefoon tot de juiste naam in beeld komt.</li><li>Kies onderin wat je wilt zeggen. Trek het elastiek naar beneden en laat los.</li><li>Trek je schuin, dan schiet je ook schuin. Zo raak je iemand die er net naast staat.</li></ul>
 <h3>In een andere stad</h3><ul><li>Zie je elkaar niet, dan hoef je niet te gokken. Als jullie allebei je locatie aanzetten, weet Cupido waar de ander is. Dat werkt door het hele land, en ook in het buitenland.</li><li>Er staat welke kant je op moet draaien en hoe ver de ander weg is. Draai tot er staat: Schiet op, met de naam erbij.</li></ul>
-<h3>Thema's</h3><ul><li>Wie de groep maakt, kiest het thema. Je kunt schieten met cupidopijlen of echte pijlen, of gooien met modder, sneeuwballen, taart of waterballonnen.</li><li>Elk thema heeft eigen teksten. Bij elk thema kun je ook zelf een tekst bedenken.</li></ul>
+<h3>Thema's</h3><ul><li>Wie de groep maakt, kiest het thema. Je kunt schieten met cupidopijlen of echte pijlen, of gooien met modder, sneeuwballen, taart of waterballonnen.</li><li>Elk thema heeft eigen teksten en eigen geluiden. Bij elk thema kun je ook zelf een tekst bedenken.</li></ul>
 <h3>Truth or Dare</h3><ul><li>Kies bij Spel voor Truth or Dare. Wie geraakt wordt, kiest: een eerlijk antwoord geven, of een opdracht doen.</li><li>Tik daarna op Gedaan, of op Ik pas. Dan ben jij aan de beurt om te schieten.</li><li>Tik onderin op Scores voor de scorelijst. Een truth is een punt waard, en een dare twee punten.</li></ul>
 <h3>Als app op je telefoon</h3><ul><li>Tik op het eerste scherm op Installeer als app. Op Android gaat het bijna vanzelf. Op de iPhone laten we zien hoe het moet.</li></ul>
 <h3>Je gegevens</h3><ul><li>Je naam, je foto, je boodschap en je plek gaan versleuteld naar alleen de groep. Je plek is afgerond op ongeveer honderd meter.</li><li>Wij bewaren niets. Deel de groepscode dus alleen met mensen die je vertrouwt.</li></ul>
@@ -256,7 +256,7 @@ function theme(i){
   document.querySelectorAll('.sky g').forEach((g,j)=>g.setAttribute('fill',T.c[j]));
   cher.innerHTML=MASCOT[i];$('intro').textContent=(framed?'Dit is de oefenstand met een verzonnen groep. ':'Iedereen opent de uitnodiging op de eigen telefoon. ')+'Richt op iemand, trek het elastiek en '+(T.ball?'gooi':'schiet')+' je mening.';
   role();try{localStorage.setItem('cupido3',JSON.stringify(st))}catch{}}
-for(const i of['thema','gthema']){$(i).innerHTML=TH.map((t,j)=>`<option value="${j}">${t.n}</option>`).join('');$(i).onchange=()=>{if(!host())return;st.hv=Date.now();st.hvc=st.code;theme(+$(i).value);sentAt=0}}
+for(const i of['thema','gthema']){$(i).innerHTML=TH.map((t,j)=>`<option value="${j}">${t.n}</option>`).join('');$(i).onchange=()=>{if(!host())return;st.hv=Date.now();st.hvc=st.code;theme(+$(i).value);sentAt=0;sound('shoot');setTimeout(()=>sound('land',.8),520)}}
 
 /* ---------- Truth or Dare: wie geraakt wordt kiest, doet het, en mag dan zelf schieten ---------- */
 const MODES=['Vrij schieten','Truth or Dare'];
@@ -458,7 +458,7 @@ if('serviceWorker'in navigator&&location.protocol==='https:'&&!framed)navigator.
 /* ---------- uitleg voorlezen, zoals bij de nieuwjaarskaart: elke alinea is een opname in stem/ ---------- */
 const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>Voorlezen',STOP='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>Stoppen';
 let rOn=false,rN=0,rTok=0,rG='f';const rParts=[...$('help').querySelectorAll('p,h3,li')],rClear=()=>rParts.forEach(x=>x.classList.remove('reading'));
-const rA=new Audio();rA.preload='auto';const rSrc=n=>'stem/'+rG+'-'+String(n).padStart(2,'0')+'.mp3?v=5';
+const rA=new Audio();rA.preload='auto';const rSrc=n=>'stem/'+rG+'-'+String(n).padStart(2,'0')+'.mp3?v=6';
 function rUI(){$('rplay').innerHTML=rOn?STOP:PLAY;$('rv').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===rG))}
 function rStop(){rOn=false;rTok++;rA.pause();rClear();rUI()}
 function rStep(){if(!rOn)return;rClear();if(rN>=rParts.length)return rStop();const n=rN++,el=rParts[n],my=++rTok;el.classList.add('reading');el.scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'});
@@ -528,7 +528,7 @@ function handle(o){
   else if(o.t==='foto'&&typeof o.d==='string'&&OKFOTO.test(o.d)&&peers.get(o.id)?.fo===tag(o.d)&&photos.size<60){const e=new Image;e.onload=()=>{if($('sc').open)scores();if($('grp').open)group()};e.src=o.d;photos.set(tag(o.d),e)}
   else if(o.t==='bye')peers.delete(o.id);
 }
-function hitOk(n){say('Raak!',n+' is geraakt',2200);sound('hit');buzz([30,60,80])}
+function hitOk(n){say('Raak!',n+' is geraakt',2200);sound('land',.55);if(st.th)setTimeout(()=>sound('hit',.6),450);buzz([30,60,80])}
 const say=(a,b,ms)=>{note={a,b,till:performance.now()+ms}};
 function group(){role();
   $('gt').textContent=peers.size+1+' online';
@@ -583,16 +583,48 @@ function wakeAudio(){if(muted)return;try{
 for(const e of['touchend','click','pointerup'])addEventListener(e,wakeAudio,{capture:true,passive:true});
 function muteUI(){$('snd').textContent=muted?'Geluid staat uit. Tik voor aan':'Geluid staat aan. Tik voor uit'}
 $('snd').onclick=()=>{muted=!muted;st.stil=muted?1:0;store();muteUI();if(muted){ac?.suspend();wakeAudio.a?.pause()}else{wakeAudio();sound('hit')}};muteUI();
-function sound(kind,p=1){if(muted)return;try{
+let master=null;
+function sound(kind,p=1){if(muted||kind==='beat'&&rOn)return;try{
   ac??=new(self.AudioContext||webkitAudioContext)();ac.resume?.();
-  const tone=(type,f,f2,g0,at,len)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=type;o.connect(g).connect(ac.destination);o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f2,t+len);g.gain.setValueAtTime(g0,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.start(t);o.stop(t+len)};
-  if(kind==='twang')tone('triangle',420*p+120,90,.35,0,.4);
-  if(kind==='hit')[523,659,784,1047].forEach((f,i)=>tone('sine',f,f,.22,i*.11,.5));
-  if(kind==='splat'){const n=ac.sampleRate*.45|0,bf=ac.createBuffer(1,n,ac.sampleRate),d=bf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/n*7);const o=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();f.type='lowpass';f.frequency.setValueAtTime(st.th===5?3200:1100,ac.currentTime);f.frequency.exponentialRampToValueAtTime(180,ac.currentTime+.4);g.gain.value=.9;o.buffer=bf;o.connect(f).connect(g).connect(ac.destination);o.start();tone('sine',190,50,.5,0,.2)}
-  if(kind==='thunk'){tone('square',150,55,.3,0,.12);tone('triangle',95,80,.3,.03,.35)}
-  if(kind==='swoosh')tone('sawtooth',900,140,.09,0,.45);
-  if(kind==='beat'&&!rOn){tone('sine',85,45,.6*p,0,.14);tone('sine',70,40,.45*p,.17,.16)}
-}catch{}}
+  if(!master||master.context!==ac){master=ac.createDynamicsCompressor();master.threshold.value=-9;master.ratio.value=8;master.attack.value=.002;master.release.value=.12;const v=ac.createGain();v.gain.value=1.5;master.connect(v).connect(ac.destination)}
+  play(ac,master,kind,st.th,p)}catch{}}
+// Alle geluiden worden ter plekke gemaakt. Per thema: schot (shoot), aanvlucht (fly) en inslag (land)
+function play(A,out,kind,th,p=1){
+  const T0=A.currentTime+.01,R=Math.random;
+  const env=(g,t,v,len,att)=>{g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+len)};
+  // toon van f naar f2; vib = [snelheid, diepte]
+  const tone=(type,f,f2,v,at,len,vib,att=.006)=>{const o=A.createOscillator(),g=A.createGain(),t=T0+at;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f2,t+len);env(g,t,v,len,att);
+    if(vib){const l=A.createOscillator(),d=A.createGain();l.frequency.value=vib[0];d.gain.value=vib[1];l.connect(d).connect(o.frequency);l.start(t);l.stop(t+len)}o.connect(g).connect(out);o.start(t);o.stop(t+len+.02)};
+  // ruis door een filter dat van f naar f2 schuift
+  const air=(ft,f,f2,q,v,at,len,att=.004)=>{const n=Math.max(1,A.sampleRate*len|0),b=A.createBuffer(1,n,A.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=R()*2-1;const o=A.createBufferSource(),l=A.createBiquadFilter(),g=A.createGain(),t=T0+at;l.type=ft;l.Q.value=q;l.frequency.setValueAtTime(f,t);l.frequency.exponentialRampToValueAtTime(f2,t+len);env(g,t,v,len,att);o.buffer=b;o.connect(l).connect(g).connect(out);o.start(t)};
+  const drip=(at,f,v=.2)=>tone('sine',f,f*1.9,v,at,.07);
+  if(kind==='beat'){tone('triangle',150,68,.55*p,0,.15);tone('triangle',125,60,.42*p,.17,.17);return}
+  if(kind==='hit'){[523,659,784,1047].forEach((f,i)=>tone('sine',f,f,.2,i*.11,.5));return}
+  if(kind==='shoot')[
+    ()=>{tone('triangle',420*p+140,120,.3,0,.32);[784,988,1175,1568,1976,2349].forEach((f,i)=>tone('sine',f,f,.19,.05+i*.05,.45))}, // harp
+    ()=>{tone('sawtooth',620,180,.4,0,.09);tone('triangle',392,196,.45,0,.3,[38,30]);air('bandpass',3600,900,3,.95,.03,.34,.02)}, // pees en suizende pijl
+    ()=>{tone('triangle',150,340,.35,0,.1);air('lowpass',500,1700,9,.55,0,.13);air('lowpass',1500,300,11,.55,.12,.2);tone('sine',330,120,.32,.1,.18)}, // zuigend modder
+    ()=>{for(let i=0;i<5;i++)air('bandpass',2600+R()*1500,1900,2.5,.3,i*.028,.035);air('bandpass',700,2600,.9,.42,.13,.3,.05)}, // krakende sneeuw, dan suis
+    ()=>{tone('sine',380,1500,.42,0,.42,[7,14],.02);tone('triangle',380,1500,.14,0,.42);air('bandpass',900,2200,1,.12,.05,.3,.08)}, // schuiffluit omhoog
+    ()=>{tone('triangle',300,560,.42,0,.32,[17,95]);tone('square',980,1500,.05,.02,.09);drip(.2,420);drip(.29,560,.16)} // wiebelend rubber en klots
+  ][th]();
+  if(kind==='fly')[
+    ()=>{[2349,1976,1568,1175,988].forEach((f,i)=>tone('sine',f,f,.1,i*.06,.3));air('bandpass',2800,900,1.2,.16,0,.42,.1)},
+    ()=>air('bandpass',900,4200,4,1,0,.42,.25),
+    ()=>{air('lowpass',300,900,3,.7,0,.42,.2);tone('triangle',120,210,.25,0,.4,[9,22],.1)},
+    ()=>air('bandpass',900,2600,.8,.4,0,.42,.25),
+    ()=>tone('sine',1500,420,.4,0,.46,[7,16],.03),
+    ()=>{tone('sine',900,300,.34,0,.44,[13,60],.05);air('bandpass',1200,600,2,.15,0,.42,.15)}
+  ][th]();
+  if(kind==='land')[
+    ()=>[523,659,784,1047].forEach((f,i)=>tone('sine',f,f,.2*p,i*.11,.5)),
+    ()=>{tone('square',210,70,.25*p,0,.09);tone('triangle',760,430,.6*p,0,.08);air('bandpass',1500,600,2,.9*p,0,.06);tone('triangle',330,300,.36*p,.03,.75,[27,45])}, // tok, en natrillen
+    ()=>{air('lowpass',1500,180,4,1*p,0,.42);tone('sine',230,65,.4*p,0,.2);for(let i=0;i<4;i++)air('lowpass',900+R()*500,260,12,.4*p,.24+i*.13+R()*.04,.08)}, // pets met naspatten
+    ()=>{air('highpass',1500,900,.7,.75*p,0,.13);air('bandpass',1500,450,.8,.5*p,.03,.4);for(let i=0;i<7;i++)air('bandpass',3000+R()*2500,2600,3,.16*p,.12+i*.05+R()*.03,.03)}, // poef en gruis
+    ()=>{air('lowpass',2300,320,2,.85*p,0,.2);tone('triangle',170,85,.35*p,0,.16);tone('triangle',330,560,.38*p,.2,.42,[10,100]);tone('sine',1319,1319,.2*p,.62,.35);tone('sine',1760,1760,.2*p,.72,.45)}, // flats, boing, ting
+    ()=>{tone('square',700,180,.14*p,0,.05);air('highpass',900,2600,.6,.8*p,.01,.55);air('lowpass',2600,350,1,.5*p,.01,.5);for(let i=0;i<8;i++)drip(.3+i*.09+R()*.05,520+R()*900,.17*p)} // knap, plons, druppels
+  ][th]();
+}
 const buzz=x=>{try{navigator.vibrate?.(x)}catch{}};
 
 /* ---------- elastiek, pijl en hart ---------- */
@@ -605,7 +637,7 @@ function reset(){mode='idle';arrow=inc=null;bits=[];drag=null;nock={...rest};v={
 const power=()=>Math.min(1,Math.hypot(nock.x-rest.x,nock.y-rest.y)/(H*.45));
 function fire(){
   const p=power(),dx=rest.x-nock.x,dy=rest.y-nock.y,l=Math.hypot(dx,dy)||1,sp=H*(1.7+1.6*p),at=target;
-  arrow={x:nock.x,y:nock.y,vx:dx/l*sp,vy:dy/l*sp,a:Math.atan2(dy,dx)};mode='fly';document.body.classList.add('pull');sound('twang',p);buzz(35);
+  arrow={x:nock.x,y:nock.y,vx:dx/l*sp,vy:dy/l*sp,a:Math.atan2(dy,dx)};mode='fly';document.body.classList.add('pull');sound('shoot',p);buzz(35);
   if(at){const m=text(),kd=st.k;turn=false;sentAt=0;log('jij',at.n,m);
     if(demo&&st.md){setTimeout(()=>{if(demo&&on){hitOk(at.n);at.bz={w:'',q:''}}},900);
       setTimeout(()=>{if(demo&&on&&at.bz){const w=Math.random()<.5?'truth':'dare';at.bz={w,q:kd===6&&st.msg?st.msg:draw(w)};log(at.n,'iedereen',(w==='truth'?'Truth: ':'Dare: ')+at.bz.q)}},3200);
@@ -647,8 +679,8 @@ function incoming(m,f,k,p,own){
     $('hp').setAttribute('fill',K[1]);$('hp').nextElementSibling.setAttribute('fill',K[2]);$('crack').style.display=K[3]?'':'none';
     $('m2').textContent=m;byP=p;$('who').replaceChildren(...(p&&photos.get(p.fo)?[gezicht(f,photos.get(p.fo).src)]:[]),f?'van '+f:'');$('t2').textContent=T.hit;blob();const td=!!st.md;$('hit').classList.toggle('tod',td);$('norm').hidden=td;$('todo').hidden=$('card').hidden=!td;byWho=f||'de ander';if(td){if(own)$('m2').textContent=T.hit;choose(own);fit()}$('hit').hidden=false;more();
     fit();
-    sound(T.sp?'splat':st.th?'thunk':'hit');buzz([60,50,60,50,200])}};
-  sound('swoosh');if(calm){const d=inc.done;inc=null;d()}
+    sound('land');buzz([60,50,60,50,200])}};
+  sound('fly');if(calm){const d=inc.done;inc=null;d()}
 }
 const more=()=>{$('again').textContent=queue.length?'Volgende ('+queue.length+')':T.ball?'Gooi terug':'Schiet terug'};
 $('again').onclick=()=>{$('hit').hidden=true;reset();if(queue.length)incoming(...queue.shift())};
